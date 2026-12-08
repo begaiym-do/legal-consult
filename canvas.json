@@ -1,0 +1,930 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "CabinetCreated.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "page": "cabinet",
+   "title": "2 · Консультация создана",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "CabinetEmpty.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "page": "cabinet",
+   "title": "3 · Пустой кабинет",
+   "w": 1440,
+   "x": 0,
+   "y": 1270
+  },
+  "CabinetMain.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "page": "cabinet",
+   "title": "1 · Кабинет",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "End.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Консультация завершена",
+   "w": 1440,
+   "x": 1520,
+   "y": 2040
+  },
+  "EndKy.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "КЫР — Консультация аяктады",
+   "w": 1440,
+   "x": 1520,
+   "y": 4420
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Компьютер — светлая тема",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "MainDark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Компьютер — тёмная тема",
+   "w": 1440,
+   "x": 0,
+   "y": 1020
+  },
+  "MainKy.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "КЫР — Компьютер",
+   "w": 1440,
+   "x": 0,
+   "y": 3400
+  },
+  "Phone.dc.html": {
+   "h": 844,
+   "page": "room",
+   "title": "Телефон — вкладка «Документ»",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "PhoneForm.dc.html": {
+   "h": 844,
+   "page": "cabinet",
+   "title": "4 · Телефон — новая консультация",
+   "w": 390,
+   "x": 1990,
+   "y": 1270
+  },
+  "PhoneKy.dc.html": {
+   "h": 844,
+   "page": "room",
+   "title": "КЫР — Телефон, «Документ»",
+   "w": 390,
+   "x": 1520,
+   "y": 3400
+  },
+  "PhoneList.dc.html": {
+   "h": 844,
+   "page": "cabinet",
+   "title": "4 · Телефон — список",
+   "w": 390,
+   "x": 1520,
+   "y": 1270
+  },
+  "RoomEndConfirm.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Подтверждение «Завершить»",
+   "w": 1440,
+   "x": 1990,
+   "y": 0
+  },
+  "Waiting.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Ожидание юриста",
+   "w": 1440,
+   "x": 0,
+   "y": 2040
+  },
+  "WaitingKy.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "КЫР — Юристти күтүү",
+   "w": 1440,
+   "x": 0,
+   "y": 4420
+  },
+  "BookRequest.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "1 · Запрос и выбор времени (клик = подпись соглашения)",
+   "w": 1440,
+   "x": 0,
+   "y": 0,
+   "is_interactive": true
+  },
+  "BookConfirmed.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "2 · Вы записаны",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "PayUpload.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "3 · После консультации — оплата и квитанция",
+   "w": 1440,
+   "x": 0,
+   "y": 1120
+  },
+  "PaySent.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "4 · Квитанция отправлена",
+   "w": 1440,
+   "x": 1520,
+   "y": 1120,
+   "is_interactive": true
+  },
+  "BookLocked.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "5 · Повторная запись без оплаты — закрыта",
+   "w": 1440,
+   "x": 3040,
+   "y": 1120,
+   "is_interactive": true
+  },
+  "PayPhone.dc.html": {
+   "h": 844,
+   "page": "booking",
+   "title": "6 · Телефон — квитанция",
+   "w": 390,
+   "x": 0,
+   "y": 2240
+  },
+  "PayEmail.dc.html": {
+   "h": 760,
+   "page": "booking",
+   "title": "7 · Письмо адвокату с квитанцией",
+   "w": 820,
+   "x": 470,
+   "y": 2240
+  },
+  "Payments.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "5 · Платежи — проверка квитанции",
+   "w": 1440,
+   "x": 0,
+   "y": 2860,
+   "is_interactive": true
+  },
+  "PaymentsReject.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "6 · Платёж не найден — сообщение клиенту",
+   "w": 1440,
+   "x": 1520,
+   "y": 2860
+  },
+  "PaymentsUnpaid.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "7 · Не оплачены — напоминание",
+   "w": 1440,
+   "x": 0,
+   "y": 4080,
+   "is_interactive": true
+  },
+  "PaymentsPhone.dc.html": {
+   "h": 844,
+   "page": "cabinet",
+   "title": "8 · Телефон — платежи",
+   "w": 390,
+   "x": 1520,
+   "y": 4080
+  },
+  "RoomCode.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Вход по коду (перед ожиданием)",
+   "w": 1440,
+   "x": 1520,
+   "y": 1020,
+   "is_interactive": true
+  },
+  "CabinetLogin.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "cabinet",
+   "title": "0 · Вход юриста",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "ClientAccount.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "booking",
+   "title": "8 · Личный кабинет клиента — запись открыта",
+   "w": 1440,
+   "x": 1370,
+   "y": 2240
+  },
+  "ClientAccountPending.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "booking",
+   "title": "9 · Личный кабинет — квитанция на проверке",
+   "w": 1440,
+   "x": 2890,
+   "y": 2240
+  },
+  "RoomConnectionMenu.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Адвокат: меню «Связь»",
+   "w": 1440,
+   "x": 3590,
+   "y": 0,
+   "is_interactive": true
+  },
+  "RoomConnectionSuggest.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Адвокат: подсказка «Перейти на звук»",
+   "w": 1440,
+   "x": 5110,
+   "y": 0
+  },
+  "RoomSwitched.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Клиент: юрист переключил связь на звук",
+   "w": 1440,
+   "x": 3590,
+   "y": 1020
+  },
+  "RoomSwitchedWhatsApp.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Клиент: «Продолжим в WhatsApp»",
+   "w": 1440,
+   "x": 5110,
+   "y": 1020
+  },
+  "CabinetLoginVerify.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "cabinet",
+   "title": "0б · Вход: код из Google Authenticator",
+   "w": 1440,
+   "x": 4560,
+   "y": 0,
+   "is_interactive": true
+  },
+  "CabinetLoginLost.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "0в · Вход: «Потеряли телефон?»",
+   "w": 1440,
+   "x": 6080,
+   "y": 0
+  },
+  "CabinetLoginLink.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "page": "cabinet",
+   "title": "3б · Ссылка в личный кабинет клиента",
+   "w": 1440,
+   "x": 2460,
+   "y": 1270
+  },
+  "CabinetSettings.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "9 · Настройки — связь",
+   "w": 1440,
+   "x": 0,
+   "y": 5780,
+   "is_interactive": true
+  },
+  "CabinetSettingsSecurity.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "10 · Безопасность — включить вход в два шага",
+   "w": 1440,
+   "x": 1520,
+   "y": 5780
+  },
+  "CabinetSettingsSecurityOn.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "page": "cabinet",
+   "title": "11 · Безопасность — вход в два шага включён",
+   "w": 1440,
+   "x": 3040,
+   "y": 5780
+  },
+  "ClientRequestLink.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "10 · Вход в личный кабинет — получить ссылку",
+   "w": 1440,
+   "x": 0,
+   "y": 3460,
+   "is_interactive": true
+  },
+  "ClientRequestLinkSent.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "booking",
+   "title": "11 · Ссылка отправлена на почту",
+   "w": 1440,
+   "x": 1520,
+   "y": 3460
+  },
+  "CabinetSettingsSchedule.dc.html": {
+   "expand": "fill",
+   "h": 1700,
+   "page": "cabinet",
+   "title": "12 · Настройки — расписание (часы приёма)",
+   "w": 1440,
+   "x": 4560,
+   "y": 5780
+  },
+  "CabinetSettingsPayment.dc.html": {
+   "expand": "fill",
+   "h": 1550,
+   "page": "cabinet",
+   "title": "13 · Настройки — реквизиты (вымышленные)",
+   "w": 1440,
+   "x": 6080,
+   "y": 5780
+  },
+  "AiBookHelper.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "page": "ai",
+   "title": "1а · Запрос — ИИ помогает описать проблему",
+   "expand": "fill"
+  },
+  "AiPrepList.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "page": "ai",
+   "title": "2а · Вы записаны — что подготовить (ИИ)",
+   "expand": "fill"
+  },
+  "AiRoomClient.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "page": "ai",
+   "title": "Комната клиента — субтитры и перевод (ИИ)",
+   "expand": "fill"
+  },
+  "AiSummary.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1150,
+   "page": "ai",
+   "title": "Консультация завершена — конспект и план (ИИ)",
+   "expand": "fill"
+  },
+  "AiReceipt.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "page": "ai",
+   "title": "3а · Оплата — ИИ читает и сверяет чек",
+   "expand": "fill"
+  },
+  "AiCabinetInbox.dc.html": {
+   "x": 0,
+   "y": 1570,
+   "w": 1440,
+   "h": 1150,
+   "page": "ai",
+   "title": "1а · Кабинет — заявки с ИИ-метками и карточка клиента",
+   "expand": "fill"
+  },
+  "AiLawyerRoom.dc.html": {
+   "x": 1520,
+   "y": 1570,
+   "w": 1440,
+   "h": 1000,
+   "page": "ai",
+   "title": "Комната юриста — расшифровка и поиск по законам (ИИ)",
+   "expand": "fill"
+  },
+  "AiDraftReview.dc.html": {
+   "x": 3040,
+   "y": 1570,
+   "w": 1440,
+   "h": 1100,
+   "page": "ai",
+   "title": "Итоги — юрист проверяет конспект и черновик (ИИ)",
+   "expand": "fill"
+  },
+  "AiPayments.dc.html": {
+   "x": 4560,
+   "y": 1570,
+   "w": 1440,
+   "h": 1000,
+   "page": "ai",
+   "title": "5а · Платежи — автосверка чеков (ИИ)",
+   "expand": "fill"
+  },
+  "RoomAssistant.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "room",
+   "title": "Адвокат: вкладка «Помощник» (ИИ)",
+   "w": 1440,
+   "x": 6630,
+   "y": 0
+  },
+  "CabinetAssistant.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "page": "cabinet",
+   "title": "1а · Кабинет — Помощник открыт (ИИ)",
+   "w": 1440,
+   "x": 3980,
+   "y": 1270
+  },
+  "CabinetAssistantKy.dc.html": {
+   "expand": "fill",
+   "h": 1220,
+   "page": "cabinet",
+   "title": "1б · КЫР — Кабинет, Жардамчы ачык (ИИ)",
+   "w": 1440,
+   "x": 6000,
+   "y": 1270
+  },
+  "Home.dc.html": {
+   "page": "home",
+   "title": "Главная страница (до входа)",
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientLogin.dc.html": {
+   "page": "home",
+   "title": "Вход · шаг 1: почта и пароль",
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientLoginWrong.dc.html": {
+   "page": "home",
+   "title": "Вход · неверный пароль",
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill"
+  },
+  "ClientLoginLocked.dc.html": {
+   "page": "home",
+   "title": "Вход · 5 ошибок — пауза 15 минут",
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill"
+  },
+  "LoginCodeEmail.dc.html": {
+   "page": "home",
+   "title": "Письмо с кодом входа",
+   "x": 0,
+   "y": 1120,
+   "w": 820,
+   "h": 680
+  },
+  "ClientLoginCode.dc.html": {
+   "page": "home",
+   "title": "Вход · шаг 2: код из письма",
+   "x": 900,
+   "y": 1120,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientLoginCodeWrong.dc.html": {
+   "page": "home",
+   "title": "Вход · неверный код",
+   "x": 2420,
+   "y": 1120,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill"
+  },
+  "ClientSignup.dc.html": {
+   "page": "home",
+   "title": "Регистрация · шаг 1: данные и пароль",
+   "x": 0,
+   "y": 2540,
+   "w": 1440,
+   "h": 1060,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientSignupErrors.dc.html": {
+   "page": "home",
+   "title": "Регистрация · ошибки в полях",
+   "x": 1520,
+   "y": 2540,
+   "w": 1440,
+   "h": 1060,
+   "expand": "fill"
+  },
+  "ClientSignupVerify.dc.html": {
+   "page": "home",
+   "title": "Регистрация · шаг 2: подтверждение почты",
+   "x": 3040,
+   "y": 2540,
+   "w": 1440,
+   "h": 1060,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientSignupDone.dc.html": {
+   "page": "home",
+   "title": "Регистрация · кабинет создан",
+   "x": 4560,
+   "y": 2540,
+   "w": 1440,
+   "h": 1060,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientReset.dc.html": {
+   "page": "home",
+   "title": "Забыли пароль · ввод почты",
+   "x": 0,
+   "y": 4040,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientResetSent.dc.html": {
+   "page": "home",
+   "title": "Забыли пароль · ссылка отправлена",
+   "x": 1520,
+   "y": 4040,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill"
+  },
+  "ResetEmail.dc.html": {
+   "page": "home",
+   "title": "Письмо со ссылкой для нового пароля",
+   "x": 3040,
+   "y": 4040,
+   "w": 820,
+   "h": 680,
+   "is_interactive": true
+  },
+  "ClientResetNew.dc.html": {
+   "page": "home",
+   "title": "Забыли пароль · новый пароль",
+   "x": 3940,
+   "y": 4040,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientResetDone.dc.html": {
+   "page": "home",
+   "title": "Забыли пароль · пароль изменён",
+   "x": 5460,
+   "y": 4040,
+   "w": 1440,
+   "h": 900,
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-10-22T17:40:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "cabinet"
+ },
+ "notes": {
+  "title": {
+   "kind": "title1",
+   "maxW": 3430,
+   "page": "room",
+   "text": "Комната консультации",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleCab": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "cabinet",
+   "text": "Кабинет юриста — создание консультации",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleKy": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "room",
+   "text": "Кыргызча версия",
+   "w": 240,
+   "x": 0,
+   "y": 3100
+  },
+  "titleBook": {
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "booking",
+   "text": "Запись, соглашение и оплата",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "ruleBook": {
+   "page": "booking",
+   "text": "Главное правило: первую консультацию клиент оплачивает ПОСЛЕ сеанса. Пока она не оплачена (квитанция не подтверждена адвокатом), вместо выбора времени он видит экран 5 — записаться на вторую нельзя.",
+   "w": 420,
+   "x": 3040,
+   "y": 0,
+   "fill": "orange",
+   "size": "l"
+  },
+  "titlePay": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "cabinet",
+   "text": "Платежи — контроль и подтверждение",
+   "w": 240,
+   "x": 0,
+   "y": 2560
+  },
+  "titleConn": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "room",
+   "text": "Связь — запасные варианты",
+   "w": 240,
+   "x": 3590,
+   "y": -300
+  },
+  "titleSet": {
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "cabinet",
+   "text": "Настройки — связь, безопасность, расписание, реквизиты",
+   "w": 240,
+   "x": 0,
+   "y": 5480
+  },
+  "titleAiClient": {
+   "kind": "title1",
+   "page": "ai",
+   "text": "ИИ-помощник — для клиента",
+   "x": 0,
+   "y": -300,
+   "maxW": 7520
+  },
+  "titleAiLawyer": {
+   "kind": "title1",
+   "page": "ai",
+   "text": "ИИ-помощник — для адвоката",
+   "x": 0,
+   "y": 1270,
+   "maxW": 5960
+  },
+  "ruleAi": {
+   "page": "ai",
+   "text": "Правила ИИ на сайте: 1) ИИ не даёт юридических советов клиенту — только помогает описать, подготовиться и понять итоги. 2) Всё, что уходит клиенту (конспект, документ), сначала проверяет юрист. 3) Оплату подтверждает только юрист — ИИ лишь сверяет чек. 4) Клиент даёт согласие на обработку текста ИИ.",
+   "w": 420,
+   "x": 7600,
+   "y": 0,
+   "fill": "purple",
+   "size": "l"
+  },
+  "aiRoomNote": {
+   "page": "room",
+   "x": 8150,
+   "y": 0,
+   "w": 420,
+   "size": "l",
+   "fill": "purple",
+   "text": "ИИ в комнате адвоката: справа вкладки «Закон / Расшифровка / Помощник» — во всех экранах адвоката. Помощник видит заявку, документ и разговор; в документ вставляет только по кнопке. Клиент вкладок не видит."
+  },
+  "aiCabNote": {
+   "page": "cabinet",
+   "x": 5500,
+   "y": 1270,
+   "w": 420,
+   "size": "l",
+   "fill": "purple",
+   "text": "ИИ в кабинете: кнопка «Помощник» в приветствии и «Суть от ИИ» в карточке консультации — на всех экранах кабинета. Экран 1а — помощник открыт справа."
+  },
+  "titleHome": {
+   "kind": "title1",
+   "page": "home",
+   "text": "Главная и вход клиента",
+   "x": 0,
+   "y": -300,
+   "maxW": 6000
+  },
+  "flowHome": {
+   "page": "home",
+   "x": 6080,
+   "y": 0,
+   "w": 420,
+   "size": "l",
+   "fill": "blue",
+   "text": "Путь клиента: Главная → «Войти» → почта и пароль → письмо с кодом → код → личный кабинет.\nОшибки: неверный пароль — «осталось 4 попытки»; 5 ошибок — пауза 15 минут; неверный код — «осталось 2 попытки»."
+  },
+  "titleSignup": {
+   "kind": "title1",
+   "page": "home",
+   "text": "Регистрация — создание личного кабинета",
+   "x": 0,
+   "y": 2240,
+   "maxW": 6000
+  },
+  "titleReset": {
+   "kind": "title1",
+   "page": "home",
+   "text": "Забыли пароль",
+   "x": 0,
+   "y": 3740,
+   "maxW": 6900
+  },
+  "flowSignup": {
+   "page": "home",
+   "x": 6080,
+   "y": 2540,
+   "w": 420,
+   "size": "l",
+   "fill": "blue",
+   "text": "Регистрация: «Создать кабинет» на странице входа → имя, WhatsApp, почта, пароль → код из письма → кабинет создан → запись на консультацию.\nОшибки показываем у каждого поля; введённое не стирается."
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Phone.dc.html",
+  "RoomEndConfirm.dc.html",
+  "MainDark.dc.html",
+  "RoomCode.dc.html",
+  "Waiting.dc.html",
+  "End.dc.html",
+  "RoomConnectionMenu.dc.html",
+  "RoomConnectionSuggest.dc.html",
+  "RoomSwitched.dc.html",
+  "RoomSwitchedWhatsApp.dc.html",
+  "MainKy.dc.html",
+  "PhoneKy.dc.html",
+  "WaitingKy.dc.html",
+  "EndKy.dc.html",
+  "CabinetLogin.dc.html",
+  "CabinetLoginVerify.dc.html",
+  "CabinetLoginLost.dc.html",
+  "CabinetMain.dc.html",
+  "CabinetCreated.dc.html",
+  "CabinetLoginLink.dc.html",
+  "CabinetEmpty.dc.html",
+  "PhoneList.dc.html",
+  "PhoneForm.dc.html",
+  "BookRequest.dc.html",
+  "BookConfirmed.dc.html",
+  "PayUpload.dc.html",
+  "PaySent.dc.html",
+  "BookLocked.dc.html",
+  "PayPhone.dc.html",
+  "PayEmail.dc.html",
+  "Payments.dc.html",
+  "PaymentsReject.dc.html",
+  "PaymentsUnpaid.dc.html",
+  "PaymentsPhone.dc.html",
+  "CabinetSettings.dc.html",
+  "CabinetSettingsSecurity.dc.html",
+  "CabinetSettingsSecurityOn.dc.html",
+  "CabinetSettingsSchedule.dc.html",
+  "CabinetSettingsPayment.dc.html",
+  "ClientAccount.dc.html",
+  "ClientAccountPending.dc.html",
+  "ClientRequestLink.dc.html",
+  "ClientRequestLinkSent.dc.html",
+  "AiBookHelper.dc.html",
+  "AiPrepList.dc.html",
+  "AiRoomClient.dc.html",
+  "AiSummary.dc.html",
+  "AiReceipt.dc.html",
+  "AiCabinetInbox.dc.html",
+  "AiLawyerRoom.dc.html",
+  "AiDraftReview.dc.html",
+  "AiPayments.dc.html",
+  "RoomAssistant.dc.html",
+  "CabinetAssistant.dc.html",
+  "CabinetAssistantKy.dc.html",
+  "Home.dc.html",
+  "ClientLogin.dc.html",
+  "ClientLoginWrong.dc.html",
+  "ClientLoginLocked.dc.html",
+  "LoginCodeEmail.dc.html",
+  "ClientLoginCode.dc.html",
+  "ClientLoginCodeWrong.dc.html",
+  "ClientSignup.dc.html",
+  "ClientSignupErrors.dc.html",
+  "ClientSignupVerify.dc.html",
+  "ClientSignupDone.dc.html",
+  "ClientReset.dc.html",
+  "ClientResetSent.dc.html",
+  "ResetEmail.dc.html",
+  "ClientResetNew.dc.html",
+  "ClientResetDone.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "home",
+   "name": "Главная и вход клиента"
+  },
+  {
+   "id": "room",
+   "name": "Комната консультации"
+  },
+  {
+   "id": "cabinet",
+   "name": "Кабинет юриста"
+  },
+  {
+   "id": "booking",
+   "name": "Запись и оплата"
+  },
+  {
+   "id": "ai",
+   "name": "ИИ-помощник"
+  }
+ ],
+ "title": "Комната консультации"
+}
