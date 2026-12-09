@@ -3,24 +3,15 @@
   import { page } from '$app/state';
   import { useI18n } from '#lib/i18n/context.js';
   import { LANGS } from '#lib/i18n/languages.js';
+  import SegmentedControl from '../ui/SegmentedControl.svelte';
 
   const { t, lang } = useI18n();
+  const options = $derived(LANGS.map((code) => ({ value: code, label: t(`lang.${code}`) })));
 </script>
 
 {#if LANGS.length > 1}
-  <form method="POST" action="/api/lang" class="switch" role="group" aria-label={t('lang.group')}>
+  <form method="POST" action="/api/lang">
     <input type="hidden" name="back" value={page.url.pathname + page.url.search} />
-    {#each LANGS as code (code)}
-      <button type="submit" name="lang" value={code} aria-pressed={lang() === code}>{t(`lang.${code}`)}</button>
-    {/each}
+    <SegmentedControl {options} value={lang()} label={t('lang.group')} name="lang" />
   </form>
 {/if}
-
-<style>
-  .switch { display: flex; padding: var(--space-1); gap: var(--space-1); border-radius: var(--radius-m); background: var(--surface-2); }
-  button {
-    min-width: 56px; height: var(--tap-min); border: 0; border-radius: var(--radius-s);
-    background: transparent; color: var(--muted); font-weight: 600; font-size: var(--fs-note); cursor: pointer;
-  }
-  button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
-</style>

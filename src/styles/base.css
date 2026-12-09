@@ -1,4 +1,4 @@
-/* Base rules for all pages. Colours and sizes — only variables from tokens.css. */
+/* Base rules for all pages. Colours and sizes — only variables (tokens.css → themes.css). */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -9,13 +9,21 @@ body {
   font-size: var(--fs-body);
   line-height: 1.5;
 }
-a { color: var(--primary); }
+a { color: var(--primary); text-underline-offset: 2px; }
 a:hover { color: var(--text); }
-button { font-family: inherit; }
+button, input, textarea, select { font-family: inherit; }
 img { max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--check-color); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+.num { font-variant-numeric: tabular-nums; }
+@media print {
+  body { background: none; }
+}
+
+/* A palette wrapper also sets its own text colour (used when parts of different palettes are nested). */
+.bk, .cab, .room { color: var(--text); }

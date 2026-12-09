@@ -1,2 +1,222 @@
-/* Themes: the client side follows the system light/dark setting (spec 3.10).
-   Room (.room, light and dark), cabinet (.cab) and AI palettes — stage 1. */
+/* Palettes: map the raw values from tokens.css to the semantic variables components use.
+   Components never read --bk-*, --cab-*, --dark-* directly — only --bg, --surface, --accent, …
+   .bk  — client side (site, booking, payment, account) — also the default for :root
+   .room — consultation room (same light values as .bk, plus dark)
+   .cab — lawyer cabinet (always light)
+   Client side and room follow the system light/dark setting (spec 3.10); data-theme forces one. */
+
+:root,
+.bk,
+.room {
+  --bg: var(--bk-bg);
+  --surface: var(--bk-surface);
+  --surface-2: var(--bk-surface-2);
+  --line: var(--bk-line);
+  --field: var(--bk-field);
+  --text: var(--bk-text);
+  --muted: var(--bk-muted);
+  --primary: var(--bk-primary);
+  --primary-soft: var(--bk-primary-soft);
+  --on-primary: var(--bk-on-primary);
+  --accent: var(--bk-accent);
+  --accent-soft: var(--bk-accent-soft);
+  --on-accent: var(--bk-on-accent);
+  --danger: var(--bk-danger);
+  --danger-soft: var(--bk-danger-soft);
+  --danger-line: var(--bk-danger-line);
+  --on-danger: var(--bk-on-danger);
+  --warn-bg: var(--bk-warn-bg);
+  --warn-line: var(--bk-warn-line);
+  --warn-text: var(--bk-warn-text);
+  --ok-bg: var(--bk-accent-soft);
+  --ok-line: var(--bk-accent-soft);
+  --ok-text: var(--bk-accent);
+  --video: var(--bk-video);
+  --paper: var(--bk-paper);
+  --cursor: var(--bk-cursor);
+  --on-cursor: var(--bk-on-cursor);
+  --upload-line: var(--bk-upload-line);
+  --toast-bg: var(--bk-primary);
+  --toast-text: var(--bk-on-primary);
+  --toast-muted: var(--bk-toast-muted);
+  --ai: var(--ai-color);
+  --ai-soft: var(--ai-soft-color);
+  --ai-line: var(--ai-line-color);
+  --ai-bubble: var(--ai-bubble-color);
+
+  /* knobs that differ between client side and cabinet */
+  --strong: var(--bk-primary);
+  --on-strong: var(--bk-on-primary);
+  --btn-primary-border: transparent;
+  --choice-on-border: var(--bk-primary);
+  --choice-on-bg: var(--bk-primary-soft);
+  --check-color: var(--bk-accent);
+  --focus: var(--bk-accent);
+  --modal-border: transparent;
+  --badge-bg: var(--bk-accent);
+  --badge-text: var(--bk-on-accent);
+  --avatar-bg: var(--bk-primary-soft);
+  --logo-bg: transparent;
+
+  color-scheme: light;
+}
+
+.cab {
+  --bg: var(--cab-bg);
+  --surface: var(--cab-surface);
+  --surface-2: var(--cab-surface-2);
+  --line: var(--cab-line);
+  --field: var(--cab-field);
+  --text: var(--cab-text);
+  --muted: var(--cab-muted);
+  --primary: var(--cab-navy);
+  --primary-soft: var(--cab-peach);
+  --on-primary: var(--cab-on-navy);
+  --accent: var(--cab-accent);
+  --accent-soft: var(--cab-peach);
+  --on-accent: var(--cab-on-accent);
+  --danger: var(--cab-danger);
+  --danger-soft: var(--cab-danger-soft);
+  --danger-line: var(--cab-danger-line);
+  --on-danger: var(--cab-on-navy);
+  --warn-bg: var(--cab-warn-bg);
+  --warn-line: var(--cab-warn-line);
+  --warn-text: var(--cab-warn-text);
+  --ok-bg: var(--cab-ok-bg);
+  --ok-line: var(--cab-ok-line);
+  --ok-text: var(--cab-ok-text);
+  --upload-line: var(--cab-line);
+  --toast-bg: var(--cab-navy);
+  --toast-text: var(--cab-on-navy);
+  --toast-muted: var(--bk-toast-muted);
+  --ai: var(--ai-color);
+  --ai-soft: var(--ai-soft-color);
+  --ai-line: var(--ai-line-color);
+  --ai-bubble: var(--ai-bubble-color);
+  --peach: var(--cab-peach);
+  --peach-line: var(--cab-peach-line);
+  --today: var(--cab-today);
+  --today-line: var(--cab-today-line);
+  --soon: var(--cab-soon);
+  --soon-line: var(--cab-soon-line);
+  --done: var(--cab-done);
+
+  --strong: var(--cab-navy);
+  --on-strong: var(--cab-on-navy);
+  --btn-primary-border: var(--cab-navy);
+  --choice-on-border: var(--cab-navy);
+  --choice-on-bg: var(--cab-peach);
+  --check-color: var(--cab-navy);
+  --focus: var(--cab-navy);
+  --modal-border: var(--cab-navy);
+  --badge-bg: var(--cab-accent);
+  --badge-text: var(--cab-on-accent);
+  --avatar-bg: var(--cab-peach);
+  --logo-bg: transparent;
+
+  color-scheme: light;
+}
+
+/* Dark values, shared by the system setting and data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']),
+  .bk:not([data-theme='light']),
+  .room:not([data-theme='light']) {
+    --bg: var(--dark-bg);
+    --surface: var(--dark-surface);
+    --surface-2: var(--dark-surface-2);
+    --line: var(--dark-line);
+    --field: var(--dark-field);
+    --text: var(--dark-text);
+    --muted: var(--dark-muted);
+    --primary: var(--dark-primary);
+    --primary-soft: var(--dark-primary-soft);
+    --on-primary: var(--dark-on-primary);
+    --accent: var(--dark-accent);
+    --accent-soft: var(--dark-accent-soft);
+    --on-accent: var(--dark-on-accent);
+    --danger: var(--dark-danger);
+    --danger-soft: var(--dark-danger-soft);
+    --danger-line: var(--dark-danger-line);
+    --on-danger: var(--dark-on-danger);
+    --warn-bg: var(--dark-warn-bg);
+    --warn-line: var(--dark-warn-line);
+    --warn-text: var(--dark-warn-text);
+    --ok-bg: var(--dark-accent-soft);
+    --ok-line: var(--dark-accent-soft);
+    --ok-text: var(--dark-accent);
+    --video: var(--dark-video);
+    --paper: var(--dark-paper);
+    --cursor: var(--dark-cursor);
+    --on-cursor: var(--dark-on-cursor);
+    --upload-line: var(--dark-upload-line);
+    --toast-bg: var(--dark-surface-2);
+    --toast-text: var(--dark-text);
+    --toast-muted: var(--dark-toast-muted);
+    --ai: var(--dark-ai);
+    --ai-soft: var(--dark-ai-soft);
+    --ai-line: var(--dark-ai-line);
+    --ai-bubble: var(--dark-ai-bubble);
+    --strong: var(--dark-primary);
+    --on-strong: var(--dark-on-primary);
+    --choice-on-border: var(--dark-primary);
+    --choice-on-bg: var(--dark-primary-soft);
+    --check-color: var(--dark-accent);
+    --focus: var(--dark-accent);
+    --badge-bg: var(--dark-accent);
+    --badge-text: var(--dark-on-accent);
+    --avatar-bg: var(--dark-primary-soft);
+    --logo-bg: var(--dark-text);
+    color-scheme: dark;
+  }
+}
+
+/* Forced dark (showcase, tests): same values as above */
+[data-theme='dark'] {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --line: var(--dark-line);
+  --field: var(--dark-field);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --primary: var(--dark-primary);
+  --primary-soft: var(--dark-primary-soft);
+  --on-primary: var(--dark-on-primary);
+  --accent: var(--dark-accent);
+  --accent-soft: var(--dark-accent-soft);
+  --on-accent: var(--dark-on-accent);
+  --danger: var(--dark-danger);
+  --danger-soft: var(--dark-danger-soft);
+  --danger-line: var(--dark-danger-line);
+  --on-danger: var(--dark-on-danger);
+  --warn-bg: var(--dark-warn-bg);
+  --warn-line: var(--dark-warn-line);
+  --warn-text: var(--dark-warn-text);
+  --ok-bg: var(--dark-accent-soft);
+  --ok-line: var(--dark-accent-soft);
+  --ok-text: var(--dark-accent);
+  --video: var(--dark-video);
+  --paper: var(--dark-paper);
+  --cursor: var(--dark-cursor);
+  --on-cursor: var(--dark-on-cursor);
+  --upload-line: var(--dark-upload-line);
+  --toast-bg: var(--dark-surface-2);
+  --toast-text: var(--dark-text);
+  --toast-muted: var(--dark-toast-muted);
+  --ai: var(--dark-ai);
+  --ai-soft: var(--dark-ai-soft);
+  --ai-line: var(--dark-ai-line);
+  --ai-bubble: var(--dark-ai-bubble);
+  --strong: var(--dark-primary);
+  --on-strong: var(--dark-on-primary);
+  --choice-on-border: var(--dark-primary);
+  --choice-on-bg: var(--dark-primary-soft);
+  --check-color: var(--dark-accent);
+  --focus: var(--dark-accent);
+  --badge-bg: var(--dark-accent);
+  --badge-text: var(--dark-on-accent);
+  --avatar-bg: var(--dark-primary-soft);
+  --logo-bg: var(--dark-text);
+  color-scheme: dark;
+}
