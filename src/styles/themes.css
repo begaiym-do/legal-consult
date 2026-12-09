@@ -3,7 +3,8 @@
    .bk  — client side (site, booking, payment, account) — also the default for :root
    .room — consultation room (same light values as .bk, plus dark)
    .cab — lawyer cabinet (always light)
-   Client side and room follow the system light/dark setting (spec 3.10); data-theme forces one. */
+   The client site (.bk, :root) is always light — owner's decision on spec 3.10, stage 1.
+   The room follows the system light/dark setting (mockup Main / MainDark); data-theme forces one. */
 
 :root,
 .bk,
@@ -119,8 +120,6 @@
 
 /* Dark values, shared by the system setting and data-theme="dark" */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']),
-  .bk:not([data-theme='light']),
   .room:not([data-theme='light']) {
     --bg: var(--dark-bg);
     --surface: var(--dark-surface);
