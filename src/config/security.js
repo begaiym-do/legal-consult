@@ -1,0 +1,71 @@
+// Site protection: external origins for CSP, Permissions-Policy, rate limits.
+// Edited by the developer (Claude Code). A new external service = a new origin here (rule 17 in CLAUDE.md).
+
+/**
+ * External origins the browser may load.
+ * Anything not listed here is blocked by the Content-Security-Policy.
+ */
+export const externalOrigins = {
+  supabase: ['https://*.supabase.co', 'wss://*.supabase.co'],
+  daily: ['https://*.daily.co', 'wss://*.daily.co'],
+  whereby: ['https://*.whereby.com'],
+  googleDocs: ['https://docs.google.com'],
+  googleFontsCss: ['https://fonts.googleapis.com'],
+  googleFontsFiles: ['https://fonts.gstatic.com'],
+  // Speech recognition service is chosen in stage 7
+  speech: []
+};
+
+const o = externalOrigins;
+const https = (list) => list.filter((u) => u.startsWith('https://'));
+
+/** CSP directives. SvelteKit adds nonces to its own scripts and styles. */
+export const cspDirectives = {
+  'default-src': ['self'],
+  'script-src': ['self', ...https(o.daily)],
+  'style-src': ['self', ...o.googleFontsCss],
+  // style="" attributes (needed by the video service and Svelte transitions)
+  'style-src-attr': ['unsafe-inline'],
+  'font-src': ['self', ...o.googleFontsFiles],
+  'img-src': ['self', 'data:', 'blob:', ...https(o.supabase)],
+  'media-src': ['self', 'blob:'],
+  'connect-src': ['self', ...o.supabase, ...o.daily, ...o.whereby, ...o.speech],
+  'frame-src': [...https(o.daily), ...https(o.whereby), ...o.googleDocs],
+  'worker-src': ['self', 'blob:'],
+  'object-src': ['none'],
+  'base-uri': ['self'],
+  'form-action': ['self'],
+  'frame-ancestors': ['none'],
+  'upgrade-insecure-requests': true
+};
+
+/** Pages that need camera and microphone (room and speech test). */
+export const mediaPaths = [/^\/room\//, /^\/cabinet\/consultations\/[^/]+\/room/, /^\/dev\/speech-test/];
+
+/** Pages with personal data: the browser must not cache them. */
+export const noStorePaths = [/^\/cabinet/, /^\/account/, /^\/pay\//, /^\/room\//];
+
+/**
+ * Paths that accept unsafe methods without an Origin header (server-to-server calls).
+ * None for now: cron calls the site with GET.
+ */
+export const originCheckExceptions = [];
+
+/**
+ * Rate limits (spec 4.4). max — how many times, seconds — within what window.
+ * These are proposals and may be changed.
+ */
+export const rateLimits = {
+  clientPasswordPerEmail: { max: 5, seconds: 15 * 60 },
+  clientPasswordPerIp: { max: 20, seconds: 60 * 60 },
+  emailCodeResendPerEmail: { max: 5, seconds: 60 * 60 },
+  signupPerIp: { max: 5, seconds: 60 * 60 },
+  resetPerEmail: { max: 3, seconds: 60 * 60 },
+  resetPerIp: { max: 10, seconds: 60 * 60 },
+  lawyerPassword: { max: 5, seconds: 15 * 60 },
+  bookingPerPhone: { max: 5, seconds: 24 * 60 * 60 },
+  bookingPerIp: { max: 20, seconds: 24 * 60 * 60 },
+  aiClientPerItem: { max: 5, seconds: 24 * 60 * 60 },
+  aiClientPerIp: { max: 30, seconds: 24 * 60 * 60 },
+  uploadsPerClient: { max: 20, seconds: 24 * 60 * 60 }
+};

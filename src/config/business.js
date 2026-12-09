@@ -1,0 +1,46 @@
+// Можно править: числа и сроки бизнеса (цена минуты, лимиты, сроки).
+// Нельзя: менять названия ключей, писать формулы или код. Цену минуты меняйте только вместе с новой версией соглашения.
+
+export default {
+  // Цена одной полной минуты консультации, сом
+  pricePerMinute: 100,
+  // Валюта, как она пишется в тексте
+  currency: 'сом',
+  // Максимальная длина описания проблемы без ИИ, символов
+  problemMaxLength: 300,
+  // Полный рассказ клиента при записи с ИИ, символов
+  intakeMaxLength: 3000,
+  // Код комнаты: цифр, попыток до паузы, пауза в минутах
+  roomCodeDigits: 4,
+  roomCodeAttempts: 5,
+  roomCodeLockMinutes: 15,
+  // Код платежа: цифр
+  paymentCodeDigits: 6,
+  // Код из письма при входе клиента
+  emailCodeDigits: 6,
+  emailCodeMinutes: 10,
+  emailCodeAttempts: 3,
+  emailCodeResendSeconds: 60,
+  // Пароль клиента: ошибок до паузы и пауза в минутах
+  passwordAttempts: 5,
+  passwordLockMinutes: 15,
+  passwordMinLength: 8,
+  // Ссылка «Забыли пароль» действует, часов
+  passwordResetHours: 1,
+  // Длительности консультации, минут
+  durations: [30, 60, 90],
+  // Расписание по умолчанию (юрист меняет его в кабинете)
+  schedule: {
+    slotMinutes: 60,
+    breakMinutes: 30,
+    minHoursBefore: 3,
+    daysAhead: 14
+  },
+  // Сроки хранения по умолчанию, дней (юрист меняет их в Настройки → ИИ)
+  retentionDays: {
+    transcriptAfterSummary: 30,
+    aiUsageLog: 365
+  },
+  // Часовой пояс сайта
+  timeZone: 'Asia/Bishkek'
+};
