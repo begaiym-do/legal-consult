@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход в кабинет — код из приложения</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.cab{--bg:#FBF6EE;--surface:#FFFFFF;--surface-2:#F5EDE1;--line:#E3D8C7;--field:#FFFDF9;--text:#1C2333;--muted:#545B68;--navy:#1C2333;--on-navy:#FFFFFF;--accent:#D9BC80;--on-accent:#1C2333;--peach:#F4E9D3}
+.cab input::placeholder{color:#7A808B}
+a{color:var(--text)}a:hover{color:#545B68}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="cab" style="min-height: 1000px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 18px">Кабинет юриста</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации по самостоятельной правовой защите</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: stretch">
+
+    <figure style="flex: 1 1 480px; min-width: 0; margin: 0; box-sizing: border-box; padding: 40px; background: var(--peach); border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center">
+      <img src="/_blob/b904b098b02fd6e69ce1f6c4e4d1a022" alt="Иллюстрация: весы правосудия между колоннами, свиток закона и солнце" width="1600" height="1067" style="display: block; width: 100%; max-width: 640px; height: auto">
+    </figure>
+
+    <section style="flex: 1 1 520px; min-width: 0; box-sizing: border-box; padding: 40px 56px; display: flex; align-items: center">
+      <div style="width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 20px">
+        <form aria-labelledby="v-title" style="margin: 0; display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px; border-radius: 999px; background: var(--surface-2); font-size: 14px; font-weight: 600">
+              <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--on-navy); display: flex; align-items: center; justify-content: center; font-size: 13px">2</span>
+              Шаг 2 из 2
+            </span>
+            <h1 id="v-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 38px; line-height: 1.15; font-weight: 700">Код из приложения</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">Откройте Google Authenticator на телефоне и введите 6 цифр под «Правовая защита».</p>
+          </div>
+
+          <fieldset style="margin: 0; padding: 0; border: 0">
+            <legend style="padding: 0; margin-bottom: 10px; font-size: 15px; font-weight: 600">Код входа</legend>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <input type="text" inputmode="numeric" maxlength="1" value="5" aria-label="Цифра 1 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+              <input type="text" inputmode="numeric" maxlength="1" value="1" aria-label="Цифра 2 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+              <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Цифра 3 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+              <span aria-hidden="true" style="width: 6px"></span>
+              <input type="text" inputmode="numeric" maxlength="1" value="3" aria-label="Цифра 4 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+              <input type="text" inputmode="numeric" maxlength="1" value="0" aria-label="Цифра 5 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+              <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Цифра 6 из 6" style="width: 54px; height: 64px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 28px; font-weight: 700">
+            </div>
+          </fieldset>
+
+          <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer">
+            <input type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #1C2333">
+            Не спрашивать код на этом устройстве 30 дней
+          </label>
+
+          <button type="submit" style="min-height: 56px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 17px; font-weight: 700; cursor: pointer">Войти</button>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 4px 20px">
+            <a href="CabinetLoginLost.dc.html" aria-expanded="{lostExpanded}" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600">Потеряли телефон?</a>
+            <a href="CabinetLogin.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: var(--muted)">Назад к паролю</a>
+          </div>
+        </form>
+
+        <sc-if value="{isLost}" hint-placeholder-val="{ false }">
+          <section aria-labelledby="lost-title" style="padding: 18px 20px; border-radius: 16px; background: var(--peach); border: 1px solid #DCCAA2; display: flex; flex-direction: column; gap: 10px">
+            <h2 id="lost-title" style="margin: 0; font-size: 18px; font-weight: 700">Если телефона нет под рукой</h2>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+              <li><strong>Новый телефон?</strong> Установите Google Authenticator и войдите в тот же Google-аккаунт — коды вернутся сами.</li>
+              <li><strong>Есть запасное устройство?</strong> Откройте Google Authenticator на нём и введите код оттуда.</li>
+              <li><strong>Нет ни того, ни другого?</strong> Напишите администратору сайта: [имя и контакт администратора]. Он сбросит вход в два шага, и вы настроите его заново.</li>
+            </ol>
+          </section>
+        </sc-if>
+      </div>
+    </section>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["code","lost"],"default":"code"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const isLost = (this.props.state ?? 'code') === 'lost';
+    return { isLost, lostExpanded: isLost ? 'true' : 'false' };
+  }
+}
+</script>
+</body>
+</html>

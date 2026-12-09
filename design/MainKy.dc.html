@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>Консультация бөлмөсү — компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.room{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--on-primary:#FFFFFF;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF;--danger:#B42318;--on-danger:#FFFFFF;--video:#243049;--warn-bg:#FAEFD8;--warn-line:#E8D2A2;--warn-text:#64420F;--paper:#FFFDF8;--cursor:#B4491F;--on-cursor:#FFFFFF}
+.room[data-theme="dark"]{--bg:#12161F;--surface:#1A2030;--surface-2:#212839;--line:#313A4F;--text:#EFE8DC;--muted:#AEB4C0;--primary:#B9C6E4;--primary-soft:#26304A;--on-primary:#10172A;--accent:#6CCBA2;--accent-soft:#183528;--on-accent:#08170F;--danger:#E8574D;--on-danger:#1C0605;--video:#0C1018;--warn-bg:#2B2416;--warn-line:#4A3C20;--warn-text:#F0CD92;--paper:#1E2536;--cursor:#E9875B;--on-cursor:#1A0D05}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="room" data-theme="{{theme}}" style="min-height: 900px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: адилеттин таразасы" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: #FFFCF6">
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Укуктук коргоо</span>
+      <span style="font-size: 13px; color: var(--muted)">Н. Токтакуновдун консультациялары</span>
+    </div>
+  </div>
+  <div style="width: 1px; height: 36px; background: var(--line)"></div>
+  <div style="display: flex; flex-direction: column; line-height: 1.3; flex: 1 1 260px; min-width: 0">
+    <span style="font-size: 13px; color: var(--muted)">Консультациянын темасы</span>
+    <span style="font-weight: 600; font-size: 17px">Маалымкат берүүдөн баш тартууга даттануу</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 12px; background: var(--surface-2)" aria-label="60 мүнөттөн 24 мүнөт 15 секунд өттү">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color: var(--muted)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">24:15 <span style="font-weight: 400; color: var(--muted)">/ 60:00</span></span>
+      <div style="width: 120px; height: 4px; border-radius: 2px; background: var(--line)"><div style="width: 40%; height: 4px; border-radius: 2px; background: var(--primary)"></div></div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">НТ</div>
+    <div style="display: flex; flex-direction: column; line-height: 1.25">
+      <span style="font-weight: 600; font-size: 15px">Нурбек Токтакунов</span>
+      <span style="font-size: 13px; color: var(--muted)">Сиздин юристиңиз</span>
+    </div>
+  </div>
+  <div role="group" aria-label="Интерфейстин тили" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+    <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">РУ</button>
+    <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">КЫР</button>
+  </div>
+</header>
+
+<main style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 24px; align-items: stretch">
+
+  <section aria-label="Видеобайланыш" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="position: relative; height: 300px; border-radius: 16px; background: var(--video); overflow: hidden; display: flex; align-items: center; justify-content: center">
+      <div style="width: 96px; height: 96px; border-radius: 50%; background: #3A4A68; color: #F3EBDC; display: flex; align-items: center; justify-content: center; font-family: 'PT Serif', Georgia, serif; font-size: 32px; font-weight: 700">НТ</div>
+      <div style="position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 8px; background: rgba(12,16,24,0.72); color: #F3EBDC; font-size: 14px; font-weight: 500">Нурбек Токтакунов</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative; width: 168px; height: 112px; border-radius: 12px; background: #36415A; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C9CFD9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <div style="position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(12,16,24,0.72); color: #F3EBDC; font-size: 13px; font-weight: 500">Сиз</div>
+      </div>
+      <div role="status" style="flex: 1 1 auto; display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 13px; line-height: 1.4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>
+        <span>Байланыш начар. Видео жайлашы мүмкүн — документ баары бир сакталат.</span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto">
+      <button type="button" aria-pressed="true" style="min-height: 72px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        Микрофон
+      </button>
+      <button type="button" aria-pressed="true" style="min-height: 72px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+        Камера
+      </button>
+      <button type="button" style="min-height: 72px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M12 13V7"/><path d="M9 10l3-3 3 3"/></svg>
+        Экран
+      </button>
+    </div>
+    <button type="button" style="min-height: 52px; border: 0; border-radius: 12px; background: var(--danger); color: var(--on-danger); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 600; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5c-2.3-.8-4.7-.8-7 0V15.5l-3 1.5z"/></svg>
+      Аяктоо
+    </button>
+  </section>
+
+  <section aria-label="Документ" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--primary)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+      <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+        <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 22px; font-weight: 700">Маалымкат берүүдөн баш тартууга даттануу</h1>
+        <span style="font-size: 13px; color: var(--muted)">Google Документ · азыр түзөтүп жатышат: сиз жана Нурбек</span>
+      </div>
+      <span role="status" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-size: 14px; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        Сакталды
+      </span>
+    </div>
+    <div style="flex: 1 1 auto; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); padding: 28px; display: flex; justify-content: center">
+      <article style="width: 100%; max-width: 640px; box-sizing: border-box; background: var(--paper); border-radius: 4px; box-shadow: 0 1px 3px rgba(28,35,51,0.12); padding: 48px 56px; font-family: 'PT Serif', Georgia, serif; font-size: 17px; line-height: 1.6; color: var(--text)">
+        <div style="margin-left: 50%; margin-bottom: 28px; font-size: 16px">[Органдын аталышы] жетекчисине<br>[Арыз берүүчүнүн аты-жөнү],<br>дареги: [арыз берүүчүнүн дареги]</div>
+        <h2 style="margin: 0; text-align: center; font-size: 19px; font-weight: 700; letter-spacing: 0.08em">ДАТТАНУУ</h2>
+        <p style="margin: 2px 0 20px; text-align: center; font-size: 16px">маалымкат берүүдөн баш тартууга</p>
+        <p style="margin: 0 0 14px; text-indent: 2em">[Күнү] мен [органдын аталышы] мекемесине [кандай] маалымкат берүү жөнүндө жазуу жүзүндөгү арыз менен кайрылдым. Мага себебин түшүндүрбөстөн жана жазуу жүзүндө жооп бербестен, оозеки баш тартышты.</p>
+        <p style="margin: 0 0 14px; text-indent: 2em">Баш тартууну мыйзамсыз деп эсептейм. Кыргыз Республикасынын «Жарандардын кайрылууларын кароо тартиби жөнүндө» Мыйзамына ылайык, кайрылууга маңызы боюнча жооп берилиши керек.</p>
+        <p style="margin: 0 0 6px; position: relative"><span style="position: relative">Суранам:<span style="position: absolute; right: -6px; top: 2px; width: 2px; height: 22px; background: var(--cursor)"></span><span style="position: absolute; left: 100%; top: -20px; margin-left: -6px; padding: 1px 6px; border-radius: 4px 4px 4px 0; background: var(--cursor); color: var(--on-cursor); font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; white-space: nowrap">Нурбек</span></span></p>
+        <p style="margin: 0 0 4px; padding-left: 2em">1. Мага [кандай] маалымкатты белгиленген мөөнөттө берүүнү.</p>
+        <p style="margin: 0; padding-left: 2em">2. Бул кайрылууга жазуу жүзүндө жооп берүүнү.</p>
+      </article>
+    </div>
+  </section>
+
+  <aside aria-label="Мыйзам" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+    <div>
+      <h2 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 22px; font-weight: 700">Мыйзам</h2>
+      <p style="margin: 2px 0 0; font-size: 14px; color: var(--muted)">КР Юстиция министрлигинин базасындагы актылар</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="law-link-ky" style="font-size: 15px; font-weight: 500">Актынын шилтемесин коюңуз</label>
+      <div style="display: flex; gap: 8px">
+        <input id="law-link-ky" type="url" placeholder="cbd.minjust.gov.kg/…" style="flex: 1 1 auto; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-family: inherit; font-size: 15px">
+        <button type="button" style="height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--primary); background: transparent; color: var(--primary); font-size: 15px; font-weight: 600; cursor: pointer">Кошуу</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase">Ачык мыйзамдар · 3</span>
+      <div style="padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600; font-size: 15px; line-height: 1.35">«Жарандардын кайрылууларын кароо тартиби жөнүндө» КР Мыйзамы</span>
+          <span style="font-size: 13px; color: var(--muted)">2007-жылдын 4-майы, № 67</span>
+        </div>
+        <button type="button" style="flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; cursor: pointer">Ачуу</button>
+      </div>
+      <div style="padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600; font-size: 15px; line-height: 1.35">КР Жарандык кодекси (I бөлүк)</span>
+          <span style="font-size: 13px; color: var(--muted)">1996-жылдын 8-майы, № 15</span>
+        </div>
+        <button type="button" style="flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; cursor: pointer">Ачуу</button>
+      </div>
+      <div style="padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600; font-size: 15px; line-height: 1.35">Кыргыз Республикасынын Конституциясы</span>
+          <span style="font-size: 13px; color: var(--muted)">2021-жылдын 5-майы</span>
+        </div>
+        <button type="button" style="flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; cursor: pointer">Ачуу</button>
+      </div>
+    </div>
+    <a href="https://cbd.minjust.gov.kg/" target="_blank" style="margin-top: auto; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--primary); color: var(--primary); font-size: 15px; font-weight: 600; text-decoration: none; text-align: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      Минюсттун мыйзамдар базасынан издөө
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+  </aside>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

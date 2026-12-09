@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Консультация завершена</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.room{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--on-primary:#FFFFFF;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF}
+.room[data-theme="dark"]{--bg:#12161F;--surface:#1A2030;--surface-2:#212839;--line:#313A4F;--text:#EFE8DC;--muted:#AEB4C0;--primary:#B9C6E4;--primary-soft:#26304A;--on-primary:#10172A;--accent:#6CCBA2;--accent-soft:#183528;--on-accent:#08170F}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="room" data-theme="{{theme}}" style="min-height: 900px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: #FFFCF6">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации Н. Токтакунова</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; justify-content: center; align-items: center; padding: 32px 24px">
+    <div style="width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+      <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 42px; line-height: 1.12; font-weight: 700">Консультация завершена</h1>
+      <p style="margin: 0; font-size: 18px; color: var(--muted)">Документ сохранён в личном кабинете. Его можно открыть, распечатать или дописать в любое время.</p>
+
+      <div style="width: 100%; box-sizing: border-box; margin-top: 6px; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; text-align: left">
+        <div style="width: 52px; height: 52px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+        </div>
+        <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+          <span style="font-weight: 600; font-size: 17px">Жалоба на отказ в выдаче справки</span>
+          <span style="font-size: 14px; color: var(--muted)">Сохранено сегодня в 18:58 · законы к документу: 3</span>
+        </div>
+        <button type="button" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 600; cursor: pointer">Открыть документ</button>
+      </div>
+
+      <div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="padding: 14px 16px; border-radius: 14px; background: var(--surface-2); text-align: left; display: flex; flex-direction: column">
+          <span style="font-size: 14px; color: var(--muted)">Длительность</span>
+          <span style="font-weight: 600; font-size: 17px">58 минут</span>
+        </div>
+        <div style="padding: 14px 16px; border-radius: 14px; background: var(--surface-2); text-align: left; display: flex; flex-direction: column">
+          <span style="font-size: 14px; color: var(--muted)">Юрист</span>
+          <span style="font-weight: 600; font-size: 17px">Нурбек Токтакунов</span>
+        </div>
+      </div>
+
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Перейти в личный кабинет</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

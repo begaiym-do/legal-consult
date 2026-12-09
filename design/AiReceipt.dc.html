@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ИИ: проверка чека</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--field:#FFFFFF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF;--ai:#4A4387;--ai-soft:#E9E6F5;--ai-line:#CBC5E6;--warn:#8A4B0F;--warn-soft:#FBE9D2}
+a{color:var(--text)}a:hover{color:#000}
+button{font-family:inherit}
+.pg input::placeholder,.pg textarea::placeholder{color:#767C87}
+</style>
+</helmet>
+<div class="pg" style="min-height: 1000px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации Н. Токтакунова</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+  <div style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; padding: 28px 24px 0">
+    <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.15; font-weight: 700">Загрузите чек об оплате</h1>
+    <p style="margin: 6px 0 0; font-size: 17px; color: var(--muted)">Помощник прочитает чек и проверит сумму и код — до того, как его увидит юрист.</p>
+  </div>
+  <main style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 32px; align-items: flex-start">
+    <section aria-label="Загруженный чек" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; align-items: center">
+      <div style="width: 240px; box-sizing: border-box; padding: 18px; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; color: #1C2333">
+        <div style="text-align: center; font-weight: 700">[ БАНК ]</div>
+        <div style="text-align: center">Перевод выполнен</div>
+        <div style="border-top: 1px dashed #999; margin: 8px 0"></div>
+        <div>Получатель: Н. Токтакунов</div>
+        <div>Сумма: <b>5 800 KGS</b></div>
+        <div>Назначение: <b>NT-4827</b></div>
+        <div>04.12.2026 19:12</div>
+      </div>
+      <span style="font-size: 15px; color: var(--muted)">chek_04-12.jpg</span>
+      <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Заменить фото</button>
+    </section>
+    <section aria-labelledby="c5-t" style="flex: 1.8 1 560px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ai-soft); color: var(--ai); font-size: 13px; font-weight: 600; border: 1px solid var(--ai-line)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Чек проверил ИИ</span>
+      <h2 id="c5-t" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Всё совпадает</h2>
+      <table style="width: 100%; border-collapse: collapse; font-size: 16px">
+        <thead><tr style="color: var(--muted); font-size: 14px"><th scope="col" style="text-align: left; padding: 0 8px 8px 0; font-weight: 500">Поле</th><th scope="col" style="text-align: left; padding: 0 8px 8px; font-weight: 500">В чеке</th><th scope="col" style="text-align: left; padding: 0 8px 8px; font-weight: 500">Ожидаем</th><th scope="col" style="text-align: left; padding: 0 0 8px 8px; font-weight: 500">Проверка</th></tr></thead>
+        <tbody><tr style="border-top: 1px solid var(--line)">
+            <th scope="row" style="text-align: left; padding: 12px 8px 12px 0; font-weight: 600">Сумма</th>
+            <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">5 800 сом</td>
+            <td style="padding: 12px 8px; color: var(--muted); font-variant-numeric: tabular-nums">5 800 сом</td>
+            <td style="padding: 12px 0 12px 8px"><span style="display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Совпадает</span></td>
+          </tr><tr style="border-top: 1px solid var(--line)">
+            <th scope="row" style="text-align: left; padding: 12px 8px 12px 0; font-weight: 600">Код платежа</th>
+            <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">NT-4827</td>
+            <td style="padding: 12px 8px; color: var(--muted); font-variant-numeric: tabular-nums">NT-4827</td>
+            <td style="padding: 12px 0 12px 8px"><span style="display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Совпадает</span></td>
+          </tr><tr style="border-top: 1px solid var(--line)">
+            <th scope="row" style="text-align: left; padding: 12px 8px 12px 0; font-weight: 600">Получатель</th>
+            <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">Н. Токтакунов</td>
+            <td style="padding: 12px 8px; color: var(--muted); font-variant-numeric: tabular-nums">Н. Токтакунов</td>
+            <td style="padding: 12px 0 12px 8px"><span style="display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Совпадает</span></td>
+          </tr><tr style="border-top: 1px solid var(--line)">
+            <th scope="row" style="text-align: left; padding: 12px 8px 12px 0; font-weight: 600">Дата</th>
+            <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">04.12.2026, 19:12</td>
+            <td style="padding: 12px 8px; color: var(--muted); font-variant-numeric: tabular-nums">—</td>
+            <td style="padding: 12px 0 12px 8px"><span style="color: var(--muted)">Для справки</span></td>
+          </tr></tbody>
+      </table>
+      <div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--warn-soft); color: var(--warn); font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Если сумма или код не совпадут, помощник подскажет это сразу — чтобы вы исправили до отправки.</span></div>
+      <button type="button" style="min-height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 600; cursor: pointer">Отправить юристу на подтверждение</button>
+      <p style="margin: 0; font-size: 15px; color: var(--muted)">После подтверждения юристом снова откроется запись на консультации.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оплата консультации</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.bk{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--field:#FFFFFF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF;--warn-bg:#FAEFD8;--warn-line:#E8D2A2;--warn-text:#64420F}
+.bk input::placeholder,.bk textarea::placeholder{color:#767C87}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="bk" style="min-height: 1000px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+      <span style="font-size: 13px; color: var(--muted)">Личный кабинет · Айгуль С.</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <div style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; padding: 28px 24px 0">
+    <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.15; font-weight: 700">Оплата консультации</h1>
+    <p style="margin: 6px 0 0; font-size: 17px; color: var(--muted)">Переведите сумму на счёт адвоката и загрузите квитанцию — она сразу придёт ему на почту.</p>
+  </div>
+
+  <main style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 32px; align-items: flex-start">
+
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <section aria-labelledby="sum-title" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+        <h2 id="sum-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 22px; font-weight: 700">К оплате</h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 16px">
+          <dt style="color: var(--muted)">Консультация</dt><dd style="margin: 0; text-align: right">7 декабря, 15:00</dd>
+          <dt style="color: var(--muted)">Юрист</dt><dd style="margin: 0; text-align: right">Нурбек Токтакунов</dd>
+          <dt style="color: var(--muted)">Полных минут</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">47</dd>
+          <dt style="color: var(--muted)">Цена минуты</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">100 сом</dd>
+        </dl>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line)">
+          <span style="font-size: 17px; font-weight: 600">Итого</span>
+          <span style="font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums">4 700 сом</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="bank-title" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+        <h2 id="bank-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 22px; font-weight: 700">Реквизиты</h2>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2)">
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+            <span style="font-size: 14px; color: var(--muted)">Получатель</span>
+            <span style="font-weight: 600">Токтакунов Нурбек</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2)">
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+            <span style="font-size: 14px; color: var(--muted)">Банк и номер счёта</span>
+            <span style="font-weight: 600">Пример Банк · 1234 5678 9012 3456</span>
+          </div>
+          <button type="button" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Скопировать
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); border: 2px solid var(--primary)">
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+            <span style="font-size: 14px; font-weight: 600">Ваш код платежа — укажите его в назначении перевода</span>
+            <span style="font-size: 30px; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums">583 214</span>
+            <span style="font-size: 14px; color: var(--muted)">По этому коду адвокат узнает, что оплатили именно вы.</span>
+          </div>
+          <button type="button" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Скопировать
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="up-title" style="flex: 1.2 1 460px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px">
+      <h2 id="up-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 22px; font-weight: 700">Квитанция об оплате</h2>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="p-file" style="font-size: 15px; font-weight: 600">Файл квитанции</label>
+        <label for="p-file" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 20px; border-radius: 14px; border: 2px dashed #B9AE9B; background: var(--field); text-align: center; cursor: pointer">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--primary)"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span style="font-size: 17px; font-weight: 600">Перетащите файл сюда или <span style="text-decoration: underline; text-underline-offset: 3px">выберите на компьютере</span></span>
+          <span style="font-size: 14px; color: var(--muted)">Фото или скриншот: JPG, PNG или PDF, до 10 МБ</span>
+        </label>
+        <input id="p-file" type="file" accept="image/*,application/pdf" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2)">
+          <div style="width: 44px; height: 44px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          </div>
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+            <span style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">kvitanciya_07-12.jpg</span>
+            <span style="font-size: 14px; color: var(--muted)">1,2 МБ · загружено</span>
+          </div>
+          <button type="button" aria-label="Удалить файл" style="width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="p-sum" style="font-size: 15px; font-weight: 600">Сумма перевода, сом</label>
+          <input id="p-sum" type="text" inputmode="numeric" value="4 700" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="p-date" style="font-size: 15px; font-weight: 600">Дата перевода</label>
+          <input id="p-date" type="text" value="07.12.2026" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="p-note" style="font-size: 15px; font-weight: 600">Комментарий <span style="font-weight: 400; color: var(--muted)">— необязательно</span></label>
+        <textarea id="p-note" rows="2" placeholder="Например: перевела с карты мужа" style="box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; resize: vertical"></textarea>
+      </div>
+
+      <button type="button" style="min-height: 56px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+        Отправить квитанцию адвокату
+      </button>
+
+      <div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Запись и ссылка на следующую консультацию откроются только после оплаты этой.</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

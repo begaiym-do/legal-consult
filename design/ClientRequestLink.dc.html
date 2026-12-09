@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход в личный кабинет — новая ссылка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.bk{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--field:#FFFFFF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF}
+.bk input::placeholder{color:#767C87}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="bk" style="min-height: 1000px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации Н. Токтакунова</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 40px 24px">
+    <section aria-labelledby="rl-title" style="width: 100%; max-width: 540px; box-sizing: border-box; padding: 36px 40px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(28,35,51,0.06); display: flex; flex-direction: column; gap: 22px">
+
+      <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h1 id="rl-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Вход в личный кабинет</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">Пароль не нужен: вы входите по ссылке. Она приходит в WhatsApp вместе с каждой консультацией. Потеряли — получите новую.</p>
+          </div>
+
+          <form style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="rl-email" style="font-size: 15px; font-weight: 600">Электронная почта</label>
+              <input id="rl-email" type="email" autocomplete="email" placeholder="name@example.com" value="aigul.s@example.com" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--primary); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+              <span style="font-size: 14px; color: var(--muted)">Та, что вы указали юристу. Ссылка действует 24 часа и только один раз.</span>
+            </div>
+            <button type="submit" style="min-height: 56px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; cursor: pointer">Прислать ссылку на почту</button>
+          </form>
+
+          <div style="display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px">
+            <span style="flex: 1 1 auto; height: 1px; background: var(--line)"></span>
+            нет почты?
+            <span style="flex: 1 1 auto; height: 1px; background: var(--line)"></span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <a href="#" style="min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 1.8 2.2 3.8 4 4.2l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.1l1.6-.4.8 1.8z"/></svg>
+              Попросить ссылку у юриста в WhatsApp
+            </a>
+            <span style="font-size: 14px; color: var(--muted); text-align: center">Откроется чат с готовым сообщением — останется нажать «Отправить».</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; flex-direction: column; gap: 18px">
+          <span style="align-self: flex-start; width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </span>
+          <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Проверьте почту</h1>
+          <p style="margin: 0; font-size: 17px">Мы отправили ссылку для входа на <strong>ai•••@example.com</strong>. Откройте письмо и нажмите «Войти в кабинет».</p>
+          <ul style="margin: 0; padding: 14px 16px 14px 34px; border-radius: 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+            <li>Ссылка действует 24 часа и только один раз.</li>
+            <li>Письма нет? Загляните в папку «Спам».</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <button type="button" style="min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer">Отправить ещё раз</button>
+            <a href="ClientRequestLink.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600">Указать другую почту</a>
+          </div>
+        </div>
+      </sc-if>
+
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["form","sent"],"default":"form"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sent = (this.props.state ?? 'form') === 'sent';
+    return { isForm: !sent, isSent: sent };
+  }
+}
+</script>
+</body>
+</html>

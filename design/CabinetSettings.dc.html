@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Настройки кабинета</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.cab{--bg:#FBF6EE;--surface:#FFFFFF;--surface-2:#F5EDE1;--line:#E3D8C7;--field:#FFFDF9;--text:#1C2333;--muted:#545B68;--navy:#1C2333;--on-navy:#FFFFFF;--accent:#D9BC80;--on-accent:#1C2333;--peach:#F4E9D3;--ok:#D6EEE2;--ok-line:#9FCDB5;--warn:#F8E1D3;--warn-line:#E5B597;--warn-text:#7A3410}
+.cab input::placeholder{color:#7A808B}
+a{color:var(--text)}a:hover{color:#545B68}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="cab" style="min-height: 1100px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 18px">Кабинет юриста</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации по самостоятельной правовой защите</span>
+    </div>
+    <nav aria-label="Разделы кабинета" style="display: flex; gap: 4px; padding: 4px; margin-left: 12px; border-radius: 12px; background: var(--surface-2)">
+      <a href="CabinetMain.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none">Консультации</a>
+      <a href="Payments.dc.html" style="min-height: 44px; padding: 0 12px 0 16px; border-radius: 9px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none">Платежи <span style="min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: var(--accent); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">3</span></a>
+      <a href="CabinetSettings.dc.html" aria-current="page" style="min-height: 44px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">Настройки</a>
+    </nav>
+    <div style="flex: 1 1 auto"></div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--peach); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 1.5px solid var(--navy)">НТ</div>
+      <span style="font-weight: 600; font-size: 15px">Нурбек Токтакунов</span>
+    </div>
+    <button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+      Выйти
+    </button>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <div style="flex: 0 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 32px; line-height: 1.15; font-weight: 700">Настройки</h1>
+      <nav aria-label="Разделы настроек" style="display: flex; flex-direction: column; gap: 4px">
+        <a href="CabinetSettings.dc.html" aria-current="{{tabConn.current}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; background: {{tabConn.bg}}; border: {{tabConn.border}}; font-size: 16px; font-weight: 600; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>
+          Связь
+        </a>
+        <a href="CabinetSettingsSecurity.dc.html" aria-current="{{tabSec.current}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; background: {{tabSec.bg}}; border: {{tabSec.border}}; font-size: 16px; font-weight: 600; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Безопасность
+        </a>
+        <a href="CabinetSettingsSchedule.dc.html" aria-current="{{tabSched.current}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; background: {{tabSched.bg}}; border: {{tabSched.border}}; font-size: 16px; font-weight: 600; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+          Расписание
+        </a>
+        <a href="CabinetSettingsPayment.dc.html" aria-current="{{tabPay.current}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; background: {{tabPay.bg}}; border: {{tabPay.border}}; font-size: 16px; font-weight: 600; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+          Реквизиты
+        </a>
+      </nav>
+    </div>
+    <sc-if value="{{isConn}}" hint-placeholder-val="{{ true }}">
+      <form style="flex: 1 1 640px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 20px">
+
+        <section aria-labelledby="c-main" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 id="c-main" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Основной способ</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">Так проходят все консультации, если в форме не выбрано другое.</p>
+          </div>
+          <div role="radiogroup" aria-labelledby="c-main" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 2px solid var(--navy); background: var(--peach); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="main" checked style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Видео на сайте</span><span style="font-size: 14px; color: var(--muted)">Daily</span></span>
+            </label>
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="main" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Видео на сайте</span><span style="font-size: 14px; color: var(--muted)">Whereby</span></span>
+            </label>
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="main" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Только звук</span><span style="font-size: 14px; color: var(--muted)">через Daily, без камер</span></span>
+            </label>
+          </div>
+          <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--navy); background: transparent; color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+            Пробный звонок — проверить связь
+          </button>
+        </section>
+
+        <section aria-labelledby="c-back" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 id="c-back" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Запасной способ</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">Что включить, если основной не справляется. Переключаете вы — в комнате кнопкой «Связь».</p>
+          </div>
+          <div role="radiogroup" aria-labelledby="c-back" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 2px solid var(--navy); background: var(--peach); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="backup" checked style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Только звук</span><span style="font-size: 14px; color: var(--muted)">тот же сервис, без камер</span></span>
+            </label>
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="backup" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Другой видеосервис</span><span style="font-size: 14px; color: var(--muted)">Whereby</span></span>
+            </label>
+            <label style="min-height: 88px; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+              <input type="radio" name="backup" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1C2333">
+              <span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">WhatsApp</span><span style="font-size: 14px; color: var(--muted)">звонок клиенту, таймер на сайте</span></span>
+            </label>
+          </div>
+        </section>
+
+        <section aria-labelledby="c-auto" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px">
+          <h2 id="c-auto" style="margin: 0 0 6px; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Подсказки во время консультации</h2>
+          <label style="min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer">
+            <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.35">
+              <span style="font-weight: 600">Предлагать перейти на звук, если видео тормозит</span>
+              <span style="font-size: 14px; color: var(--muted)">Подсказка появится только у вас. Решение всегда за вами.</span>
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px">через
+              <input type="number" value="30" aria-label="Сколько секунд ждать" style="width: 64px; height: 44px; box-sizing: border-box; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; text-align: center"> сек
+            </span>
+            <input type="checkbox" role="switch" checked aria-label="Предлагать перейти на звук" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+          </label>
+          <label style="min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 8px 0; cursor: pointer">
+            <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.35">
+              <span style="font-weight: 600">Если связь пропала — показать клиенту «Продолжим в WhatsApp»</span>
+              <span style="font-size: 14px; color: var(--muted)">Клиент увидит, что вы позвоните ему в WhatsApp, а время консультации считается дальше.</span>
+            </span>
+            <input type="checkbox" role="switch" checked aria-label="Показывать клиенту переход в WhatsApp" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+          </label>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <button type="submit" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 16px; font-weight: 700; cursor: pointer">Сохранить</button>
+          <span style="flex: 1 1 320px; font-size: 14px; color: var(--muted)">В списке только сервисы, подключённые при установке сайта. Новый сервис подключает программист.</span>
+        </div>
+      </form>
+    </sc-if>
+    <sc-if value="{{isSetup}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="s-title" style="flex: 1 1 640px; min-width: 0; padding: 24px 28px 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <div style="flex: 1 1 320px; min-width: 0">
+            <h2 id="s-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 26px; font-weight: 700">Вход в два шага</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">После пароля сайт спросит 6 цифр из Google Authenticator на вашем телефоне. Даже если пароль украдут, без телефона в кабинет не войти.</p>
+          </div>
+          <span style="padding: 4px 12px; border-radius: 999px; background: var(--warn); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 14px; font-weight: 600">Выключен</span>
+        </div>
+
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
+          <li style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)">
+            <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--navy); color: var(--on-navy); display: flex; align-items: center; justify-content: center; font-weight: 700">1</span>
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px">
+              <span style="font-size: 17px; font-weight: 700">Установите Google Authenticator на телефон</span>
+              <span style="font-size: 15px; color: var(--muted)">Приложение бесплатное. Войдите в нём в свой Google-аккаунт — тогда коды не пропадут, если телефон потеряется.</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <a href="#" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Для iPhone — App Store</a>
+                <a href="#" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Для Android — Google Play</a>
+              </div>
+            </div>
+          </li>
+          <li style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line)">
+            <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--navy); color: var(--on-navy); display: flex; align-items: center; justify-content: center; font-weight: 700">2</span>
+            <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+              <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 17px; font-weight: 700">Отсканируйте QR-код</span>
+                <span style="font-size: 15px; color: var(--muted)">В приложении нажмите «+» → «Сканировать QR-код» и наведите камеру на код справа.</span>
+                <span style="font-size: 14px; color: var(--muted); margin-top: 6px">Не получается? Нажмите «Ввести ключ настройки» и введите:</span>
+                <span style="align-self: flex-start; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); font-family: ui-monospace, Menlo, monospace; font-size: 15px; letter-spacing: 0.06em">ABCD EFGH IJKL MNOP</span>
+                <span style="font-size: 13px; color: var(--muted)">Пример — настоящий ключ сайт покажет сам.</span>
+              </div>
+              <figure style="margin: 0; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <svg width="168" height="168" viewBox="-9 -9 168 168" role="img" aria-label="QR-код для Google Authenticator (пример)" style="display: block"><g fill="#1C2333"><rect x="0" y="0" width="6" height="6"/><rect x="6" y="0" width="6" height="6"/><rect x="12" y="0" width="6" height="6"/><rect x="18" y="0" width="6" height="6"/><rect x="24" y="0" width="6" height="6"/><rect x="30" y="0" width="6" height="6"/><rect x="36" y="0" width="6" height="6"/><rect x="48" y="0" width="6" height="6"/><rect x="54" y="0" width="6" height="6"/><rect x="66" y="0" width="6" height="6"/><rect x="78" y="0" width="6" height="6"/><rect x="84" y="0" width="6" height="6"/><rect x="96" y="0" width="6" height="6"/><rect x="108" y="0" width="6" height="6"/><rect x="114" y="0" width="6" height="6"/><rect x="120" y="0" width="6" height="6"/><rect x="126" y="0" width="6" height="6"/><rect x="132" y="0" width="6" height="6"/><rect x="138" y="0" width="6" height="6"/><rect x="144" y="0" width="6" height="6"/><rect x="0" y="6" width="6" height="6"/><rect x="36" y="6" width="6" height="6"/><rect x="48" y="6" width="6" height="6"/><rect x="54" y="6" width="6" height="6"/><rect x="60" y="6" width="6" height="6"/><rect x="66" y="6" width="6" height="6"/><rect x="78" y="6" width="6" height="6"/><rect x="84" y="6" width="6" height="6"/><rect x="108" y="6" width="6" height="6"/><rect x="144" y="6" width="6" height="6"/><rect x="0" y="12" width="6" height="6"/><rect x="12" y="12" width="6" height="6"/><rect x="18" y="12" width="6" height="6"/><rect x="24" y="12" width="6" height="6"/><rect x="36" y="12" width="6" height="6"/><rect x="54" y="12" width="6" height="6"/><rect x="66" y="12" width="6" height="6"/><rect x="78" y="12" width="6" height="6"/><rect x="84" y="12" width="6" height="6"/><rect x="90" y="12" width="6" height="6"/><rect x="96" y="12" width="6" height="6"/><rect x="108" y="12" width="6" height="6"/><rect x="120" y="12" width="6" height="6"/><rect x="126" y="12" width="6" height="6"/><rect x="132" y="12" width="6" height="6"/><rect x="144" y="12" width="6" height="6"/><rect x="0" y="18" width="6" height="6"/><rect x="12" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/><rect x="24" y="18" width="6" height="6"/><rect x="36" y="18" width="6" height="6"/><rect x="54" y="18" width="6" height="6"/><rect x="72" y="18" width="6" height="6"/><rect x="84" y="18" width="6" height="6"/><rect x="90" y="18" width="6" height="6"/><rect x="96" y="18" width="6" height="6"/><rect x="108" y="18" width="6" height="6"/><rect x="120" y="18" width="6" height="6"/><rect x="126" y="18" width="6" height="6"/><rect x="132" y="18" width="6" height="6"/><rect x="144" y="18" width="6" height="6"/><rect x="0" y="24" width="6" height="6"/><rect x="12" y="24" width="6" height="6"/><rect x="18" y="24" width="6" height="6"/><rect x="24" y="24" width="6" height="6"/><rect x="36" y="24" width="6" height="6"/><rect x="54" y="24" width="6" height="6"/><rect x="60" y="24" width="6" height="6"/><rect x="72" y="24" width="6" height="6"/><rect x="78" y="24" width="6" height="6"/><rect x="96" y="24" width="6" height="6"/><rect x="108" y="24" width="6" height="6"/><rect x="120" y="24" width="6" height="6"/><rect x="126" y="24" width="6" height="6"/><rect x="132" y="24" width="6" height="6"/><rect x="144" y="24" width="6" height="6"/><rect x="0" y="30" width="6" height="6"/><rect x="36" y="30" width="6" height="6"/><rect x="72" y="30" width="6" height="6"/><rect x="84" y="30" width="6" height="6"/><rect x="90" y="30" width="6" height="6"/><rect x="108" y="30" width="6" height="6"/><rect x="144" y="30" width="6" height="6"/><rect x="0" y="36" width="6" height="6"/><rect x="6" y="36" width="6" height="6"/><rect x="12" y="36" width="6" height="6"/><rect x="18" y="36" width="6" height="6"/><rect x="24" y="36" width="6" height="6"/><rect x="30" y="36" width="6" height="6"/><rect x="36" y="36" width="6" height="6"/><rect x="48" y="36" width="6" height="6"/><rect x="60" y="36" width="6" height="6"/><rect x="72" y="36" width="6" height="6"/><rect x="84" y="36" width="6" height="6"/><rect x="96" y="36" width="6" height="6"/><rect x="108" y="36" width="6" height="6"/><rect x="114" y="36" width="6" height="6"/><rect x="120" y="36" width="6" height="6"/><rect x="126" y="36" width="6" height="6"/><rect x="132" y="36" width="6" height="6"/><rect x="138" y="36" width="6" height="6"/><rect x="144" y="36" width="6" height="6"/><rect x="48" y="42" width="6" height="6"/><rect x="60" y="42" width="6" height="6"/><rect x="90" y="42" width="6" height="6"/><rect x="12" y="48" width="6" height="6"/><rect x="30" y="48" width="6" height="6"/><rect x="36" y="48" width="6" height="6"/><rect x="48" y="48" width="6" height="6"/><rect x="78" y="48" width="6" height="6"/><rect x="84" y="48" width="6" height="6"/><rect x="96" y="48" width="6" height="6"/><rect x="102" y="48" width="6" height="6"/><rect x="108" y="48" width="6" height="6"/><rect x="114" y="48" width="6" height="6"/><rect x="120" y="48" width="6" height="6"/><rect x="132" y="48" width="6" height="6"/><rect x="138" y="48" width="6" height="6"/><rect x="144" y="48" width="6" height="6"/><rect x="6" y="54" width="6" height="6"/><rect x="12" y="54" width="6" height="6"/><rect x="48" y="54" width="6" height="6"/><rect x="54" y="54" width="6" height="6"/><rect x="60" y="54" width="6" height="6"/><rect x="78" y="54" width="6" height="6"/><rect x="84" y="54" width="6" height="6"/><rect x="90" y="54" width="6" height="6"/><rect x="96" y="54" width="6" height="6"/><rect x="114" y="54" width="6" height="6"/><rect x="120" y="54" width="6" height="6"/><rect x="126" y="54" width="6" height="6"/><rect x="132" y="54" width="6" height="6"/><rect x="24" y="60" width="6" height="6"/><rect x="36" y="60" width="6" height="6"/><rect x="60" y="60" width="6" height="6"/><rect x="66" y="60" width="6" height="6"/><rect x="72" y="60" width="6" height="6"/><rect x="84" y="60" width="6" height="6"/><rect x="90" y="60" width="6" height="6"/><rect x="96" y="60" width="6" height="6"/><rect x="102" y="60" width="6" height="6"/><rect x="108" y="60" width="6" height="6"/><rect x="114" y="60" width="6" height="6"/><rect x="120" y="60" width="6" height="6"/><rect x="126" y="60" width="6" height="6"/><rect x="132" y="60" width="6" height="6"/><rect x="138" y="60" width="6" height="6"/><rect x="144" y="60" width="6" height="6"/><rect x="12" y="66" width="6" height="6"/><rect x="18" y="66" width="6" height="6"/><rect x="24" y="66" width="6" height="6"/><rect x="30" y="66" width="6" height="6"/><rect x="42" y="66" width="6" height="6"/><rect x="60" y="66" width="6" height="6"/><rect x="72" y="66" width="6" height="6"/><rect x="78" y="66" width="6" height="6"/><rect x="84" y="66" width="6" height="6"/><rect x="90" y="66" width="6" height="6"/><rect x="102" y="66" width="6" height="6"/><rect x="108" y="66" width="6" height="6"/><rect x="126" y="66" width="6" height="6"/><rect x="138" y="66" width="6" height="6"/><rect x="18" y="72" width="6" height="6"/><rect x="24" y="72" width="6" height="6"/><rect x="30" y="72" width="6" height="6"/><rect x="36" y="72" width="6" height="6"/><rect x="60" y="72" width="6" height="6"/><rect x="66" y="72" width="6" height="6"/><rect x="108" y="72" width="6" height="6"/><rect x="120" y="72" width="6" height="6"/><rect x="126" y="72" width="6" height="6"/><rect x="132" y="72" width="6" height="6"/><rect x="138" y="72" width="6" height="6"/><rect x="144" y="72" width="6" height="6"/><rect x="12" y="78" width="6" height="6"/><rect x="42" y="78" width="6" height="6"/><rect x="48" y="78" width="6" height="6"/><rect x="54" y="78" width="6" height="6"/><rect x="60" y="78" width="6" height="6"/><rect x="66" y="78" width="6" height="6"/><rect x="90" y="78" width="6" height="6"/><rect x="108" y="78" width="6" height="6"/><rect x="138" y="78" width="6" height="6"/><rect x="144" y="78" width="6" height="6"/><rect x="6" y="84" width="6" height="6"/><rect x="24" y="84" width="6" height="6"/><rect x="30" y="84" width="6" height="6"/><rect x="36" y="84" width="6" height="6"/><rect x="54" y="84" width="6" height="6"/><rect x="60" y="84" width="6" height="6"/><rect x="66" y="84" width="6" height="6"/><rect x="84" y="84" width="6" height="6"/><rect x="108" y="84" width="6" height="6"/><rect x="120" y="84" width="6" height="6"/><rect x="126" y="84" width="6" height="6"/><rect x="6" y="90" width="6" height="6"/><rect x="24" y="90" width="6" height="6"/><rect x="30" y="90" width="6" height="6"/><rect x="42" y="90" width="6" height="6"/><rect x="48" y="90" width="6" height="6"/><rect x="60" y="90" width="6" height="6"/><rect x="66" y="90" width="6" height="6"/><rect x="72" y="90" width="6" height="6"/><rect x="84" y="90" width="6" height="6"/><rect x="90" y="90" width="6" height="6"/><rect x="108" y="90" width="6" height="6"/><rect x="138" y="90" width="6" height="6"/><rect x="144" y="90" width="6" height="6"/><rect x="0" y="96" width="6" height="6"/><rect x="6" y="96" width="6" height="6"/><rect x="18" y="96" width="6" height="6"/><rect x="24" y="96" width="6" height="6"/><rect x="36" y="96" width="6" height="6"/><rect x="48" y="96" width="6" height="6"/><rect x="72" y="96" width="6" height="6"/><rect x="84" y="96" width="6" height="6"/><rect x="90" y="96" width="6" height="6"/><rect x="126" y="96" width="6" height="6"/><rect x="54" y="102" width="6" height="6"/><rect x="66" y="102" width="6" height="6"/><rect x="96" y="102" width="6" height="6"/><rect x="120" y="102" width="6" height="6"/><rect x="126" y="102" width="6" height="6"/><rect x="132" y="102" width="6" height="6"/><rect x="138" y="102" width="6" height="6"/><rect x="144" y="102" width="6" height="6"/><rect x="0" y="108" width="6" height="6"/><rect x="6" y="108" width="6" height="6"/><rect x="12" y="108" width="6" height="6"/><rect x="18" y="108" width="6" height="6"/><rect x="24" y="108" width="6" height="6"/><rect x="30" y="108" width="6" height="6"/><rect x="36" y="108" width="6" height="6"/><rect x="48" y="108" width="6" height="6"/><rect x="72" y="108" width="6" height="6"/><rect x="90" y="108" width="6" height="6"/><rect x="108" y="108" width="6" height="6"/><rect x="120" y="108" width="6" height="6"/><rect x="144" y="108" width="6" height="6"/><rect x="0" y="114" width="6" height="6"/><rect x="36" y="114" width="6" height="6"/><rect x="48" y="114" width="6" height="6"/><rect x="60" y="114" width="6" height="6"/><rect x="66" y="114" width="6" height="6"/><rect x="72" y="114" width="6" height="6"/><rect x="84" y="114" width="6" height="6"/><rect x="96" y="114" width="6" height="6"/><rect x="102" y="114" width="6" height="6"/><rect x="108" y="114" width="6" height="6"/><rect x="126" y="114" width="6" height="6"/><rect x="0" y="120" width="6" height="6"/><rect x="12" y="120" width="6" height="6"/><rect x="18" y="120" width="6" height="6"/><rect x="24" y="120" width="6" height="6"/><rect x="36" y="120" width="6" height="6"/><rect x="48" y="120" width="6" height="6"/><rect x="54" y="120" width="6" height="6"/><rect x="60" y="120" width="6" height="6"/><rect x="72" y="120" width="6" height="6"/><rect x="78" y="120" width="6" height="6"/><rect x="84" y="120" width="6" height="6"/><rect x="102" y="120" width="6" height="6"/><rect x="108" y="120" width="6" height="6"/><rect x="132" y="120" width="6" height="6"/><rect x="138" y="120" width="6" height="6"/><rect x="0" y="126" width="6" height="6"/><rect x="12" y="126" width="6" height="6"/><rect x="18" y="126" width="6" height="6"/><rect x="24" y="126" width="6" height="6"/><rect x="36" y="126" width="6" height="6"/><rect x="48" y="126" width="6" height="6"/><rect x="54" y="126" width="6" height="6"/><rect x="78" y="126" width="6" height="6"/><rect x="90" y="126" width="6" height="6"/><rect x="102" y="126" width="6" height="6"/><rect x="108" y="126" width="6" height="6"/><rect x="126" y="126" width="6" height="6"/><rect x="132" y="126" width="6" height="6"/><rect x="144" y="126" width="6" height="6"/><rect x="0" y="132" width="6" height="6"/><rect x="12" y="132" width="6" height="6"/><rect x="18" y="132" width="6" height="6"/><rect x="24" y="132" width="6" height="6"/><rect x="36" y="132" width="6" height="6"/><rect x="48" y="132" width="6" height="6"/><rect x="54" y="132" width="6" height="6"/><rect x="60" y="132" width="6" height="6"/><rect x="66" y="132" width="6" height="6"/><rect x="72" y="132" width="6" height="6"/><rect x="78" y="132" width="6" height="6"/><rect x="90" y="132" width="6" height="6"/><rect x="102" y="132" width="6" height="6"/><rect x="108" y="132" width="6" height="6"/><rect x="114" y="132" width="6" height="6"/><rect x="120" y="132" width="6" height="6"/><rect x="126" y="132" width="6" height="6"/><rect x="144" y="132" width="6" height="6"/><rect x="0" y="138" width="6" height="6"/><rect x="36" y="138" width="6" height="6"/><rect x="48" y="138" width="6" height="6"/><rect x="60" y="138" width="6" height="6"/><rect x="72" y="138" width="6" height="6"/><rect x="90" y="138" width="6" height="6"/><rect x="114" y="138" width="6" height="6"/><rect x="138" y="138" width="6" height="6"/><rect x="144" y="138" width="6" height="6"/><rect x="0" y="144" width="6" height="6"/><rect x="6" y="144" width="6" height="6"/><rect x="12" y="144" width="6" height="6"/><rect x="18" y="144" width="6" height="6"/><rect x="24" y="144" width="6" height="6"/><rect x="30" y="144" width="6" height="6"/><rect x="36" y="144" width="6" height="6"/><rect x="48" y="144" width="6" height="6"/><rect x="54" y="144" width="6" height="6"/><rect x="60" y="144" width="6" height="6"/><rect x="72" y="144" width="6" height="6"/><rect x="78" y="144" width="6" height="6"/><rect x="84" y="144" width="6" height="6"/><rect x="108" y="144" width="6" height="6"/><rect x="114" y="144" width="6" height="6"/><rect x="120" y="144" width="6" height="6"/><rect x="126" y="144" width="6" height="6"/><rect x="132" y="144" width="6" height="6"/><rect x="138" y="144" width="6" height="6"/><rect x="144" y="144" width="6" height="6"/></g></svg>
+                <figcaption style="font-size: 13px; color: var(--muted)">Правовая защита · кабинет</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li style="display: flex; gap: 16px; padding: 18px 0 0; border-top: 1px solid var(--line)">
+            <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--navy); color: var(--on-navy); display: flex; align-items: center; justify-content: center; font-weight: 700">3</span>
+            <form style="flex: 1 1 auto; margin: 0; display: flex; flex-direction: column; gap: 12px">
+              <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+                <legend style="padding: 0; margin-bottom: 8px; font-size: 17px; font-weight: 700">Введите 6 цифр из приложения</legend>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                  <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Цифра 1 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                  <input type="text" inputmode="numeric" maxlength="1" value="9" aria-label="Цифра 2 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                  <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Цифра 3 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                  <span aria-hidden="true" style="width: 8px"></span>
+                  <input type="text" inputmode="numeric" maxlength="1" value="" aria-label="Цифра 4 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                  <input type="text" inputmode="numeric" maxlength="1" value="" aria-label="Цифра 5 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                  <input type="text" inputmode="numeric" maxlength="1" value="" aria-label="Цифра 6 из 6" style="width: 52px; height: 60px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); text-align: center; font-family: inherit; font-size: 26px; font-weight: 700">
+                </div>
+                <span style="font-size: 14px; color: var(--muted)">Код меняется каждые 30 секунд — вводите тот, что виден сейчас.</span>
+              </fieldset>
+              <button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 16px; font-weight: 700; cursor: pointer">Включить вход в два шага</button>
+            </form>
+          </li>
+        </ol>
+      </section>
+    </sc-if>
+    <sc-if value="{{isOn}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section aria-labelledby="on-title" style="padding: 24px 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div style="flex: 1 1 320px; min-width: 0">
+              <h2 id="on-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 26px; font-weight: 700">Вход в два шага</h2>
+              <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">При входе с нового устройства сайт спрашивает пароль и код из Google Authenticator.</p>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--ok); border: 1px solid var(--ok-line); font-size: 14px; font-weight: 600">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              Включён
+            </span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase">Привязанные устройства · 2</h3>
+            <div style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+                <span style="font-weight: 600">Основной телефон</span>
+                <span style="font-size: 14px; color: var(--muted)">Google Authenticator · добавлен 4 декабря</span>
+              </div>
+              <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer">Отвязать</button>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+                <span style="font-weight: 600">Запасное устройство</span>
+                <span style="font-size: 14px; color: var(--muted)">Google Authenticator · добавлено 4 декабря</span>
+              </div>
+              <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer">Отвязать</button>
+            </div>
+            <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--navy); background: transparent; color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Добавить устройство
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="tips-title" style="padding: 20px 24px; border-radius: 20px; background: var(--peach); border: 1px solid #DCCAA2; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="tips-title" style="margin: 0; font-size: 18px; font-weight: 700">Чтобы не потерять доступ</h2>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+            <li>Держите привязанными два устройства: если одно потеряется, войдёте со второго.</li>
+            <li>В Google Authenticator включите сохранение в Google-аккаунт — на новом телефоне коды вернутся.</li>
+            <li>Защитите и сам Google-аккаунт: надёжный пароль и его собственная двухэтапная проверка.</li>
+            <li>Если пропали оба устройства, вход в два шага сбрасывает администратор сайта: [имя и контакт администратора].</li>
+          </ul>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSched}}" hint-placeholder-val="{{ false }}">
+      <form style="flex: 1 1 640px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 20px">
+
+        <section aria-labelledby="sc-hours" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+            <div style="flex: 1 1 360px; min-width: 0">
+              <h2 id="sc-hours" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Часы приёма</h2>
+              <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">В эти часы клиенты могут записаться сами на странице записи. Время Бишкека.</p>
+            </div>
+            <span style="padding: 4px 12px; border-radius: 999px; background: var(--warn); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 14px; font-weight: 600">Пример — заменить</span>
+          </div>
+          <div style="display: flex; flex-direction: column">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Понедельник: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Понедельник
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00–13:00<button type="button" aria-label="Удалить промежуток 10:00–13:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">15:00–18:00<button type="button" aria-label="Удалить промежуток 15:00–18:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Понедельник" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Вторник: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Вторник
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">14:00–18:00<button type="button" aria-label="Удалить промежуток 14:00–18:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Вторник" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Среда: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Среда
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00–13:00<button type="button" aria-label="Удалить промежуток 10:00–13:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">16:00–18:00<button type="button" aria-label="Удалить промежуток 16:00–18:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Среда" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Четверг: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Четверг
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00–13:00<button type="button" aria-label="Удалить промежуток 10:00–13:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Четверг" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Пятница: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Пятница
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00–13:00<button type="button" aria-label="Удалить промежуток 10:00–13:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">15:00–18:00<button type="button" aria-label="Удалить промежуток 15:00–18:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Пятница" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line);">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" checked aria-label="Суббота: приём включён" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Суббота
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00–13:00<button type="button" aria-label="Удалить промежуток 10:00–13:00" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+                <button type="button" aria-label="Добавить промежуток: Суббота" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px dashed #B9AB93; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Промежуток</button>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0;">
+              <label style="width: 170px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer">
+                <input type="checkbox" role="switch" aria-label="Воскресенье: приём выключен" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+                Воскресенье
+              </label>
+              <div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                <span style="font-size: 15px; color: var(--muted)">Выходной — запись закрыта</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sc-rules" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <h2 id="sc-rules" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Как записываются клиенты</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px">
+            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px">
+              <legend style="padding: 0; margin-bottom: 6px; font-size: 15px; font-weight: 600">Длительность консультации</legend>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2)">
+                <button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer">30 мин</button>
+                <button type="button" aria-pressed="true" style="height: 44px; border: 1.5px solid var(--navy); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer">60 мин</button>
+                <button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer">90 мин</button>
+              </div>
+              <span style="font-size: 13px; color: var(--muted)">Сами вы можете создать консультацию любой длины в разделе «Консультации».</span>
+            </fieldset>
+            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px">
+              <legend style="padding: 0; margin-bottom: 6px; font-size: 15px; font-weight: 600">Перерыв между консультациями</legend>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2)">
+                <button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer">Без перерыва</button>
+                <button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer">15 мин</button>
+                <button type="button" aria-pressed="true" style="height: 44px; border: 1.5px solid var(--navy); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer">30 мин</button>
+              </div>
+            </fieldset>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="sc-notice" style="font-size: 15px; font-weight: 600">Записаться можно не позже чем за</label>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 16px">
+                <input id="sc-notice" type="number" value="3" style="width: 80px; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; text-align: center">
+                часа до начала
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="sc-ahead" style="font-size: 15px; font-weight: 600">Запись открыта вперёд на</label>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 16px">
+                <input id="sc-ahead" type="number" value="14" style="width: 80px; height: 48px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; text-align: center">
+                дней
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sc-off" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 id="sc-off" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Выходные и отпуск</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">В эти дни запись закрыта, даже если они попадают в часы приёма. Уже созданные консультации не отменяются.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field)">
+              <span style="flex: 1 1 260px; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 600">31 декабря — 3 января</span><span style="font-size: 14px; color: var(--muted)">Новогодние праздники</span></span>
+              <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer">Удалить</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--field)">
+              <span style="flex: 1 1 260px; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 600">8 марта</span><span style="font-size: 14px; color: var(--muted)">Праздничный день</span></span>
+              <button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer">Удалить</button>
+            </div>
+            <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--navy); background: transparent; color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Добавить день или период
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="sc-prev" style="padding: 24px; border-radius: 20px; background: var(--peach); border: 1px solid #DCCAA2; display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 id="sc-prev" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Так клиент увидит ближайшие дни</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">60 минут + 30 минут перерыва. Зачёркнутое время уже занято.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <div style="flex: 1 1 200px; min-width: 0; padding: 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+                <span style="font-weight: 700">Пн, 7 декабря</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">11:30</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">15:00</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1px dashed var(--line); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; text-decoration: line-through; font-variant-numeric: tabular-nums" aria-label="16:30 — занято">16:30</span></div>
+              </div>
+              <div style="flex: 1 1 200px; min-width: 0; padding: 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+                <span style="font-weight: 700">Вт, 8 декабря</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">14:00</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">15:30</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1px dashed var(--line); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; text-decoration: line-through; font-variant-numeric: tabular-nums" aria-label="17:00 — занято">17:00</span></div>
+              </div>
+              <div style="flex: 1 1 200px; min-width: 0; padding: 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+                <span style="font-weight: 700">Ср, 9 декабря</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">10:00</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">11:30</span><span style="min-width: 64px; height: 40px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">16:00</span></div>
+              </div>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <button type="submit" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 16px; font-weight: 700; cursor: pointer">Сохранить расписание</button>
+          <span style="flex: 1 1 320px; font-size: 14px; color: var(--muted)">Изменения сразу видны на странице записи. Уже записанных клиентов они не затрагивают.</span>
+        </div>
+      </form>
+    </sc-if>
+
+    <sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+      <form style="flex: 1 1 640px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 20px">
+
+        <div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--warn); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 15px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.5"/></svg>
+          <span><strong>Вымышленные реквизиты для проверки сайта.</strong> Перед запуском замените их настоящими — клиенты будут переводить деньги именно сюда.</span>
+        </div>
+
+        <section aria-labelledby="pd-bank" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div style="flex: 1 1 360px; min-width: 0">
+              <h2 id="pd-bank" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Банковский счёт</h2>
+              <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">Эти данные клиент видит на странице оплаты после консультации.</p>
+            </div>
+            <label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer">
+              <input type="checkbox" role="switch" checked style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+              Показывать клиентам
+            </label>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px">
+            <div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1;">
+              <label for="pd-name" style="font-size: 15px; font-weight: 600">Получатель</label>
+              <input id="pd-name" type="text" value="Токтакунов Нурбек" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+              <span style="font-size: 13px; color: var(--muted)">Как в банке — фамилия, имя, отчество или название ИП.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-bankname" style="font-size: 15px; font-weight: 600">Банк</label>
+              <input id="pd-bankname" type="text" value="Пример Банк" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-bik" style="font-size: 15px; font-weight: 600">БИК</label>
+              <input id="pd-bik" type="text" value="123456" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-acc" style="font-size: 15px; font-weight: 600">Номер счёта</label>
+              <input id="pd-acc" type="text" value="1234 5678 9012 3456" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-inn" style="font-size: 15px; font-weight: 600">ИНН получателя</label>
+              <input id="pd-inn" type="text" value="12345678901234" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em">
+              <span style="font-size: 13px; color: var(--muted)">14 цифр. Нужен, если банк клиента его спросит.</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="pd-phone" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div style="flex: 1 1 360px; min-width: 0">
+              <h2 id="pd-phone" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Перевод по номеру телефона</h2>
+              <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">Если клиенту удобнее перевести через приложение банка по номеру. Сейчас выключено.</p>
+            </div>
+            <label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer">
+              <input type="checkbox" role="switch" style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">
+              Показывать клиентам
+            </label>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; opacity: 0.6">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-papp" style="font-size: 15px; font-weight: 600">Банк или кошелёк</label>
+              <input id="pd-papp" type="text" value="Пример Банк" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="pd-pnum" style="font-size: 15px; font-weight: 600">Номер телефона</label>
+              <input id="pd-pnum" type="text" value="+996 700 000 000" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em">
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="pd-purpose" style="padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 id="pd-purpose" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Назначение перевода</h2>
+            <p style="margin: 2px 0 0; font-size: 15px; color: var(--muted)">Код платежа подставляется сам — по нему вы узнаёте, кто заплатил.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="pd-tpl" style="font-size: 15px; font-weight: 600">Текст для клиента</label>
+            <input id="pd-tpl" type="text" value="Оплата консультации, код [код платежа]" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+            <span style="font-size: 14px; color: var(--muted)">Клиент увидит: <strong style="color: var(--text)">Оплата консультации, код 583 214</strong></span>
+          </div>
+        </section>
+
+        <section aria-labelledby="pd-prev" style="padding: 24px; border-radius: 20px; background: var(--peach); border: 1px solid #DCCAA2; display: flex; flex-direction: column; gap: 12px">
+          <h2 id="pd-prev" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Так клиент увидит реквизиты</h2>
+          <div style="max-width: 520px; padding: 18px; border-radius: 16px; background: #FFFCF6; border: 1px solid #DDD2BF; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-family: 'PT Serif', Georgia, serif; font-size: 20px; font-weight: 700">Реквизиты</span>
+            <div style="padding: 10px 14px; border-radius: 12px; background: #ECE4D5; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14px; color: #575E6B">Получатель</span><span style="font-weight: 600">Токтакунов Нурбек</span></div>
+            <div style="padding: 10px 14px; border-radius: 12px; background: #ECE4D5; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14px; color: #575E6B">Банк и номер счёта</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">Пример Банк · 1234 5678 9012 3456</span></div>
+            <div style="padding: 10px 14px; border-radius: 12px; background: #E3E6EE; border: 2px solid #1F2E4D; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14px; font-weight: 600">Код платежа — укажите в назначении перевода</span><span style="font-size: 24px; font-weight: 700; letter-spacing: 0.08em">583 214</span></div>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <button type="submit" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 16px; font-weight: 700; cursor: pointer">Сохранить реквизиты</button>
+          <span style="flex: 1 1 320px; font-size: 14px; color: var(--muted)">Для изменения реквизитов сайт попросит код из Google Authenticator ещё раз.</span>
+        </div>
+      </form>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["connection","security","schedule","payment"],"default":"connection"},"security":{"editor":"enum","options":["setup","on"],"default":"setup"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.props.tab ?? 'connection';
+    const sec = this.props.security ?? 'setup';
+    const t = (on) => ({ current: on ? 'page' : 'false', bg: on ? '#FFFFFF' : 'transparent', border: on ? '1.5px solid #1C2333' : '1.5px solid transparent' });
+    return {
+      isConn: tab === 'connection',
+      isSetup: tab === 'security' && sec === 'setup',
+      isOn: tab === 'security' && sec === 'on',
+      isSched: tab === 'schedule',
+      isPay: tab === 'payment',
+      tabConn: t(tab === 'connection'),
+      tabSec: t(tab === 'security'),
+      tabSched: t(tab === 'schedule'),
+      tabPay: t(tab === 'payment')
+    };
+  }
+}
+</script>
+</body>
+</html>

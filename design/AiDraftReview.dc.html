@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ИИ: проверка итогов</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{--bg:#FBF6EE;--surface:#FFFFFF;--surface-2:#F5EDE1;--line:#E3D8C7;--field:#FFFDF9;--text:#1C2333;--muted:#545B68;--navy:#1C2333;--on-navy:#FFFFFF;--accent:#D9BC80;--peach:#F4E9D3;--ok:#1F6A46;--ok-soft:#D6EEE2;--ai:#4A4387;--ai-soft:#E9E6F5;--ai-line:#CBC5E6;--warn:#8A4B0F;--warn-soft:#FBE9D2;--bad:#9B2C2C;--bad-soft:#F8DEDA}
+a{color:var(--text)}a:hover{color:#000}
+button{font-family:inherit}
+.pg input::placeholder,.pg textarea::placeholder{color:#767C87}
+</style>
+</helmet>
+<div class="pg" style="min-height: 1100px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 18px">Кабинет юриста</span>
+      <span style="font-size: 13px; color: var(--muted)">Консультации по самостоятельной правовой защите</span>
+    </div>
+    <nav aria-label="Разделы кабинета" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-left: 12px; border-radius: 12px; background: var(--surface-2)">
+      <a href="AiCabinetInbox.dc.html" aria-current="page" style="min-height: 44px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; gap: 8px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">Консультации</a>
+      <a href="AiPayments.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none">Платежи <span style="min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: var(--accent); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">3</span></a>
+      <a href="CabinetSettings.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none">Настройки</a>
+    </nav>
+    <div style="flex: 1 1 auto"></div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--peach); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 1.5px solid var(--navy)">НТ</div>
+      <span style="font-weight: 600; font-size: 15px">Нурбек Токтакунов</span>
+    </div>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ai-soft); color: var(--ai); font-size: 13px; font-weight: 600; border: 1px solid var(--ai-line)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Подготовил ИИ — нужна ваша проверка</span>
+    <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 30px; font-weight: 700">Итоги консультации · Айгуль С.</h1>
+    <p style="margin: 0; font-size: 16px; color: var(--muted)">Клиент получит конспект и документ только после вашего «Отправить».</p>
+  </div>
+  <main style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 24px; align-items: flex-start">
+    <section aria-labelledby="l3-a" style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+      <h2 id="l3-a" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Конспект для клиента</h2>
+      <label for="l3-sum" style="font-size: 15px; font-weight: 600">Коротко о главном</label>
+      <textarea id="l3-sum" rows="4" style="box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; line-height: 1.5; resize: vertical">Увольнение без приказа и невыплата зарплаты — нарушение, которое можно оспорить. Начинаем с письменного требования к работодателю. Сохраняйте все бумаги и переписку.</textarea>
+      <span style="font-size: 15px; font-weight: 600">Шаги и сроки</span>
+      <ol style="margin: 0; padding-left: 22px; font-size: 16px; display: flex; flex-direction: column; gap: 6px">
+        <li>Письменное требование работодателю — до 14 декабря</li>
+        <li>Вручить под подпись или отправить почтой — до 16 декабря</li>
+        <li>Если ответа нет — жалоба · <span style="padding: 0 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font-weight: 600">срок: впишите</span></li>
+        <li>Повторная консультация — по необходимости</li>
+      </ol>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer"><input type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">Отправить также на кыргызском (перевод ИИ)</label>
+    </section>
+    <section aria-labelledby="l3-b" style="flex: 1.3 1 520px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+        <h2 id="l3-b" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; font-weight: 700">Черновик: требование о выплате</h2>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">Другой шаблон</button>
+      </div>
+      <div style="padding: 24px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); font-family: 'PT Serif', Georgia, serif; font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 10px">
+        <div style="text-align: right">Руководителю <mark style="background: var(--ai-soft); color: var(--ai); padding: 0 4px; border-radius: 4px">[название магазина]</mark><br>от Айгуль С.</div>
+        <div style="text-align: center; font-weight: 700">ТРЕБОВАНИЕ</div>
+        <p style="margin: 0">Я работала продавцом с <mark style="background: var(--ai-soft); color: var(--ai); padding: 0 4px; border-radius: 4px">[дата приёма]</mark>. 28 ноября 2026 года меня устно отстранили от работы без приказа. Заработная плата за октябрь и ноябрь 2026 года в размере около 36 000 сом не выплачена, трудовая книжка не выдана.</p>
+        <p style="margin: 0">Прошу в течение <mark style="background: var(--ai-soft); color: var(--ai); padding: 0 4px; border-radius: 4px">[срок]</mark> выплатить задолженность и выдать трудовую книжку.</p>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: var(--muted)">Фиолетовым — то, что ИИ не знает. Впишите сами или оставьте клиенту.</p>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 600; cursor: pointer"><input type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #1C2333">Я проверил конспект и документ</label>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 12px; background: var(--navy); color: var(--on-navy); font-size: 16px; font-weight: 600; cursor: pointer">Отправить клиенту</button>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 52px">Сохранить черновик</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход клиента — пароль и код из письма</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.bk{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--field:#FFFFFF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--primary-soft:#E3E6EE;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF;--danger:#B42318;--danger-soft:#FDECEA;--danger-line:#E9B3AD;--warn-bg:#FAEFD8;--warn-line:#E8D2A2;--warn-text:#64420F}
+.bk input::placeholder{color:#767C87}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="bk" style="min-height: 900px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 14px; flex: 1 1 auto; color: var(--text); text-decoration: none">
+      <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+      <span style="display: flex; flex-direction: column; line-height: 1.2">
+        <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+        <span style="font-size: 13px; color: var(--muted)">Консультации Н. Токтакунова</span>
+      </span>
+    </a>
+    <a href="Home.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>На главную</a>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 40px 24px">
+    <section aria-labelledby="cl-title" style="width: 100%; max-width: 540px; box-sizing: border-box; padding: 36px 40px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(28,35,51,0.06); display: flex; flex-direction: column; gap: 22px">
+
+      <sc-if value="{{isPassword}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 14px; font-weight: 600; color: var(--muted)">Шаг 1 из 2 · Пароль</span>
+            <h1 id="cl-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Вход в личный кабинет</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">Введите почту и пароль. Потом мы пришлём на почту код — это второй шаг защиты.</p>
+          </div>
+
+          <sc-if value="{{isWrong}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); font-size: 15px; line-height: 1.45">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+              <span><strong>Неверная почта или пароль.</strong> Проверьте раскладку и Caps Lock. Осталось 4 попытки.</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 15px; line-height: 1.45">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span><strong>Слишком много неверных попыток.</strong> Вход закрыт на 15 минут — попробуйте снова в 23:27. Не помните пароль — восстановите его по почте.</span>
+            </div>
+          </sc-if>
+
+          <form style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="cl-email" style="font-size: 15px; font-weight: 600">Электронная почта</label>
+              <input id="cl-email" type="email" autocomplete="email" placeholder="name@example.com" value="aigul.s@example.com" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+                <label for="cl-pass" style="font-size: 15px; font-weight: 600">Пароль</label>
+                <a href="ClientReset.dc.html" style="font-size: 14px; font-weight: 600">Забыли пароль?</a>
+              </div>
+              <div style="{{passBox}}">
+                <input id="cl-pass" type="password" autocomplete="current-password" aria-invalid="{{passInvalid}}" value="{{passValue}}" placeholder="Ваш пароль" style="flex: 1 1 auto; min-width: 0; border: 0; padding: 0 14px; background: transparent; color: var(--text); font-family: inherit; font-size: 16px">
+                <button type="button" aria-label="Показать пароль" style="width: 48px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
+            <sc-if value="{{canSubmit}}" hint-placeholder-val="{{ true }}">
+              <a href="ClientLoginCode.dc.html" style="min-height: 56px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Войти</a>
+            </sc-if>
+            <sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+              <button type="button" disabled style="min-height: 56px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: 17px; font-weight: 700">Войти можно через 15:00</button>
+            </sc-if>
+          </form>
+
+          <div style="display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px">
+            <span style="flex: 1 1 auto; height: 1px; background: var(--line)"></span>
+            ещё нет кабинета?
+            <span style="flex: 1 1 auto; height: 1px; background: var(--line)"></span>
+          </div>
+          <a href="ClientSignup.dc.html" style="min-height: 52px; border-radius: 12px; border: 1.5px solid var(--primary); color: var(--primary); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Создать кабинет</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 14px; font-weight: 600; color: var(--muted)">Шаг 2 из 2 · Код из письма</span>
+            <h1 id="cl-code-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Введите код из письма</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">Мы отправили 6 цифр на <strong style="color: var(--text)">ai•••@example.com</strong>. Код действует 10 минут.</p>
+          </div>
+
+          <sc-if value="{{isCodeWrong}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); font-size: 15px; line-height: 1.45">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+              <span><strong>Код не подходит.</strong> Возьмите код из последнего письма — старые коды не работают. Осталось 2 попытки.</span>
+            </div>
+          </sc-if>
+
+          <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend style="padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600">Код из письма</legend>
+            <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{digits}}" as="d" hint-placeholder-count="6">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="{{d.label}}" value="{{d.v}}" aria-invalid="{{codeInvalid}}" style="{{d.style}}">
+              </sc-for>
+            </div>
+          </fieldset>
+
+          <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #2D6A52">Не спрашивать код на этом устройстве 30 дней</label>
+
+          <a href="ClientAccount.dc.html" style="min-height: 56px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Подтвердить и войти</a>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+            <button type="button" disabled style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 15px; font-weight: 600">Отправить код ещё раз · через 0:42</button>
+            <a href="ClientLogin.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600">Назад к паролю</a>
+          </div>
+          <p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; color: var(--muted)">Письма нет? Загляните в папку «Спам». Код никому не сообщайте: юрист и сайт никогда его не спрашивают.</p>
+        </div>
+      </sc-if>
+
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["login","wrong","locked","code","codeWrong"],"default":"login"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.state ?? 'login';
+    const isWrong = s === 'wrong';
+    const isLocked = s === 'locked';
+    const isCode = s === 'code' || s === 'codeWrong';
+    const isCodeWrong = s === 'codeWrong';
+    const boxBase = 'height: 52px; box-sizing: border-box; display: flex; border-radius: 10px; background: var(--field); overflow: hidden; ';
+    const code = isCodeWrong ? '481972' : '481927';
+    const cell = 'height: 60px; width: 100%; box-sizing: border-box; text-align: center; border-radius: 10px; background: var(--field); color: var(--text); font-family: inherit; font-size: 26px; font-weight: 700; ';
+    return {
+      isPassword: !isCode,
+      isWrong,
+      isLocked,
+      canSubmit: !isLocked,
+      isCode,
+      isCodeWrong,
+      passBox: boxBase + (isWrong ? 'border: 2px solid var(--danger)' : 'border: 1px solid var(--line)'),
+      passInvalid: isWrong ? 'true' : 'false',
+      passValue: isWrong ? '' : 'password1',
+      codeInvalid: isCodeWrong ? 'true' : 'false',
+      digits: code.split('').map((v, i) => ({
+        v,
+        label: 'Цифра ' + (i + 1) + ' из 6',
+        style: cell + (isCodeWrong ? 'border: 2px solid var(--danger)' : 'border: 1.5px solid var(--primary)')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

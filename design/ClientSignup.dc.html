@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Создание личного кабинета клиента</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Serif:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.bk{--bg:#F5EFE4;--surface:#FFFCF6;--surface-2:#ECE4D5;--line:#DDD2BF;--field:#FFFFFF;--text:#1C2333;--muted:#575E6B;--primary:#1F2E4D;--accent:#2D6A52;--accent-soft:#DDEBE3;--on-accent:#FFFFFF;--danger:#B42318;--danger-soft:#FDECEA;--danger-line:#E9B3AD}
+.bk input::placeholder{color:#767C87}
+a{color:var(--primary)}a:hover{color:var(--text)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="bk" style="min-height: 1000px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line)">
+    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 14px; flex: 1 1 auto; color: var(--text); text-decoration: none">
+      <img src="/_blob/82a9c785a73c590d5209efbe0158fab1" alt="Логотип: весы правосудия" width="56" height="56" style="display: block; flex-shrink: 0; width: 56px; height: 56px">
+      <span style="display: flex; flex-direction: column; line-height: 1.2">
+        <span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 17px">Правовая защита</span>
+        <span style="font-size: 13px; color: var(--muted)">Консультации Н. Токтакунова</span>
+      </span>
+    </a>
+    <a href="Home.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>На главную</a>
+    <div role="group" aria-label="Язык интерфейса" style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-2)">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); cursor: pointer">РУ</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer">КЫР</button>
+    </div>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 40px 24px">
+    <section aria-labelledby="su-title" style="width: 100%; max-width: {{cardW}}; box-sizing: border-box; padding: 36px 40px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(28,35,51,0.06); display: flex; flex-direction: column; gap: 20px">
+
+      <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 14px; font-weight: 600; color: var(--muted)">Шаг 1 из 2 · Ваши данные</span>
+            <h1 id="su-title" style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Создать личный кабинет</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">В кабинете — ваши записи, документы консультаций и оплаты. Входить будете по почте и паролю, а код придёт на почту.</p>
+          </div>
+
+          <sc-if value="{{isErrors}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); font-size: 15px; line-height: 1.45">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+              <span><strong>Проверьте 3 поля, отмеченных красным.</strong> Остальное мы сохранили.</span>
+            </div>
+          </sc-if>
+
+          <form style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="su-name" style="font-size: 15px; font-weight: 600">Как к вам обращаться</label>
+                <input id="su-name" type="text" autocomplete="name" value="Айгуль С." style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-family: inherit; font-size: 16px">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="su-wa" style="font-size: 15px; font-weight: 600">Номер WhatsApp</label>
+                <div style="height: 52px; box-sizing: border-box; display: flex; border-radius: 10px; border: 1px solid var(--line); background: var(--field); overflow: hidden">
+                  <span style="display: flex; align-items: center; padding: 0 12px; background: var(--surface-2); font-weight: 600">+996</span>
+                  <input id="su-wa" type="tel" autocomplete="tel-national" value="700 123 456" style="flex: 1 1 auto; min-width: 0; border: 0; padding: 0 12px; background: transparent; color: var(--text); font-family: inherit; font-size: 16px">
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="su-email" style="font-size: 15px; font-weight: 600">Электронная почта</label>
+              <input id="su-email" type="email" autocomplete="email" aria-invalid="{{emailInvalid}}" aria-describedby="su-email-hint" value="aigul.s@example.com" style="{{emailStyle}}">
+              <sc-if value="{{isErrors}}" hint-placeholder-val="{{ false }}">
+                <span id="su-email-hint" style="font-size: 14px; color: var(--danger)">Эта почта уже зарегистрирована. <a href="ClientLogin.dc.html" style="color: var(--danger); font-weight: 600">Войти</a> или <a href="ClientReset.dc.html" style="color: var(--danger); font-weight: 600">восстановить пароль</a>.</span>
+              </sc-if>
+              <sc-if value="{{isClean}}" hint-placeholder-val="{{ true }}">
+                <span style="font-size: 14px; color: var(--muted)">Сюда придут код подтверждения и коды для входа.</span>
+              </sc-if>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="su-pass" style="font-size: 15px; font-weight: 600">Пароль</label>
+                <div style="{{passBox}}">
+                  <input id="su-pass" type="password" autocomplete="new-password" aria-invalid="{{passInvalid}}" value="{{passValue}}" style="flex: 1 1 auto; min-width: 0; border: 0; padding: 0 12px; background: transparent; color: var(--text); font-family: inherit; font-size: 16px">
+                  <button type="button" aria-label="Показать пароль" style="width: 44px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="su-pass2" style="font-size: 15px; font-weight: 600">Повторите пароль</label>
+                <input id="su-pass2" type="password" autocomplete="new-password" aria-invalid="{{repeatInvalid}}" value="{{repeatValue}}" style="{{repeatStyle}}">
+                <sc-if value="{{isErrors}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 14px; color: var(--danger)">Пароли не совпадают.</span>
+                </sc-if>
+              </div>
+            </div>
+
+            <ul aria-label="Требования к паролю" style="margin: 0; padding: 12px 14px; list-style: none; border-radius: 12px; background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px">
+              <sc-for list="{{rules}}" as="r" hint-placeholder-count="3">
+                <li style="{{r.style}}"><span aria-hidden="true" style="font-weight: 700">{{r.mark}}</span>{{r.text}}<span class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.status}}</span></li>
+              </sc-for>
+            </ul>
+
+            <label style="display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-size: 15px; cursor: pointer"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: #2D6A52"><span>Я согласен(на) с <a href="#">политикой конфиденциальности</a> и обработкой моих данных.</span></label>
+
+            <a href="ClientSignupVerify.dc.html" style="min-height: 56px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Создать кабинет</a>
+          </form>
+          <p style="margin: 0; font-size: 15px; color: var(--muted); text-align: center">Уже есть кабинет? <a href="ClientLogin.dc.html" style="font-weight: 600">Войти</a></p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isVerify}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 14px; font-weight: 600; color: var(--muted)">Шаг 2 из 2 · Подтверждение почты</span>
+            <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Подтвердите почту</h1>
+            <p style="margin: 0; font-size: 17px; color: var(--muted)">Мы отправили 6 цифр на <strong style="color: var(--text)">ai•••@example.com</strong>. Так мы знаем, что коды для входа дойдут именно до вас.</p>
+          </div>
+          <fieldset style="margin: 0; padding: 0; border: 0">
+            <legend style="padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600">Код из письма</legend>
+            <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{digits}}" as="d" hint-placeholder-count="6">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="{{d.label}}" value="{{d.v}}" style="height: 60px; width: 100%; box-sizing: border-box; text-align: center; border-radius: 10px; border: 1.5px solid var(--primary); background: var(--field); color: var(--text); font-family: inherit; font-size: 26px; font-weight: 700">
+              </sc-for>
+            </div>
+          </fieldset>
+          <a href="ClientSignupDone.dc.html" style="min-height: 56px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Подтвердить почту</a>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+            <button type="button" disabled style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 15px; font-weight: 600">Отправить код ещё раз · через 0:51</button>
+            <a href="ClientSignup.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600">Изменить почту</a>
+          </div>
+          <p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; color: var(--muted)">Код действует 10 минут. Письма нет? Загляните в папку «Спам».</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; flex-direction: column; gap: 18px">
+          <span style="align-self: flex-start; width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h1 style="margin: 0; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 700">Кабинет создан</h1>
+          <p style="margin: 0; font-size: 17px">Почта <strong>aigul.s@example.com</strong> подтверждена. Теперь можно записаться на консультацию.</p>
+          <ul style="margin: 0; padding: 14px 16px 14px 34px; border-radius: 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+            <li>Вход — по почте и паролю, потом код из письма.</li>
+            <li>Ссылки на консультации по-прежнему придут в WhatsApp.</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a href="BookRequest.dc.html" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; text-decoration: none">Записаться на консультацию</a>
+            <a href="ClientAccount.dc.html" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--primary); color: var(--primary); font-size: 16px; font-weight: 600; text-decoration: none">Перейти в кабинет</a>
+          </div>
+        </div>
+      </sc-if>
+
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["form","errors","verify","done"],"default":"form"},"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.state ?? 'form';
+    const isErrors = s === 'errors';
+    const isForm = s === 'form' || isErrors;
+    const field = 'height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; ';
+    const ok = 'border: 1px solid var(--line)';
+    const bad = 'border: 2px solid var(--danger)';
+    const rule = (text, state) => ({
+      text,
+      mark: state === 'ok' ? '✓ ' : state === 'bad' ? '✕ ' : '○ ',
+      status: state === 'ok' ? ' — выполнено' : state === 'bad' ? ' — не выполнено' : '',
+      style: 'display: flex; gap: 6px; align-items: center; color: ' + (state === 'ok' ? 'var(--accent)' : state === 'bad' ? 'var(--danger)' : 'var(--muted)') + (state === 'bad' ? '; font-weight: 600' : '')
+    });
+    return {
+      isForm,
+      isErrors,
+      isClean: !isErrors,
+      isVerify: s === 'verify',
+      isDone: s === 'done',
+      cardW: isForm ? '640px' : '540px',
+      emailInvalid: isErrors ? 'true' : 'false',
+      emailStyle: field + (isErrors ? bad : ok),
+      passBox: 'height: 52px; box-sizing: border-box; display: flex; border-radius: 10px; background: var(--field); overflow: hidden; ' + (isErrors ? bad : ok),
+      passInvalid: isErrors ? 'true' : 'false',
+      passValue: isErrors ? 'tuzkaraa' : 'tuz8kara',
+      repeatInvalid: isErrors ? 'true' : 'false',
+      repeatValue: 'tuz8kara',
+      repeatStyle: field + (isErrors ? bad : ok),
+      rules: isErrors
+        ? [rule('Не меньше 8 символов', 'ok'), rule('Буквы и цифры', 'bad'), rule('Не похож на почту', 'ok')]
+        : [rule('Не меньше 8 символов', 'ok'), rule('Буквы и цифры', 'ok'), rule('Не похож на почту', 'ok')],
+      digits: '305618'.split('').map((v, i) => ({ v, label: 'Цифра ' + (i + 1) + ' из 6' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
