@@ -8,8 +8,8 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 
 | Этап | Что | Статус |
 |---|---|---|
-| 0 | Каркас, защита и правка без программиста | ✅ готов, ждёт проверки (ветка `stage-0-skeleton`) |
-| 1 | Внешний вид | — |
+| 0 | Каркас, защита и правка без программиста | ✅ принят (PR #5) |
+| 1 | Внешний вид | ✅ готов, ждёт проверки (ветка `stage-1-design`) |
 | 2 | База | — |
 | 3 | Главная и вход | — |
 | 4 | Кабинет: консультации | — |
@@ -23,6 +23,13 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 | 12 | Помощник юриста | — |
 | 13 | Настройки → ИИ и уборка данных | — |
 | 14 | Кыргызский язык, PWA, финальная проверка | — |
+
+## Решения владельца
+
+| Когда | Решение |
+|---|---|
+| этап 1 | Сайт клиента всегда светлый и не зависит от темы телефона. Тёмная тема остаётся только в комнате консультации (как в макете `MainDark`). |
+| этап 1 | Фиолетовый цвет ИИ — один набор (`--ai-…` в `tokens.css`). Тёмные цвета, которых нет в макете, подобраны и помечены «нет в макете». |
 
 ## Команды
 
@@ -88,11 +95,9 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 
 - надпись home.title
 - надпись home.lead
-- надпись site.logoAlt
 - надпись nav.how
 - надпись nav.login
 - надпись nav.main
-- надпись lang.group
 - надпись legal.agreement
 - надпись legal.privacy
 - надпись legal.draft
@@ -115,6 +120,41 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись error.notFound
 - надпись error.generic
 - надпись error.toHome
+- надпись ui.close
+- надпись ui.cancel
+- надпись ui.copied
+- надпись ui.password.show
+- надпись ui.password.hide
+- надпись ui.code.digit
+- надпись ui.upload.drop
+- надпись ui.upload.choose
+- надпись ui.upload.remove
+- надпись ai.label.prepared
+- надпись ai.label.review
+- надпись ai.label.translated
+- надпись ai.label.receipt
+- надпись ai.label.summary
+- надпись requisites.title
+- надпись requisites.recipient
+- надпись requisites.bankAccount
+- надпись requisites.phone
+- надпись requisites.code
+- надпись requisites.codeHint
+- надпись stepUp.title
+- надпись stepUp.text
+- надпись stepUp.label
+- надпись stepUp.confirm
+- надпись how.title
+- надпись how.step1.title
+- надпись how.step1.text
+- надпись how.step2.title
+- надпись how.step2.text
+- надпись how.step3.title
+- надпись how.step3.text
+- надпись price.line
+- надпись roomCode.hint
+- надпись contacts.title
+- надпись contacts.whatsapp
+- надпись contacts.email
 - страница /about
-
-Юридические тексты (соглашение, политика, согласия) машинно не переводятся — кыргызскую версию даст юрист.
+- примеры витрины `/dev/components` (78 надписей `showcase.*`) — переводить не обязательно, их видят только разработчики
