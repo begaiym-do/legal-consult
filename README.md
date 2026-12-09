@@ -8,9 +8,9 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 
 | Этап | Что | Статус |
 |---|---|---|
-| 0 | Каркас, защита и правка без программиста | ✅ готов, ждёт проверки (ветка `stage-0-skeleton`) |
-| 1 | Внешний вид | — |
-| 2 | База | — |
+| 0 | Каркас, защита и правка без программиста | ✅ принят (PR #5) |
+| 1 | Внешний вид | ✅ готов, ждёт проверки (PR #6) |
+| 2 | База | ✅ готов, ждёт проверки (ветка `stage-2-database`) |
 | 3 | Главная и вход | — |
 | 4 | Кабинет: консультации | — |
 | 5 | Расписание и запись + ИИ при записи | — |
@@ -24,6 +24,15 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 | 13 | Настройки → ИИ и уборка данных | — |
 | 14 | Кыргызский язык, PWA, финальная проверка | — |
 
+## Решения владельца
+
+| Когда | Решение |
+|---|---|
+| этап 1 | Сайт клиента всегда светлый и не зависит от темы телефона. Тёмная тема остаётся только в комнате консультации (как в макете `MainDark`). |
+| этап 1 | Фиолетовый цвет ИИ — один набор (`--ai-…` в `tokens.css`). Тёмные цвета, которых нет в макете, подобраны и помечены «нет в макете». |
+| этап 2 | Пароль клиента хранится в своей таблице как отпечаток scrypt (встроен в Node.js), без Supabase Auth и без Argon2. |
+| этап 2 | Одноразовой ссылки для входа от юриста нет. Кнопка «Ссылка в личный кабинет» (`CabinetMain`, `CabinetLoginLink`) заменяется на «Отправить ссылку на вход / регистрацию» (этап 4). |
+
 ## Команды
 
 | Команда | Что делает |
@@ -33,6 +42,9 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 | `npm test` | все тесты |
 | `npm run check:content` | проверка текстов, страниц и настроек (как в pull request) |
 | `node scripts/check-content.js --todo-ky` | список того, что ещё не переведено на кыргызский |
+| `npm run db:bundle` | собрать `supabase/all_migrations.sql` из миграций |
+| `npm run db:check` | миграции, тестовые данные и проверки базы на локальном PostgreSQL 16 с pgTAP |
+| `npm run db:ping` | проверить, что сайт достаёт до базы (нужны ключи Supabase в среде) |
 
 ## Структура
 
@@ -88,11 +100,9 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 
 - надпись home.title
 - надпись home.lead
-- надпись site.logoAlt
 - надпись nav.how
 - надпись nav.login
 - надпись nav.main
-- надпись lang.group
 - надпись legal.agreement
 - надпись legal.privacy
 - надпись legal.draft
@@ -115,6 +125,42 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись error.notFound
 - надпись error.generic
 - надпись error.toHome
+- надпись ui.close
+- надпись ui.cancel
+- надпись ui.copied
+- надпись ui.password.show
+- надпись ui.password.hide
+- надпись ui.code.digit
+- надпись ui.upload.drop
+- надпись ui.upload.choose
+- надпись ui.upload.remove
+- надпись ai.label.prepared
+- надпись ai.label.review
+- надпись ai.label.translated
+- надпись ai.label.receipt
+- надпись ai.label.summary
+- надпись requisites.title
+- надпись requisites.recipient
+- надпись requisites.bankAccount
+- надпись requisites.phone
+- надпись requisites.code
+- надпись requisites.codeHint
+- надпись stepUp.title
+- надпись stepUp.text
+- надпись stepUp.label
+- надпись stepUp.confirm
+- надпись how.title
+- надпись how.step1.title
+- надпись how.step1.text
+- надпись how.step2.title
+- надпись how.step2.text
+- надпись how.step3.title
+- надпись how.step3.text
+- надпись price.line
+- надпись roomCode.hint
+- надпись contacts.title
+- надпись contacts.whatsapp
+- надпись contacts.email
 - страница /about
-
-Юридические тексты (соглашение, политика, согласия) машинно не переводятся — кыргызскую версию даст юрист.
+- ошибки базы `db.error.*` (36 надписей)
+- примеры витрины `/dev/components` (78 надписей `showcase.*`) — переводить не обязательно, их видят только разработчики

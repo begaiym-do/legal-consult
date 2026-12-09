@@ -22,7 +22,7 @@ const origin = async ({ event, resolve }) => {
   return resolve(event);
 };
 
-/** Rate limit: wired up in stage 2 (rate_limits table, server/security/rate-limit.js). */
+/** Rate limits are applied per action (login, code, booking…) with server/security/rate-limit.js — stage 3 and later. */
 /** @type {import('@sveltejs/kit').Handle} */
 const rateLimit = async ({ event, resolve }) => resolve(event);
 

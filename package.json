@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check:content": "node scripts/check-content.js"
+    "check:content": "node scripts/check-content.js",
+    "db:bundle": "node scripts/db/bundle.js",
+    "db:check": "scripts/db/check-local.sh",
+    "db:ping": "node scripts/db/check-connection.js"
   },
   "devDependencies": {
     "@sveltejs/adapter-vercel": "^7.0.5",
@@ -19,6 +22,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "zod": "^4.6.7"
   },
   "engines": {

@@ -1,40 +1,41 @@
-/* Можно править: значения цветов, шрифтов, размеров (справа от двоеточия).
-   Нельзя: менять имена переменных (слева, начинаются с --), удалять строки.
-   Точные значения всех палитр макета (.bk, .room, .cab, ИИ) — этап 1. */
+/* Можно править: значения цветов, шрифтов, размеров (справа от двоеточия). Нельзя: менять имена переменных (слева, начинаются с --), удалять строки.
+   Все цвета сайта живут только здесь. Значения — из макета design/screens. Строки с пометкой «нет в макете» подобраны в том же стиле. */
 
 :root {
-  /* Шрифты */
+  /* ── Шрифты ── */
   --font-ui: Inter, system-ui, sans-serif;
   --font-serif: 'PT Serif', Georgia, serif;
 
-  /* Сторона клиента (палитра .bk на экране Home) */
-  --bg: #F5EFE4;
-  --surface: #FFFCF6;
-  --surface-2: #ECE4D5;
-  --line: #DDD2BF;
-  --text: #1C2333;
-  --muted: #575E6B;
-  --primary: #1F2E4D;
-  --accent: #2D6A52;
-  --accent-soft: #DDEBE3;
-  --on-accent: #FFFFFF;
-
-  /* Размеры текста */
-  --fs-body: 16px;
+  /* ── Размеры текста ── */
+  --fs-xs: 13px;
   --fs-small: 14px;
   --fs-note: 15px;
+  --fs-body: 16px;
+  --fs-lead-s: 17px;
+  --fs-name: 18px;
   --fs-lead: 20px;
-  --fs-h1: 56px;
-  --fs-h2: 30px;
   --fs-h3: 19px;
+  --fs-h3-l: 22px;
+  --fs-h2-s: 24px;
+  --fs-code: 26px;
+  --fs-modal: 28px;
+  --fs-h2: 30px;
+  --fs-total: 32px;
+  --fs-h1-s: 34px;
+  --fs-h1: 56px;
 
-  /* Скругления */
+  /* ── Скругления ── */
+  --radius-xs: 8px;
   --radius-s: 9px;
+  --radius-field: 10px;
   --radius-m: 12px;
+  --radius-card-s: 14px;
   --radius-l: 16px;
   --radius-xl: 20px;
+  --radius-modal: 24px;
+  --radius-pill: 999px;
 
-  /* Отступы */
+  /* ── Отступы ── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -43,8 +44,116 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  /* Кнопки и поля: не меньше 44 px (доступность) */
+  /* ── Высоты кнопок и полей (не меньше 44 px — доступность) ── */
   --tap-min: 44px;
+  --control-m: 48px;
+  --control-l: 52px;
+  --control-xl: 56px;
   --content-max: 1280px;
   --text-max: 760px;
+  --card-max: 540px;
+
+  /* ── Тени ── */
+  --shadow-pressed: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 8px rgba(28, 35, 51, 0.06);
+  --shadow-pop: 0 18px 48px rgba(28, 35, 51, 0.28);
+  --shadow-modal: 0 24px 60px rgba(28, 35, 51, 0.25);
+  --overlay: rgba(28, 35, 51, 0.55);
+  --toast-badge: rgba(255, 255, 255, 0.14);
+  --qr-bg: #FFFFFF; /* QR-код всегда на белом, иначе телефон его не прочитает */
+
+  /* ── Сторона клиента, светлая (палитра .bk: главная, вход, запись, оплата, комната) ── */
+  --bk-bg: #F5EFE4;
+  --bk-surface: #FFFCF6;
+  --bk-surface-2: #ECE4D5;
+  --bk-line: #DDD2BF;
+  --bk-field: #FFFFFF;
+  --bk-text: #1C2333;
+  --bk-muted: #575E6B;
+  --bk-primary: #1F2E4D;
+  --bk-primary-soft: #E3E6EE;
+  --bk-on-primary: #FFFFFF;
+  --bk-accent: #2D6A52;
+  --bk-accent-soft: #DDEBE3;
+  --bk-on-accent: #FFFFFF;
+  --bk-danger: #B42318;
+  --bk-danger-soft: #FDECEA;
+  --bk-danger-line: #E9B3AD;
+  --bk-on-danger: #FFFFFF;
+  --bk-warn-bg: #FAEFD8;
+  --bk-warn-line: #E8D2A2;
+  --bk-warn-text: #64420F;
+  --bk-video: #243049;
+  --bk-paper: #FFFDF8;
+  --bk-cursor: #B4491F;
+  --bk-on-cursor: #FFFFFF;
+  --bk-upload-line: #B9AE9B;
+  --bk-toast-muted: #DCE2EE;
+
+  /* ── Сторона клиента, тёмная (палитра .room[data-theme="dark"]) ── */
+  --dark-bg: #12161F;
+  --dark-surface: #1A2030;
+  --dark-surface-2: #212839;
+  --dark-line: #313A4F;
+  --dark-field: #1E2536; /* нет в макете: как бумага документа */
+  --dark-text: #EFE8DC;
+  --dark-muted: #AEB4C0;
+  --dark-primary: #B9C6E4;
+  --dark-primary-soft: #26304A;
+  --dark-on-primary: #10172A;
+  --dark-accent: #6CCBA2;
+  --dark-accent-soft: #183528;
+  --dark-on-accent: #08170F;
+  --dark-danger: #E8574D;
+  --dark-danger-soft: #3A1A18; /* нет в макете */
+  --dark-danger-line: #6B2B26; /* нет в макете */
+  --dark-on-danger: #1C0605;
+  --dark-warn-bg: #2B2416;
+  --dark-warn-line: #4A3C20;
+  --dark-warn-text: #F0CD92;
+  --dark-video: #0C1018;
+  --dark-paper: #1E2536;
+  --dark-cursor: #E9875B;
+  --dark-on-cursor: #1A0D05;
+  --dark-upload-line: #4A5470; /* нет в макете */
+  --dark-toast-muted: #DCE2EE;
+  --dark-ai: #C9C0F2;
+  --dark-ai-soft: #2A2547;
+  --dark-ai-line: #4A4275;
+  --dark-ai-bubble: #211D36;
+
+  /* ── Кабинет юриста (палитра .cab) ── */
+  --cab-bg: #FBF6EE;
+  --cab-surface: #FFFFFF;
+  --cab-surface-2: #F5EDE1;
+  --cab-line: #E3D8C7;
+  --cab-field: #FFFDF9;
+  --cab-text: #1C2333;
+  --cab-muted: #545B68;
+  --cab-navy: #1C2333;
+  --cab-on-navy: #FFFFFF;
+  --cab-accent: #D9BC80;
+  --cab-on-accent: #1C2333;
+  --cab-peach: #F4E9D3;
+  --cab-peach-line: #DCCAA2;
+  --cab-today: #F1E2BF;
+  --cab-today-line: #CDB07A;
+  --cab-soon: #D6EEE2;
+  --cab-soon-line: #9FCDB5;
+  --cab-done: #ECE7DF;
+  --cab-ok-bg: #D6EEE2;
+  --cab-ok-line: #9FCDB5;
+  --cab-ok-text: #1F6A46;
+  --cab-warn-bg: #F8E1D3;
+  --cab-warn-line: #E5B597;
+  --cab-warn-text: #7A3410;
+  --cab-danger: #9B2C2C;
+  --cab-danger-soft: #F8DEDA;
+  --cab-danger-line: #E9B3AD; /* нет в макете */
+
+  /* ── ИИ: фиолетовые плашки (светлые палитры) ── */
+  --ai-color: #4B3F8F;
+  --ai-soft-color: #ECE8F7;
+  --ai-line-color: #CFC6EC;
+  --ai-bubble-color: #F7F4FC;
 }
