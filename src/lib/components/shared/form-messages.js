@@ -43,6 +43,8 @@ export function authMessage(code, params = {}, { t, tp, lang }, context = 'login
     case 'LINK_INVALID':
     case 'NOT_FOUND':
     case 'UNAVAILABLE':
+    case 'BAD_INPUT':
+    case 'FORBIDDEN':
       return { tone: code === 'TOO_OFTEN' ? 'warn' : 'danger', text: t(`db.error.${code}`) };
     case 'STEP_EXPIRED':
       return { tone: 'warn', text: t('auth.error.stepExpired') };

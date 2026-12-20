@@ -1,11 +1,57 @@
 <script>
-  // Consultations list — stage 4. For now only a note, so the login can be checked end to end.
-  import EmptyState from '#lib/components/ui/EmptyState.svelte';
+  // CabinetMain: greeting, New consultation on the left, the list on the right (one column on a phone).
+  // After an action the server returns the ready WhatsApp message; it opens in MessageDialog.
+  import site from '#config/site.js';
+  import FormMessage from '#lib/components/shared/FormMessage.svelte';
+  import CabinetGreeting from '#lib/features/consultations/CabinetGreeting.svelte';
+  import ConsultationList from '#lib/features/consultations/ConsultationList.svelte';
+  import MessageDialog from '#lib/features/consultations/MessageDialog.svelte';
+  import NewConsultationForm from '#lib/features/consultations/NewConsultationForm.svelte';
+  import { settingsNote } from '#lib/features/consultations/settings-note.js';
+  import { formatDate, formatTime } from '#lib/logic/format.js';
   import { useI18n } from '#lib/i18n/context.js';
 
-  const { t } = useI18n();
+  let { data, form } = $props();
+  const { t, lang } = useI18n();
+  const firstName = $derived((site.lawyerName[lang()] ?? site.lawyerName.ru).split(/\s+/)[0]);
+  let dialogOpen = $state(false);
+  $effect(() => { if (form?.dialog) dialogOpen = true; });
+
+  const subtitle = $derived.by(() => {
+    const d = form?.dialog;
+    if (!d) return '';
+    const at = new Date(d.startsAt);
+    return [d.client, `${formatDate(at, lang())}, ${formatTime(at, lang())}`, t('consultations.minutes', { count: d.minutes }), d.topic]
+      .filter(Boolean).join(' · ');
+  });
 </script>
 
 <svelte:head><title>{t('cabinet.nav.consultations')}</title></svelte:head>
 
-<EmptyState title={t('cabinet.nav.consultations')} text={t('lawyer.cabinet.soon')} />
+<div class="page">
+  <CabinetGreeting {firstName} today={data.summary.today} week={data.summary.week} />
+  {#if data.loadError}<FormMessage code={data.loadError} context="lawyer" />{/if}
+  {#if form?.action === 'list' && form?.error}<FormMessage code={form.error} context="lawyer" />{/if}
+  <div class="columns">
+    <div class="new">
+      <NewConsultationForm settingsNote={settingsNote(data.settings, t)} form={form?.action === 'create' && !form?.dialog ? form : null} />
+    </div>
+    <div class="list">
+      <ConsultationList upcoming={data.upcoming} past={data.past} origin={data.origin} />
+    </div>
+  </div>
+</div>
+
+{#if form?.dialog}
+  {#key form.dialog}
+    <MessageDialog bind:open={dialogOpen} variant={form.dialog.variant} {subtitle} message={form.dialog.message} />
+  {/key}
+{/if}
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 20px; }
+  .columns { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .new { flex: 2 1 440px; min-width: 0; }
+  .list { flex: 3 1 560px; min-width: 0; }
+  @media (max-width: 600px) { .new, .list { flex-basis: 100%; } }
+</style>

@@ -1,0 +1,75 @@
+// CabinetMain: the lawyer's consultations. Every call goes with the lawyer's own client (locals.supabase),
+// so RLS and require_lawyer() check access in the database, not only here (rule 8).
+import { fail } from '@sveltejs/kit';
+import { parseConsultationForm } from '#lib/server/cabinet/consultation-form.js';
+import { accountMessage, roomMessage } from '#lib/server/cabinet/client-messages.js';
+import { connectionSettings, createConsultation, getConsultation, listConsultations, resetRoomCode } from '#lib/server/db/consultations.js';
+import { DbError } from '#lib/server/db/errors.js';
+import { consultationSummary } from '#lib/logic/consultation-summary.js';
+
+const dbFail = (e) => fail(e instanceof DbError ? (e.code === 'FORBIDDEN' ? 403 : 400) : 500, { error: e instanceof DbError ? e.code : 'UNAVAILABLE' });
+
+/** @type {import('./$types').PageServerLoad} */
+export async function load({ locals, url }) {
+  const settings = await connectionSettings(locals.supabase);
+  let list = { upcoming: [], past: [] };
+  let loadError = null;
+  try {
+    list = await listConsultations(locals.supabase);
+  } catch (e) {
+    loadError = e instanceof DbError ? e.code : 'UNAVAILABLE';
+  }
+  return { ...list, settings, loadError, summary: consultationSummary(list.upcoming), origin: url.origin };
+}
+
+/** @param {FormData} form */
+const idOf = (form) => {
+  const id = String(form.get('id') ?? '');
+  return /^[0-9a-f-]{36}$/i.test(id) ? id : null;
+};
+
+/** @type {import('./$types').Actions} */
+export const actions = {
+  create: async ({ request, locals, url }) => {
+    const parsed = parseConsultationForm(await request.formData());
+    if (!parsed.ok) return fail(400, { action: 'create', values: parsed.values, fields: parsed.fields });
+    const c = parsed.consultation;
+    try {
+      const made = await createConsultation(locals.supabase, c);
+      const message = roomMessage({ whatsapp: c.whatsapp, startsAt: c.startsAt, slug: made.slug, code: made.code, origin: url.origin, lang: locals.lang });
+      return { action: 'create', dialog: { variant: 'created', client: c.name, startsAt: c.startsAt.toISOString(), minutes: c.minutes, topic: c.topic, message: { ...message, code: made.code } } };
+    } catch (e) {
+      const f = dbFail(e);
+      return fail(f.status, { action: 'create', values: parsed.values, ...f.data });
+    }
+  },
+
+  resend: async ({ request, locals, url }) => {
+    const id = idOf(await request.formData());
+    if (!id) return fail(400, { action: 'list', error: 'NOT_FOUND' });
+    try {
+      const item = await getConsultation(locals.supabase, id);
+      if (!item) return fail(404, { action: 'list', error: 'NOT_FOUND' });
+      const code = String(await resetRoomCode(locals.supabase, id));
+      const message = roomMessage({ whatsapp: item.client.whatsapp, startsAt: item.startsAt, slug: item.slug, code, origin: url.origin, lang: locals.lang });
+      return { action: 'list', dialog: { variant: 'newCode', client: item.client.name, startsAt: item.startsAt, minutes: item.minutes, topic: item.topic, message: { ...message, code } } };
+    } catch (e) {
+      const f = dbFail(e);
+      return fail(f.status, { action: 'list', ...f.data });
+    }
+  },
+
+  account: async ({ request, locals, url }) => {
+    const id = idOf(await request.formData());
+    if (!id) return fail(400, { action: 'list', error: 'NOT_FOUND' });
+    try {
+      const item = await getConsultation(locals.supabase, id);
+      if (!item) return fail(404, { action: 'list', error: 'NOT_FOUND' });
+      const message = accountMessage({ name: item.client.name, whatsapp: item.client.whatsapp, origin: url.origin, lang: locals.lang });
+      return { action: 'list', dialog: { variant: 'account', client: item.client.name, startsAt: item.startsAt, minutes: item.minutes, topic: item.topic, message } };
+    } catch (e) {
+      const f = dbFail(e);
+      return fail(f.status, { action: 'list', ...f.data });
+    }
+  }
+};
