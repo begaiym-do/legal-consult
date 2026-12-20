@@ -50,3 +50,21 @@ describe('check:content', () => {
     expect(report.errors).toEqual([]);
   });
 });
+
+describe('check:content — colours', () => {
+  it('rejects a colour written in a component style, allows it in tokens.css', async () => {
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const path = await import('node:path');
+    const { checkColors } = await import('../scripts/content-checks/colors.js');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'colors-'));
+    fs.mkdirSync(path.join(dir, 'src/styles'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src/styles/tokens.css'), ':root { --bg: #FFFFFF; }');
+    fs.writeFileSync(path.join(dir, 'src/A.svelte'), '{#if x}<a href="#how">x</a>{/if}\n<style>\n  a { color: #1F2E4D; }\n</style>');
+    const report = createReport(dir);
+    checkColors(dir, report);
+    expect(report.errors).toHaveLength(1);
+    expect(report.errors[0].line).toBe(3);
+    fs.rmSync(dir, { recursive: true });
+  });
+});

@@ -9,6 +9,7 @@ import { checkI18nTexts } from './content-checks/texts.js';
 import { checkPages } from './content-checks/pages.js';
 import { checkConfig, checkHints } from './content-checks/config.js';
 import { checkSvelte } from './content-checks/svelte.js';
+import { checkColors } from './content-checks/colors.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -30,6 +31,7 @@ export async function runChecks(dir = root) {
   await checkConfig(dir, { report, ruKeys, i18nFailed: failed });
   checkHints(dir, report);
   checkSvelte(dir, report);
+  checkColors(dir, report);
 
   const todoKeys = parsed
     .filter((p) => p.lang === 'ky')

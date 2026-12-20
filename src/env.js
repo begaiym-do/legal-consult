@@ -16,5 +16,6 @@ export const variables = defineEnvVars({
   CRON_SECRET: { schema: optional, description: 'Secret that Vercel Cron sends to /api/cron/cleanup' },
   DAILY_API_KEY: { schema: optional, description: 'Daily video key, server only' },
   WHEREBY_API_KEY: { schema: optional, description: 'Whereby video key, server only' },
+  VERCEL_ENV: { schema: optional, description: 'Set by Vercel itself: production, preview or development' },
   RESEND_API_KEY: { schema: optional, description: 'Resend e-mail key, server only' }
 });

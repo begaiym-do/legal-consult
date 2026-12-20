@@ -56,7 +56,7 @@ export async function checkConfig(root, ctx) {
   if (business) {
     const file = f('src/config/business.js');
     for (const [key, value] of Object.entries(business)) {
-      if (['currency', 'timeZone'].includes(key)) {
+      if (['currency', 'timeZone', 'phoneCountryCode'].includes(key)) {
         if (!isText(value) || !value) report.error(file, undefined, `${key}: нужен текст в кавычках`);
       } else if (key === 'durations') {
         if (!Array.isArray(value) || !value.every(isPositive)) report.error(file, undefined, 'durations: список чисел больше нуля, например [30, 60, 90]');

@@ -1,6 +1,7 @@
 <script>
   // Simple page: HTML parts (already safe, see markdown.js) and shared [[block:…]] blocks.
   import { blocks } from '#lib/components/blocks/registry.js';
+  import BookButton from '#lib/components/blocks/BookButton.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   /** @type {{ parts: Array<{ type: 'html', html: string } | { type: 'block', name: string }>, fallback?: boolean, cta?: boolean }} */
@@ -23,7 +24,7 @@
     {/if}
   {/each}
   {#if cta}
-    <p><a class="cta" href="/book">{t('cta.book')}</a></p>
+    <p class="cta"><BookButton /></p>
   {/if}
 </article>
 
@@ -34,8 +35,5 @@
   .content :global(p), .content :global(ul), .content :global(ol) { margin: 0 0 var(--space-4); }
   .content :global(img) { border-radius: var(--radius-l); border: 1px solid var(--line); }
   .note { padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); background: var(--surface-2); font-size: var(--fs-note); }
-  .cta {
-    min-height: 56px; display: inline-flex; align-items: center; padding: 0 26px; border-radius: var(--radius-m);
-    background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; text-decoration: none;
-  }
+  .cta { margin-top: var(--space-5); }
 </style>

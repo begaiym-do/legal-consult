@@ -42,5 +42,7 @@ export default {
     aiUsageLog: 365
   },
   // Часовой пояс сайта
-  timeZone: 'Asia/Bishkek'
+  timeZone: 'Asia/Bishkek',
+  // Код страны для номера WhatsApp (Кыргызстан). Не менять.
+  phoneCountryCode: '+996'
 };
