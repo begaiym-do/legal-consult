@@ -1,6 +1,6 @@
 // Language and t() for components. The layout sets the language once, components call useI18n().
 import { getContext, setContext } from 'svelte';
-import { translate } from './translate.js';
+import { translate, translatePlural } from './translate.js';
 
 const KEY = Symbol('i18n');
 
@@ -16,6 +16,8 @@ export function useI18n() {
   return {
     lang: getLang,
     /** @param {string} key @param {Record<string, string | number>} [params] */
-    t: (key, params) => translate(getLang(), key, params)
+    t: (key, params) => translate(getLang(), key, params),
+    /** @param {string} key @param {number} count @param {Record<string, string | number>} [params] */
+    tp: (key, count, params) => translatePlural(getLang(), key, count, params)
   };
 }

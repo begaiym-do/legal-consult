@@ -61,4 +61,5 @@
   .btn[aria-pressed='true'].ai { background: var(--ai); color: var(--surface); }
   .btn:disabled { background: var(--surface-2); color: var(--muted); border-color: transparent; cursor: not-allowed; }
   .btn:disabled.secondary { border-color: var(--line); background: var(--bg); }
+  .btn:disabled.ghost { background: transparent; }
 </style>

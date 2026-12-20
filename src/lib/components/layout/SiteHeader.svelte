@@ -7,8 +7,11 @@
   import Button from '../ui/Button.svelte';
   import Icon from '../ui/Icon.svelte';
 
-  /** @type {{ pages?: Array<{ title: string, href: string, order: number }>, variant?: 'full' | 'minimal' }} */
-  let { pages = [], variant = 'full' } = $props();
+  /**
+   * @type {{ pages?: Array<{ title: string, href: string, order: number }>, variant?: 'full' | 'minimal', signedIn?: boolean }}
+   *   signedIn: the client is in their cabinet — «My cabinet» instead of «Log in»
+   */
+  let { pages = [], variant = 'full', signedIn = false } = $props();
   const { t } = useI18n();
 </script>
 
@@ -21,7 +24,11 @@
   {/if}
   <LanguageSwitch />
   {#if variant === 'full'}
-    <Button variant="outline" href="/login" icon="login">{t('nav.login')}</Button>
+    {#if signedIn}
+      <Button variant="outline" href="/account">{t('account.title')}</Button>
+    {:else}
+      <Button variant="outline" href="/login" icon="login">{t('nav.login')}</Button>
+    {/if}
   {/if}
 </header>
 

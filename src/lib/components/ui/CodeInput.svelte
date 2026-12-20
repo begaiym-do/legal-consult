@@ -12,7 +12,7 @@
 
   const { t } = useI18n();
   /** @type {HTMLInputElement[]} */
-  const cells = [];
+  const cells = $state([]);
   const digits = $derived(Array.from({ length }, (_, i) => value[i] ?? ''));
 
   function setDigit(i, d) {

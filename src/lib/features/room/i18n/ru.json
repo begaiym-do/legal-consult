@@ -1,0 +1,20 @@
+{
+  "_help": "Можно править: тексты входа на консультацию. Слова в фигурных скобках {…} — подстановки, их не трогайте. Нельзя: менять ключи слева, удалять кавычки и запятые.",
+  "room.code.title": "Вход на консультацию",
+  "room.code.lead": "Введите код из сообщения в WhatsApp.",
+  "room.code.legend": "Код входа · {n} цифры",
+  "room.code.wrong": "Код не подходит. Проверьте сообщение в WhatsApp и введите код ещё раз.",
+  "room.code.submit": "Войти на консультацию",
+  "room.code.hint": "Код пришёл в WhatsApp вместе со ссылкой на эту страницу.",
+  "room.code.noCode": "Не нашли код? Написать юристу в WhatsApp",
+  "room.when.today": "Сегодня, {time}",
+  "room.when.tomorrow": "Завтра, {time}",
+  "room.when.date": "{date}, {time}",
+  "room.when.tz": "(время Бишкека)",
+  "room.duration.one": "{count} минута",
+  "room.duration.few": "{count} минуты",
+  "room.duration.many": "{count} минут",
+  "room.lawyer": "юрист {name}",
+  "room.entered.title": "Вы вошли на консультацию",
+  "room.entered.text": "Код подошёл. Экран ожидания и сама консультация появятся на следующих этапах работы над сайтом."
+}

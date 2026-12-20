@@ -7,7 +7,7 @@
 </script>
 
 <div class="site">
-  <SiteHeader pages={data.pageLinks.menu} />
+  <SiteHeader pages={data.pageLinks.menu} signedIn={data.signedIn} />
   <main>{@render children()}</main>
   <SiteFooter pages={data.pageLinks.footer} />
 </div>

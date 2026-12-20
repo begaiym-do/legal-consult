@@ -22,6 +22,12 @@
 | Текст главной страницы | `src/lib/features/home/i18n/ru.json` | `"home.title": "…"` |
 | Цену минуты, сроки, лимиты | `src/config/business.js` | `pricePerMinute: 100,` — **цену меняйте только вместе с новой версией соглашения** (через Claude Code) |
 | Название сайта, WhatsApp, почту, меню, ссылки подвала | `src/config/site.js` | `whatsapp: '+996555123456',` |
+| Тексты входа, регистрации и «Забыли пароль» у клиента | `src/lib/features/auth/i18n/ru.json` | `"auth.login.title": "…"` |
+| Тексты входа юриста, кода из Google Authenticator и Настройки → Безопасность | `src/lib/features/lawyer-auth/i18n/ru.json` | `"lawyer.login.title": "Вход в кабинет"` |
+| Тексты писем (код, ссылка для нового пароля) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
+| Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
+| Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
+| Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |
 | Цвета, шрифты, скругления | `src/styles/tokens.css`. Цвета разложены по палитрам: `--bk-…` — сайт клиента, `--dark-…` — тёмная тема комнаты, `--cab-…` — кабинет юриста, `--ai-…` — фиолетовые метки ИИ. Поменяли цвет — он меняется везде. Как выглядит всё вместе — витрина `/dev/components` в предпросмотре Vercel | `--bk-accent: #2D6A52;` |
 | Простую страницу («О юристе», «Вопросы и ответы», «Контакты») | `content/pages/ru/<адрес>.md` | см. ниже |

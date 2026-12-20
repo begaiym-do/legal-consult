@@ -17,5 +17,6 @@ export const variables = defineEnvVars({
   DAILY_API_KEY: { schema: optional, description: 'Daily video key, server only' },
   WHEREBY_API_KEY: { schema: optional, description: 'Whereby video key, server only' },
   VERCEL_ENV: { schema: optional, description: 'Set by Vercel itself: production, preview or development' },
-  RESEND_API_KEY: { schema: optional, description: 'Resend e-mail key, server only' }
+  RESEND_API_KEY: { schema: optional, description: 'Resend e-mail key, server only' },
+  MAIL_FROM: { schema: optional, description: 'Sender address of letters, e.g. no-reply@example.kg (Resend)' }
 });

@@ -34,3 +34,30 @@ export function formatPaymentCode(code) {
 export function formatTime(date, lang = 'ru') {
   return new Intl.DateTimeFormat(LOCALE[lang] ?? LOCALE.ru, { hour: '2-digit', minute: '2-digit', timeZone: business.timeZone }).format(date);
 }
+
+/** Calendar day in Bishkek as «2026-12-21» — to compare days. */
+function dayKey(date) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: business.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+}
+
+/** «21 декабря» in Bishkek. */
+export function formatDate(date, lang = 'ru') {
+  return new Intl.DateTimeFormat(LOCALE[lang] ?? LOCALE.ru, { day: 'numeric', month: 'long', timeZone: business.timeZone }).format(date);
+}
+
+/**
+ * Which day a moment falls on, from Bishkek's point of view: 'today', 'tomorrow' or null (another day).
+ * @param {Date} date
+ * @param {Date} [now]
+ */
+export function relativeDay(date, now = new Date()) {
+  const day = dayKey(date);
+  if (day === dayKey(now)) return 'today';
+  if (day === dayKey(new Date(now.getTime() + 24 * 3600 * 1000))) return 'tomorrow';
+  return null;
+}
+
+/** «НТ» from «Нурбек Токтакунов». */
+export function initials(name) {
+  return String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+}
