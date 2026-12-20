@@ -2,11 +2,12 @@
   // Greeting with the first name and how many consultations today and this week.
   import { useI18n } from '#lib/i18n/context.js';
 
-  /** @type {{ firstName: string, today: number, week: number }} */
-  let { firstName, today, week } = $props();
+  /** @type {{ firstName: string, today: number, week: number, total: number }} */
+  let { firstName, today, week, total } = $props();
   const { t, tp } = useI18n();
   const summary = $derived(
-    !week && !today ? t('consultations.summaryEmpty')
+    !total ? t('consultations.summaryEmpty')
+      : !week && !today ? t('consultations.summaryNoneWeek')
       : today ? t('consultations.summary', { today: tp('consultations.count', today), week: tp('consultations.count', week) })
         : t('consultations.summaryNoneToday', { week: tp('consultations.count', week) })
   );

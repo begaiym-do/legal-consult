@@ -6,6 +6,7 @@
   "consultations.count.many": "{count} консультаций",
   "consultations.summary": "Сегодня {today}, на этой неделе — {week}.",
   "consultations.summaryNoneToday": "Сегодня консультаций нет, на этой неделе — {week}.",
+  "consultations.summaryNoneWeek": "Сегодня и на этой неделе консультаций нет.",
   "consultations.summaryEmpty": "Консультаций пока нет — создайте первую за минуту.",
   "consultations.form.title": "Новая консультация",
   "consultations.form.client": "Клиент",

@@ -201,6 +201,7 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись consultations.count.many
 - надпись consultations.summary
 - надпись consultations.summaryNoneToday
+- надпись consultations.summaryNoneWeek
 - надпись consultations.summaryEmpty
 - надпись consultations.form.title
 - надпись consultations.form.client

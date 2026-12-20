@@ -29,7 +29,7 @@
 <svelte:head><title>{t('cabinet.nav.consultations')}</title></svelte:head>
 
 <div class="page">
-  <CabinetGreeting {firstName} today={data.summary.today} week={data.summary.week} />
+  <CabinetGreeting {firstName} today={data.summary.today} week={data.summary.week} total={data.upcoming.length} />
   {#if data.loadError}<FormMessage code={data.loadError} context="lawyer" />{/if}
   {#if form?.action === 'list' && form?.error}<FormMessage code={form.error} context="lawyer" />{/if}
   <div class="columns">
