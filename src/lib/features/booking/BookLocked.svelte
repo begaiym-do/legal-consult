@@ -15,15 +15,16 @@
   {#if known}
     <p>{t('book.locked.text', { day: locked.startsAt ? formatDate(new Date(locked.startsAt), lang()) : '', minutes: locked.minutes, amount: formatMoney(locked.amount) })}</p>
     {#if locked.status === 'rejected'}<Notice tone="warn">{t('book.locked.rejected')}</Notice>{/if}
+    {#if locked.status === 'pending'}<Notice tone="info">{t('book.locked.waiting')}</Notice>{/if}
     <div class="sums">
       <div><span class="label">{t('book.locked.amount')}</span><span class="value">{formatMoney(locked.amount)}</span></div>
       <div><span class="label">{t('book.locked.code')}</span><span class="value code">{formatPaymentCode(locked.paymentCode)}</span></div>
     </div>
-    <p class="hint">{t('book.locked.payLater')}</p>
+    {#if locked.status !== 'pending'}<p class="hint">{t('book.locked.payLater')}</p>{/if}
   {:else}
     <p>{t('book.locked.textShort')}</p>
   {/if}
-  <p class="hint">{t('book.locked.pending')}</p>
+  {#if locked.status !== 'pending'}<p class="hint">{t('book.locked.pending')}</p>{/if}
 </section>
 
 <style>

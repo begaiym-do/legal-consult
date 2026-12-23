@@ -21,7 +21,7 @@ export async function lockDetails(whatsapp) {
   if (!client) return null;
   const { data, error: e2 } = await db.from('payments')
     .select('amount, payment_code, status, consultations(starts_at, price_per_minute)')
-    .eq('client_id', client.id).in('status', ['unpaid', 'rejected']).order('created_at').limit(1).maybeSingle();
+    .eq('client_id', client.id).in('status', ['unpaid', 'pending', 'rejected']).order('created_at').limit(1).maybeSingle();
   if (e2) throw new DbError('UNAVAILABLE');
   if (!data) return null;
   const price = data.consultations?.price_per_minute || business.pricePerMinute;

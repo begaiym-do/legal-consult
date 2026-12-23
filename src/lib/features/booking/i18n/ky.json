@@ -36,5 +36,6 @@
   "book.done.account": "TODO-KY",
   "book.done.accountHint": "TODO-KY",
   "book.done.toAccount": "TODO-KY",
-  "book.done.agreement": "TODO-KY"
+  "book.done.agreement": "TODO-KY",
+  "book.locked.waiting": "TODO-KY"
 }
