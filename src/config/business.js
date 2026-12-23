@@ -21,6 +21,8 @@ export default {
   emailCodeMinutes: 10,
   emailCodeAttempts: 3,
   emailCodeResendSeconds: 60,
+  // Код из Google Authenticator у юриста, цифр (так устроено приложение, не менять)
+  authenticatorDigits: 6,
   // Пароль клиента: ошибок до паузы и пауза в минутах
   passwordAttempts: 5,
   passwordLockMinutes: 15,
@@ -46,3 +48,6 @@ export default {
   // Код страны для номера WhatsApp (Кыргызстан). Не менять.
   phoneCountryCode: '+996'
 };
+
+// Пример адреса в полях почты и в ошибке «Проверьте почту»
+export const emailExample = 'name@example.com';

@@ -1,6 +1,6 @@
 // The showcase is for development and Vercel previews only; on the live site it does not exist.
 import { error } from '@sveltejs/kit';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { VERCEL_ENV } from '$app/env/private';
 import { showcaseAllowed } from '#lib/server/dev/showcase.js';
 

@@ -6,11 +6,11 @@
 
   /**
    * @type {{ label: string, value?: string, type?: string, name?: string, placeholder?: string, note?: string,
-   *   hint?: string, error?: string, size?: 'm' | 'l', autocomplete?: string, required?: boolean,
+   *   hint?: string, error?: string, invalid?: boolean, size?: 'm' | 'l', autocomplete?: string, required?: boolean,
    *   disabled?: boolean, inputmode?: string, labelAside?: import('svelte').Snippet, [key: string]: unknown }}
    */
   let {
-    label, value = $bindable(''), type = 'text', name, placeholder, note, hint, error, size = 'm',
+    label, value = $bindable(''), type = 'text', name, placeholder, note, hint, error, invalid = false, size = 'm',
     autocomplete, required = false, disabled = false, inputmode, labelAside, ...rest
   } = $props();
 
@@ -21,11 +21,11 @@
 </script>
 
 <Field {id} {label} {note} {hint} {error} {labelAside}>
-  <div class="box {size}" class:invalid={!!error}>
+  <div class="box {size}" class:invalid={!!error || invalid}>
     <input
       {id} {name} {placeholder} {autocomplete} {required} {disabled} {inputmode}
       type={type === 'password' && shown ? 'text' : type}
-      bind:value aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} {...rest}
+      bind:value aria-invalid={error || invalid ? 'true' : undefined} aria-describedby={describedBy} {...rest}
     />
     {#if type === 'password'}
       <button type="button" class="eye" aria-label={shown ? t('ui.password.hide') : t('ui.password.show')} aria-pressed={shown} onclick={() => (shown = !shown)}>

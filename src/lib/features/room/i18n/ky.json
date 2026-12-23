@@ -1,0 +1,20 @@
+{
+  "_help": "Можно править: кыргызские тексты входа на консультацию. «TODO-KY» — перевода ещё нет, на сайте показан русский.",
+  "room.code.title": "TODO-KY",
+  "room.code.lead": "TODO-KY",
+  "room.code.legend": "TODO-KY",
+  "room.code.wrong": "TODO-KY",
+  "room.code.submit": "TODO-KY",
+  "room.code.hint": "TODO-KY",
+  "room.code.noCode": "TODO-KY",
+  "room.when.today": "TODO-KY",
+  "room.when.tomorrow": "TODO-KY",
+  "room.when.date": "TODO-KY",
+  "room.when.tz": "TODO-KY",
+  "room.duration.one": "TODO-KY",
+  "room.duration.few": "TODO-KY",
+  "room.duration.many": "TODO-KY",
+  "room.lawyer": "TODO-KY",
+  "room.entered.title": "TODO-KY",
+  "room.entered.text": "TODO-KY"
+}

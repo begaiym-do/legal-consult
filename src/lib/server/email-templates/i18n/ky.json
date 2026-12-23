@@ -1,0 +1,20 @@
+{
+  "_help": "Можно править: кыргызские тексты писем. «TODO-KY» — перевода ещё нет, в письме будет русский.",
+  "mail.fromName": "TODO-KY",
+  "mail.loginCode.title": "TODO-KY",
+  "mail.loginCode.lead": "TODO-KY",
+  "mail.loginCode.validity": "TODO-KY",
+  "mail.loginCode.warning": "TODO-KY",
+  "mail.loginCode.footer": "TODO-KY",
+  "mail.signupCode.title": "TODO-KY",
+  "mail.signupCode.lead": "TODO-KY",
+  "mail.signupCode.validity": "TODO-KY",
+  "mail.signupCode.footer": "TODO-KY",
+  "mail.reset.title": "TODO-KY",
+  "mail.reset.lead": "TODO-KY",
+  "mail.reset.button": "TODO-KY",
+  "mail.reset.validity": "TODO-KY",
+  "mail.reset.footer": "TODO-KY",
+  "mail.lawyerReset.title": "TODO-KY",
+  "mail.lawyerReset.lead": "TODO-KY"
+}

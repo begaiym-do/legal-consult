@@ -36,6 +36,20 @@ export const cookieRegistry = [
     path: '/'
   },
   {
+    name: '__Host-pz_lawyer_keep',
+    category: 'necessary',
+    purpose: {
+      ru: 'Отметка «Не спрашивать код на этом устройстве 30 дней» для входа юриста. Внутри только «1».',
+      ky: 'TODO-KY'
+    },
+    duration: { ru: '30 дней', ky: 'TODO-KY' },
+    maxAgeSeconds: 30 * 24 * 60 * 60,
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+    path: '/'
+  },
+  {
     name: 'pz_lang',
     category: 'necessary',
     purpose: { ru: 'Язык сайта: русский или кыргызский.', ky: 'TODO-KY' },

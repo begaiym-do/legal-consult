@@ -16,6 +16,12 @@ export const externalOrigins = {
   speech: []
 };
 
+/** Links the lawyer opens from the cabinet (not loaded by the site itself, so not in the CSP). */
+export const externalLinks = {
+  authenticatorIos: 'https://apps.apple.com/app/google-authenticator/id388497605',
+  authenticatorAndroid: 'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2'
+};
+
 const o = externalOrigins;
 const https = (list) => list.filter((u) => u.startsWith('https://'));
 
@@ -63,6 +69,8 @@ export const rateLimits = {
   resetPerEmail: { max: 3, seconds: 60 * 60 },
   resetPerIp: { max: 10, seconds: 60 * 60 },
   lawyerPassword: { max: 5, seconds: 15 * 60 },
+  // Codes from Google Authenticator: login, new device, repeated code (proposal, not in spec 4.4)
+  lawyerCode: { max: 5, seconds: 15 * 60 },
   bookingPerPhone: { max: 5, seconds: 24 * 60 * 60 },
   bookingPerIp: { max: 20, seconds: 24 * 60 * 60 },
   aiClientPerItem: { max: 5, seconds: 24 * 60 * 60 },

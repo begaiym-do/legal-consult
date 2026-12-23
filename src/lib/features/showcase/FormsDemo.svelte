@@ -4,6 +4,7 @@
   import TextArea from '#lib/components/ui/TextArea.svelte';
   import PhoneField from '#lib/components/ui/PhoneField.svelte';
   import CodeInput from '#lib/components/ui/CodeInput.svelte';
+  import Checkbox from '#lib/components/ui/Checkbox.svelte';
   import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
   import RadioCards from '#lib/components/ui/RadioCards.svelte';
   import Toggle from '#lib/components/ui/Toggle.svelte';
@@ -42,6 +43,7 @@
   <div class="demo-grid">
     <CodeInput label={t('showcase.code')} length={6} />
     <CodeInput label={t('showcase.code')} length={6} value="583214" readonly size="s" />
+    <Checkbox label={t('auth.remember30')} checked />
   </div>
   <div class="demo-row">
     <SegmentedControl label={t('showcase.duration')} options={durations} bind:value={duration} />
