@@ -6,7 +6,10 @@
 
   let { children } = $props();
   const { t } = useI18n();
-  const tabs = [{ href: '/cabinet/settings/security', label: 'settings.tab.security', icon: 'lock' }];
+  const tabs = [
+    { href: '/cabinet/settings/security', label: 'settings.tab.security', icon: 'lock' },
+    { href: '/cabinet/settings/schedule', label: 'settings.tab.schedule', icon: 'calendar' }
+  ];
 </script>
 
 <div class="settings">

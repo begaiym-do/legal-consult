@@ -38,6 +38,14 @@ export default {
     minHoursBefore: 3,
     daysAhead: 14
   },
+  // Что юрист может выбрать в Настройки → Расписание: перерыв, минут («без перерыва» есть всегда);
+  // предел «не позже чем за», часов; предел «запись открыта вперёд», дней; промежутков приёма в один день
+  scheduleChoices: {
+    breaks: [15, 30],
+    maxHoursBefore: 168,
+    maxDaysAhead: 365,
+    maxIntervalsPerDay: 6
+  },
   // Сроки хранения по умолчанию, дней (юрист меняет их в Настройки → ИИ)
   retentionDays: {
     transcriptAfterSummary: 30,

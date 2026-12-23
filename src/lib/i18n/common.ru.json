@@ -116,5 +116,19 @@
   "db.error.UNAVAILABLE": "База данных сейчас недоступна. Попробуйте через минуту.",
   "status.today": "Сегодня",
   "status.soon": "Предстоит",
-  "status.done": "Завершена"
+  "status.done": "Завершена",
+  "weekday.short.1": "Пн",
+  "weekday.long.1": "Понедельник",
+  "weekday.short.2": "Вт",
+  "weekday.long.2": "Вторник",
+  "weekday.short.3": "Ср",
+  "weekday.long.3": "Среда",
+  "weekday.short.4": "Чт",
+  "weekday.long.4": "Четверг",
+  "weekday.short.5": "Пт",
+  "weekday.long.5": "Пятница",
+  "weekday.short.6": "Сб",
+  "weekday.long.6": "Суббота",
+  "weekday.short.7": "Вс",
+  "weekday.long.7": "Воскресенье"
 }
