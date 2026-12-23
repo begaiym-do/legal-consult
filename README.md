@@ -12,7 +12,7 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 | 1 | Внешний вид | ✅ принят (PR #6) |
 | 2 | База | ✅ принят (PR #7) |
 | 3 | Главная и вход | ✅ готов, ждёт проверки (ветка `stage-3-home-login`) |
-| 4 | Кабинет: консультации | — |
+| 4 | Кабинет: консультации | ✅ готов, ждёт проверки (ветка `stage-4-cabinet-consultations`) |
 | 5 | Расписание и запись + ИИ при записи | — |
 | 6 | Комната и связь | — |
 | 7 | Выбор сервиса распознавания речи | — |
@@ -195,6 +195,66 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись auth.attemptsLeft.few
 - надпись auth.attemptsLeft.many
 - надпись auth.error.mail
+- надпись consultations.hello
+- надпись consultations.count.one
+- надпись consultations.count.few
+- надпись consultations.count.many
+- надпись consultations.summary
+- надпись consultations.summaryNoneToday
+- надпись consultations.summaryNoneWeek
+- надпись consultations.summaryEmpty
+- надпись consultations.form.title
+- надпись consultations.form.client
+- надпись consultations.form.clientPlaceholder
+- надпись consultations.form.whatsapp
+- надпись consultations.form.date
+- надпись consultations.form.time
+- надпись consultations.form.duration
+- надпись consultations.minutes
+- надпись consultations.form.channel
+- надпись consultations.channel.settings
+- надпись consultations.channel.video
+- надпись consultations.channel.audio
+- надпись consultations.channel.whatsapp
+- надпись consultations.form.settingsNow
+- надпись consultations.provider.video
+- надпись consultations.provider.audio
+- надпись consultations.provider.whatsapp
+- надпись consultations.provider.otherVideo
+- надпись consultations.providerName.daily
+- надпись consultations.providerName.whereby
+- надпись consultations.form.topic
+- надпись consultations.form.topicPlaceholder
+- надпись consultations.form.doc
+- надпись consultations.form.docOptional
+- надпись consultations.form.docAutoHint
+- надпись consultations.form.docHint
+- надпись consultations.form.submit
+- надпись consultations.error.name
+- надпись consultations.error.date
+- надпись consultations.error.past
+- надпись consultations.error.minutes
+- надпись consultations.error.channel
+- надпись consultations.error.doc
+- надпись consultations.upcoming
+- надпись consultations.past
+- надпись consultations.copyLink
+- надпись consultations.sendWhatsapp
+- надпись consultations.accountLink
+- надпись consultations.openDoc
+- надпись consultations.bookedByClient
+- надпись consultations.empty.title
+- надпись consultations.empty.text
+- надпись consultations.created.title
+- надпись consultations.newCode.title
+- надпись consultations.newCode.note
+- надпись consultations.roomLink
+- надпись consultations.messageLabel
+- надпись consultations.close
+- надпись consultations.account.title
+- надпись consultations.account.note
+- надпись consultations.message.room
+- надпись consultations.message.account
 - надпись home.title
 - надпись home.lead
 - надпись home.login
@@ -220,7 +280,6 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись lawyer.error.lastDevice
 - надпись lawyer.error.tooManyDevices
 - надпись lawyer.error.failed
-- надпись lawyer.cabinet.soon
 - надпись settings.tabs
 - надпись settings.tab.security
 - надпись security.title
@@ -286,9 +345,6 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись showcase.section.layout
 - надпись showcase.section.blocks
 - надпись showcase.button
-- надпись showcase.chip.today
-- надпись showcase.chip.soon
-- надпись showcase.chip.done
 - надпись showcase.chip.ok
 - надпись showcase.chip.warn
 - надпись showcase.chip.danger
@@ -447,6 +503,9 @@ SvelteKit 3 (JavaScript, Svelte 5) · Supabase · Vercel · Claude API (толь
 - надпись db.error.BAD_INPUT
 - надпись db.error.INVALID_DATA
 - надпись db.error.UNAVAILABLE
+- надпись status.today
+- надпись status.soon
+- надпись status.done
 - надпись mail.fromName
 - надпись mail.loginCode.title
 - надпись mail.loginCode.lead

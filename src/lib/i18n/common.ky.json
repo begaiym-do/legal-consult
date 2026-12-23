@@ -113,5 +113,8 @@
   "db.error.REQUISITES_MISSING": "TODO-KY",
   "db.error.BAD_INPUT": "TODO-KY",
   "db.error.INVALID_DATA": "TODO-KY",
-  "db.error.UNAVAILABLE": "TODO-KY"
+  "db.error.UNAVAILABLE": "TODO-KY",
+  "status.today": "TODO-KY",
+  "status.soon": "TODO-KY",
+  "status.done": "TODO-KY"
 }

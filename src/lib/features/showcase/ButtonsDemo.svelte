@@ -27,7 +27,7 @@
     <Button variant="primary" disabled>{t('showcase.button')}</Button>
   </div>
   <div class="demo-row">
-    {#each chips as c (c)}<Chip tone={c}>{t(`showcase.chip.${c}`)}</Chip>{/each}
+    {#each chips as c (c)}<Chip tone={c}>{t(['today', 'soon', 'done'].includes(c) ? `status.${c}` : `showcase.chip.${c}`)}</Chip>{/each}
   </div>
   <div class="demo-row">
     {#each badges as b (b)}<AiBadge kind={b} />{/each}

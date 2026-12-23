@@ -19,7 +19,9 @@ export const externalOrigins = {
 /** Links the lawyer opens from the cabinet (not loaded by the site itself, so not in the CSP). */
 export const externalLinks = {
   authenticatorIos: 'https://apps.apple.com/app/google-authenticator/id388497605',
-  authenticatorAndroid: 'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2'
+  authenticatorAndroid: 'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2',
+  // WhatsApp message with ready text: the number and ?text= are added by server/messaging/wa-link.js
+  whatsapp: 'https://wa.me/'
 };
 
 const o = externalOrigins;

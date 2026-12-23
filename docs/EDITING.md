@@ -26,6 +26,7 @@
 | Тексты входа юриста, кода из Google Authenticator и Настройки → Безопасность | `src/lib/features/lawyer-auth/i18n/ru.json` | `"lawyer.login.title": "Вход в кабинет"` |
 | Тексты писем (код, ссылка для нового пароля) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
 | Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
+| Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"` |
 | Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
 | Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |

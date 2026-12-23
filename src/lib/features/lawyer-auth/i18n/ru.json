@@ -22,7 +22,6 @@
   "lawyer.error.lastDevice": "Это единственное устройство. Сначала добавьте другое, потом отвяжите это.",
   "lawyer.error.tooManyDevices": "Можно привязать не больше {max} устройств.",
   "lawyer.error.failed": "Не получилось. Попробуйте ещё раз через минуту.",
-  "lawyer.cabinet.soon": "Список консультаций появится на следующем этапе.",
   "settings.tabs": "Разделы настроек",
   "settings.tab.security": "Безопасность",
   "security.title": "Вход в два шага",
