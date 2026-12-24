@@ -1,0 +1,23 @@
+{
+  "_help": "Можно править: кыргызские тексты ИИ-помощника при записи. «TODO-KY» — перевода ещё нет, на сайте показан русский.",
+  "intake.title": "TODO-KY",
+  "intake.lead": "TODO-KY",
+  "intake.story": "TODO-KY",
+  "intake.storyHint": "TODO-KY",
+  "intake.tooLong": "TODO-KY",
+  "intake.help": "TODO-KY",
+  "intake.busy": "TODO-KY",
+  "intake.consent": "TODO-KY",
+  "intake.consentLink": "TODO-KY",
+  "intake.short": "TODO-KY",
+  "intake.use": "TODO-KY",
+  "intake.edit": "TODO-KY",
+  "intake.keep": "TODO-KY",
+  "intake.chosen": "TODO-KY",
+  "intake.keptLong": "TODO-KY",
+  "intake.questions": "TODO-KY",
+  "intake.questionsLead": "TODO-KY",
+  "intake.answer": "TODO-KY",
+  "intake.preview": "TODO-KY",
+  "intake.answered": "TODO-KY"
+}

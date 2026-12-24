@@ -10,6 +10,7 @@
   import BookLocked from '#lib/features/booking/BookLocked.svelte';
   import BookSteps from '#lib/features/booking/BookSteps.svelte';
   import TimePicker from '#lib/features/booking/TimePicker.svelte';
+  import Slot from '#lib/slots/Slot.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   let { data, form } = $props();
@@ -32,9 +33,11 @@
   {:else}
     <form method="POST" use:enhance={() => { busy = true; return async ({ update }) => { await update({ reset: false }); busy = false; }; }}>
       <section class="card" aria-labelledby="problem-title">
-        <h2 id="problem-title">{t('book.problem.title')}</h2>
-        <TextArea label={t('book.problem.label')} name="problem" rows={4} maxlength={business.problemMaxLength} counter
-          hint={t('book.problem.hint', { max: business.problemMaxLength })} bind:value={problem} error={err('problem')} required />
+        <Slot name="booking.problem" enabled={data.ai} props={{ values, error: err('problem') }}>
+          <h2 id="problem-title">{t('book.problem.title')}</h2>
+          <TextArea label={t('book.problem.label')} name="problem" rows={4} maxlength={business.problemMaxLength} counter
+            hint={t('book.problem.hint', { max: business.problemMaxLength })} bind:value={problem} error={err('problem')} required />
+        </Slot>
         <div class="two">
           <TextField label={t('book.name')} name="name" autocomplete="name" maxlength="80" value={values.name ?? ''} error={err('name')} required />
           <PhoneField label={t('book.whatsapp')} name="whatsapp" hint={t('book.whatsappHint')} value={values.whatsapp ?? ''} error={err('whatsapp')} required />
