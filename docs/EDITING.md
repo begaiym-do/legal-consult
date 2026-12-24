@@ -31,6 +31,11 @@
 | Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
 | Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |
 | Что можно выбрать в Расписании: перерывы, пределы «не позже чем за» и «вперёд на» | `src/config/business.js`, раздел `scheduleChoices` | `breaks: [15, 30]` |
+| Тексты ИИ-помощника при записи («Опишите проблему своими словами») | `src/lib/ai-features/intake-helper/i18n/ru.json` | `"intake.help": "Помочь сформулировать"` |
+| Тексты списка «Что подготовить» после записи | `src/lib/ai-features/prep-checklist/i18n/ru.json` | `"prep.title": "Что подготовить к консультации"` |
+| Тексты блока «Новые заявки» в кабинете | `src/lib/ai-features/request-triage/i18n/ru.json` | `"triage.title": "Новые заявки"` |
+| Тексты загрузки документов (ошибки, подсказки) | `src/lib/i18n/common.ru.json`, ключи `docs.…` | `"docs.title": "Загрузите фото документов заранее"` |
+| Сколько файлов можно загрузить и какого размера; длина рассказа клиента | `src/config/business.js` | `documentsMaxFiles: 10,` · `documentMaxMb: 10,` · `storyMaxLength: 3000,` |
 | Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
 | Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |

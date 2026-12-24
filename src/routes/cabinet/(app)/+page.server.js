@@ -6,6 +6,8 @@ import { accountMessage, roomMessage } from '#lib/server/cabinet/client-messages
 import { connectionSettings, createConsultation, getConsultation, listConsultations, resetRoomCode } from '#lib/server/db/consultations.js';
 import { DbError } from '#lib/server/db/errors.js';
 import { consultationSummary } from '#lib/logic/consultation-summary.js';
+import { enabledFeatureIds } from '#lib/server/ai/settings.js';
+import { slotData } from '#lib/server/ai/slot-data.js';
 
 const dbFail = (e) => fail(e instanceof DbError ? (e.code === 'FORBIDDEN' ? 403 : 400) : 500, { error: e instanceof DbError ? e.code : 'UNAVAILABLE' });
 
@@ -19,7 +21,12 @@ export async function load({ locals, url }) {
   } catch (e) {
     loadError = e instanceof DbError ? e.code : 'UNAVAILABLE';
   }
-  return { ...list, settings, loadError, summary: consultationSummary(list.upcoming), origin: url.origin };
+  const ai = await enabledFeatureIds();
+  return {
+    ...list, settings, loadError, summary: consultationSummary(list.upcoming), origin: url.origin, ai,
+    // Streamed: the list shows at once, the AI block comes when ready.
+    requestsSlot: slotData('cabinet.requests', ai, { supabase: locals.supabase, lawyer: locals.lawyer })
+  };
 }
 
 /** @param {FormData} form */

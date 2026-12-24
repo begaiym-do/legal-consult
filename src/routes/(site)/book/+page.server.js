@@ -14,6 +14,9 @@ import { availableSlots } from '#lib/logic/available-slots.js';
 import { ipHash } from '#lib/server/security/client-ip.js';
 import { hitRateLimit } from '#lib/server/security/rate-limit.js';
 import { field } from '#lib/server/security/validate.js';
+import { enabledFeatureIds } from '#lib/server/ai/settings.js';
+import { parseIntake } from '#lib/server/booking/intake-form.js';
+import { saveIntake } from '#lib/server/db/intake.js';
 
 
 async function freeDays() {
@@ -25,6 +28,21 @@ async function freeDays() {
   return { schedule, days: availableSlots({ ...schedule, busy, now }) };
 }
 
+/** The AI helper's part of a booking: consent and the full story. Never stops the booking itself. */
+async function saveHelper(intake, done, problem) {
+  try {
+    if (intake.aiConsent) {
+      const consent = getLegal('consents/ai-text', 'ru');
+      if (consent) await recordConsent(done.clientId, 'ai_text', consent.version, done.consultationId);
+    }
+    if (intake.story && intake.story !== problem) {
+      await saveIntake({ consultationId: done.consultationId, story: intake.story, shortVersion: intake.shortVersion, answers: intake.answers, topic: intake.topic });
+    }
+  } catch {
+    // The booking is made; the helper's extras are lost, not the consultation.
+  }
+}
+
 const agreement = (lang) => {
   const doc = getLegal('agreement', lang);
   return doc ? { version: doc.version, parts: doc.parts, fallback: doc.fallback } : null;
@@ -33,12 +51,12 @@ const agreement = (lang) => {
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ locals }) {
   const doc = agreement(locals.lang);
-  if (!dbConfigured()) return { days: [], agreement: doc, loadError: 'UNAVAILABLE' };
+  if (!dbConfigured()) return { days: [], agreement: doc, ai: [], loadError: 'UNAVAILABLE' };
   try {
-    const { schedule, days } = await freeDays();
-    return { days, agreement: doc, loadError: schedule ? null : 'SETTINGS_MISSING' };
+    const [{ schedule, days }, ai] = await Promise.all([freeDays(), enabledFeatureIds()]);
+    return { days, agreement: doc, ai, loadError: schedule ? null : 'SETTINGS_MISSING' };
   } catch {
-    return { days: [], agreement: doc, loadError: 'UNAVAILABLE' };
+    return { days: [], agreement: doc, ai: [], loadError: 'UNAVAILABLE' };
   }
 }
 
@@ -46,7 +64,11 @@ export async function load({ locals }) {
 export const actions = {
   default: async (event) => {
     const form = await event.request.formData();
-    const values = { problem: field(form, 'problem', 400), name: field(form, 'name', 80), whatsapp: field(form, 'whatsapp', 30) };
+    const intake = parseIntake(form);
+    const values = {
+      problem: field(form, 'problem', 400), name: field(form, 'name', 80), whatsapp: field(form, 'whatsapp', 30),
+      story: intake.story, aiConsent: intake.aiConsent ? 'on' : ''
+    };
     const doc = agreement(event.locals.lang);
     if (!dbConfigured() || !doc) return fail(503, { values, error: 'UNAVAILABLE' });
     try {
@@ -61,7 +83,11 @@ export const actions = {
       const minutes = schedule.rules.slotMinutes;
       const done = await bookConsultation({ ...b, minutes, agreementVersion: doc.version });
       await recordConsent(done.clientId, 'agreement', doc.version, done.consultationId);
-      const token = sealToken(DONE_TOKEN, { startsAt: b.startsAt.toISOString(), minutes, name: b.name, whatsapp: b.whatsapp }, DONE_TTL);
+      await saveHelper(intake, done, b.problem);
+      const token = sealToken(DONE_TOKEN, {
+        startsAt: b.startsAt.toISOString(), minutes, name: b.name, whatsapp: b.whatsapp,
+        consultationId: done.consultationId, clientId: done.clientId, ai: intake.aiConsent
+      }, DONE_TTL);
       redirect(303, `/book/done?t=${encodeURIComponent(token)}`);
     } catch (e) {
       if (!(e instanceof DbError)) throw e;

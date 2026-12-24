@@ -130,5 +130,18 @@
   "weekday.short.6": "TODO-KY",
   "weekday.long.6": "TODO-KY",
   "weekday.short.7": "TODO-KY",
-  "weekday.long.7": "TODO-KY"
+  "weekday.long.7": "TODO-KY",
+  "docs.title": "TODO-KY",
+  "docs.lead": "TODO-KY",
+  "docs.label": "TODO-KY",
+  "docs.hint": "TODO-KY",
+  "docs.uploading": "TODO-KY",
+  "docs.open": "TODO-KY",
+  "docs.error.empty": "TODO-KY",
+  "docs.error.tooBig": "TODO-KY",
+  "docs.error.type": "TODO-KY",
+  "docs.error.broken": "TODO-KY",
+  "docs.error.tooMany": "TODO-KY",
+  "docs.error.tooOften": "TODO-KY",
+  "docs.error.unavailable": "TODO-KY"
 }
