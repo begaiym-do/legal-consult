@@ -6,7 +6,7 @@ import { siteTimeToDate } from '#lib/logic/site-time.js';
 import { normalizeWhatsapp } from '../security/validate.js';
 
 export const CHANNELS = ['settings', 'video', 'audio', 'whatsapp'];
-const DOC_URL = /^https:\/\/docs\.google\.com\/\S+$/;
+export const DOC_URL = /^https:\/\/docs\.google\.com\/\S+$/;
 // A consultation may start a little in the past (typed during a call), not hours ago.
 const PAST_GRACE_MS = 60 * 60 * 1000;
 

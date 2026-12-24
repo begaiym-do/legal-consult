@@ -157,6 +157,13 @@
   --cab-danger-soft: #F8DEDA;
   --cab-danger-line: #E9B3AD; /* нет в макете */
 
+  /* ── Видео в комнате: одинаково в светлой и тёмной теме (макет Main) ── */
+  --video-tile: #3A4A68;
+  --video-self: #36415A;
+  --video-text: #F3EBDC;
+  --video-icon: #C9CFD9;
+  --video-label: rgba(12, 16, 24, 0.72);
+
   /* ── ИИ: фиолетовые плашки (светлые палитры) ── */
   --ai-color: #4B3F8F;
   --ai-soft-color: #ECE8F7;
