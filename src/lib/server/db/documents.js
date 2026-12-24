@@ -61,3 +61,14 @@ export async function documentLink(consultationId, id) {
   if (signed.error || !signed.data) throw new DbError('UNAVAILABLE');
   return signed.data.signedUrl;
 }
+
+/** The lawyer opens a client document with her own client (RLS: lawyer_read on the table and the bucket). */
+export async function lawyerDocumentLink(db, id) {
+  const { data, error } = await db.from('client_documents').select('storage_path, file_name, mime_type').eq('id', id).maybeSingle();
+  if (error) throw fromPostgres(error);
+  if (!data) throw new DbError('NOT_FOUND');
+  const download = data.mime_type === 'application/pdf' ? data.file_name : undefined;
+  const signed = await db.storage.from(BUCKET).createSignedUrl(data.storage_path, LINK_SECONDS, download ? { download } : undefined);
+  if (signed.error || !signed.data) throw new DbError('UNAVAILABLE');
+  return signed.data.signedUrl;
+}
