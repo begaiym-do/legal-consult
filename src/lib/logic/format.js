@@ -61,3 +61,8 @@ export function relativeDay(date, now = new Date()) {
 export function initials(name) {
   return String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 }
+
+/** «+996 555 123 456» from «+996555123456»; anything else stays as it is. */
+export function formatPhone(phone) {
+  return String(phone).replace(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1 $2 $3 $4');
+}
