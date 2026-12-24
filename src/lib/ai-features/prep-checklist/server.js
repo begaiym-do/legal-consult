@@ -16,16 +16,19 @@ export function handleResponse(answer) {
 }
 
 /**
- * «booking.confirmed» slot: the saved list, or a new one made once (only with the client's AI consent).
+ * booking.confirmed slot: the saved list (or a new one made once, only with the AI consent) and the uploaded files.
  * @param {{ consultationId: string, consent: boolean, ip: string }} ctx
  */
 export async function slotData(ctx) {
   const { callAi } = await import('#lib/server/ai/gateway.js');
   const { getChecklist, requestText, saveAiChecklist } = await import('#lib/server/db/prep.js');
+  const { listDocuments } = await import('#lib/server/db/documents.js');
+  const documents = await listDocuments(ctx.consultationId).catch(() => []);
   const saved = await getChecklist(ctx.consultationId);
-  if (saved.length || !ctx.consent) return saved;
+  if (saved.length || !ctx.consent) return { items: saved, documents };
   const r = await callAi('prep-checklist', await requestText(ctx.consultationId), {
     ip: ctx.ip, item: ctx.consultationId, consent: true, consultationId: ctx.consultationId
   });
-  return r.ok ? saveAiChecklist(ctx.consultationId, /** @type {any} */ (r.data)) : [];
+  const items = r.ok ? await saveAiChecklist(ctx.consultationId, /** @type {any} */ (r.data)) : [];
+  return { items, documents };
 }

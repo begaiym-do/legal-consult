@@ -2,6 +2,7 @@
   // AI page 2 in the booking.confirmed slot: papers to bring, with ticks and the Kyrgyz version. Never advice.
   import AiBadge from '#lib/components/ui/AiBadge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
+  import DocumentUploads from '#lib/components/shared/DocumentUploads.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   /** @type {{ data: Promise<any>, token: string }} */
@@ -23,9 +24,11 @@
 
 {#await data}
   <p class="loading" role="status">{t('prep.loading')}</p>
-{:then items}
-  {#if items?.length}
-    <section class="prep" aria-labelledby="prep-t">
+{:then slot}
+  {@const items = slot?.items ?? []}
+  {#if slot}
+    <section class="prep" aria-labelledby={items.length ? 'prep-t' : 'docs-t'}>
+      {#if items.length}
       <div class="head">
         <AiBadge text={t('prep.byAi')} />
         <Button variant="ghost" size="s" onclick={() => (ky = !ky)}>{ky ? t('prep.showRu') : t('prep.showKy')}</Button>
@@ -45,6 +48,9 @@
           </li>
         {/each}
       </ul>
+      {/if}
+      <DocumentUploads documents={slot.documents ?? []} action={`t=${encodeURIComponent(token)}`}
+        openHref={(id) => `/book/done/file?t=${encodeURIComponent(token)}&id=${encodeURIComponent(id)}`} />
       <p class="lead">{t('prep.missing')}</p>
     </section>
   {/if}
