@@ -35,6 +35,8 @@ export const actions = {
       await saveSchedule(locals.supabase, parsed.schedule);
       return { saved: true };
     } catch (e) {
+      // Only the code goes to the log: no schedule data, no names.
+      console.error('save_schedule failed', e instanceof DbError ? [e.code, e.params?.pgCode ?? ''] : 'UNAVAILABLE');
       return fail(e instanceof DbError && e.code === 'FORBIDDEN' ? 403 : 400, { dbError: e instanceof DbError ? e.code : 'UNAVAILABLE' });
     }
   }
