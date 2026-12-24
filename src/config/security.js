@@ -16,6 +16,12 @@ export const externalOrigins = {
   speech: []
 };
 
+/** Server-to-server APIs (never loaded by the browser). Keys are in DAILY_API_KEY / WHEREBY_API_KEY. */
+export const serverApis = {
+  daily: 'https://api.daily.co/v1',
+  whereby: 'https://api.whereby.dev/v1'
+};
+
 /** Links the lawyer opens from the cabinet (not loaded by the site itself, so not in the CSP). */
 export const externalLinks = {
   authenticatorIos: 'https://apps.apple.com/app/google-authenticator/id388497605',
@@ -50,7 +56,7 @@ export const cspDirectives = {
 };
 
 /** Pages that need camera and microphone (room and speech test). */
-export const mediaPaths = [/^\/room\//, /^\/cabinet\/consultations\/[^/]+\/room/, /^\/dev\/speech-test/];
+export const mediaPaths = [/^\/room\//, /^\/cabinet\/consultations\/[^/]+\/room/, /^\/cabinet\/settings\/connection/, /^\/dev\/speech-test/];
 
 /** Pages with personal data: the browser must not cache them. */
 export const noStorePaths = [/^\/cabinet/, /^\/account/, /^\/pay\//, /^\/room\//];
