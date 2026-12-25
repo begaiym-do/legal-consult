@@ -1,6 +1,7 @@
 // Lawyer's consultations (spec 3.6, CabinetMain). Always with the lawyer's own client (event.locals.supabase),
 // so the database checks AAL2 and the lawyer role itself (RLS, require_lawyer).
 import business from '#config/business.js';
+import { readConnection } from './connection-settings.js';
 import { DbError } from './errors.js';
 import { rpc } from './connection.js';
 
@@ -46,12 +47,8 @@ export async function getConsultation(sb, id) {
   return data ? toItem(data) : null;
 }
 
-/** Connection settings for the hint under «Как проводим». null if the settings are not loaded yet. */
-export async function connectionSettings(sb) {
-  const { data, error } = await sb.from('lawyer_settings').select('video_provider, backup_provider, default_channel').maybeSingle();
-  if (error || !data) return null;
-  return { videoProvider: data.video_provider, backupProvider: data.backup_provider, defaultChannel: data.default_channel };
-}
+/** Connection settings for the hint under «Как проводим». One reader: db/connection-settings.js. */
+export const connectionSettings = (sb) => readConnection(sb);
 
 /**
  * Lawyer creates a consultation. The room code is returned once (only its hash is stored).

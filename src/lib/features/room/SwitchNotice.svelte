@@ -17,6 +17,7 @@
   const { t } = useI18n();
   let shown = $state(/** @type {string | null} */ (null));
   let whatsapp = $state(false);
+  // svelte-ignore state_referenced_locally
   let seen = room.channel;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;

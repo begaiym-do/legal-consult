@@ -82,6 +82,7 @@ function checkConnection(c, file, report) {
   if (!providers.includes(c.videoProvider)) report.error(file, undefined, "connection.videoProvider: 'daily' или 'whereby'");
   if (!providers.includes(c.backupProvider)) report.error(file, undefined, "connection.backupProvider: 'daily' или 'whereby'");
   if (!channels.includes(c.defaultChannel)) report.error(file, undefined, "connection.defaultChannel: 'video', 'video_backup', 'audio' или 'whatsapp'");
+  if (!['audio', 'video_backup', 'whatsapp'].includes(c.backupChannel)) report.error(file, undefined, "connection.backupChannel: 'audio', 'video_backup' или 'whatsapp'");
   for (const k of ['suggestAudio', 'offerWhatsapp']) {
     if (typeof c[k] !== 'boolean') report.error(file, undefined, `connection.${k}: только true или false`);
   }

@@ -1,29 +1,33 @@
 <script>
   // Microphone, camera, screen and "End" (Main: a grid under the video; Phone: a bar at the bottom).
-  // Without a connected video service the three buttons are off; "End" always works.
+  // The three buttons work only in our own call (Daily); "End" always works. Without cameras
+  // the camera and screen are off. Whereby and WhatsApp have their own buttons: then only "End".
   import Icon from '#lib/components/ui/Icon.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   /**
-   * @type {{ bar?: boolean, ready?: boolean, mic?: boolean, camera?: boolean, onend: () => void,
+   * @type {{ bar?: boolean, ready?: boolean, buttons?: boolean, mic?: boolean, camera?: boolean, screen?: boolean,
+   *   audioOnly?: boolean, onend: () => void,
    *   ontoggle?: (what: 'mic' | 'camera' | 'screen') => void, connection?: import('svelte').Snippet }}
    */
-  let { bar = false, ready = false, mic = true, camera = true, onend, ontoggle, connection } = $props();
+  let { bar = false, ready = false, buttons: show = true, mic = true, camera = true, screen = false, audioOnly = false, onend, ontoggle, connection } = $props();
   const { t } = useI18n();
   const buttons = $derived([
-    { id: /** @type {const} */ ('mic'), icon: 'mic', pressed: mic },
-    { id: /** @type {const} */ ('camera'), icon: 'video', pressed: camera },
-    { id: /** @type {const} */ ('screen'), icon: 'screen', pressed: undefined }
+    { id: /** @type {const} */ ('mic'), icon: 'mic', pressed: ready ? mic : undefined, off: !ready },
+    { id: /** @type {const} */ ('camera'), icon: 'video', pressed: ready && !audioOnly ? camera : undefined, off: !ready || audioOnly },
+    { id: /** @type {const} */ ('screen'), icon: 'screen', pressed: ready && !audioOnly ? screen : undefined, off: !ready || audioOnly }
   ]);
 </script>
 
 <div class="controls" class:bar>
-  <div class="grid">
-    {#each buttons as b (b.id)}
-      <button type="button" class="ctl" aria-pressed={b.pressed} disabled={!ready} onclick={() => ontoggle?.(b.id)}>
-        <Icon name={b.icon} size={22} />{t(`room.control.${b.id}`)}
-      </button>
-    {/each}
+  <div class="grid" class:solo={!show}>
+    {#if show}
+      {#each buttons as b (b.id)}
+        <button type="button" class="ctl" aria-pressed={b.pressed} disabled={b.off} onclick={() => ontoggle?.(b.id)}>
+          <Icon name={b.icon} size={22} />{t(`room.control.${b.id}`)}
+        </button>
+      {/each}
+    {/if}
     {#if bar}
       <button type="button" class="ctl end" onclick={onend}><Icon name="hangup" size={22} />{t('room.control.end')}</button>
     {/if}
@@ -44,4 +48,6 @@
   .wide { min-height: var(--control-l); border-radius: var(--radius-m); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: var(--fs-body); }
   .bar .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
   .bar .ctl { min-height: 60px; font-size: var(--fs-xs); }
+  .grid.solo:not(:has(.ctl)) { display: none; }
+  .bar .grid.solo { grid-template-columns: 1fr; }
 </style>

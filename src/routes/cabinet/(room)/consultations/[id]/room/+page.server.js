@@ -3,7 +3,7 @@
 // After every change the room gets a Realtime signal, and the client's page asks its server again.
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DOC_URL } from '#lib/server/cabinet/consultation-form.js';
-import { connectionSettings } from '#lib/server/db/consultations.js';
+import { readConnection } from '#lib/server/db/connection-settings.js';
 import { DbError } from '#lib/server/db/errors.js';
 import * as db from '#lib/server/db/room.js';
 import { lawTitle, parseLawUrl } from '#lib/server/room/law-link.js';
@@ -11,6 +11,7 @@ import { publicState } from '#lib/server/room/public-state.js';
 import { signalRoom } from '#lib/server/room/signal.js';
 import { field } from '#lib/server/security/validate.js';
 import { CHANNELS, chooseChannel, providerFor } from '#lib/server/video/choose-provider.js';
+import { endCalls } from '#lib/server/video/provider.js';
 
 const ID = /^[0-9a-f-]{36}$/;
 
@@ -39,13 +40,17 @@ async function change(event, run) {
 export async function load(event) {
   const { sb, room } = await roomOf(event);
   if (room.status === 'ended') redirect(303, '/cabinet');
-  const settings = await connectionSettings(sb);
+  const settings = await readConnection(sb);
   return {
     id: room.id,
     room: publicState(room, 'lawyer', event.locals.lang),
     connection: {
       main: providerFor('video', settings),
-      backup: providerFor('video_backup', settings)
+      backup: providerFor('video_backup', settings),
+      backupChannel: settings.backupChannel,
+      offerWhatsapp: settings.offerWhatsapp,
+      suggestAudio: settings.suggestAudio,
+      suggestAfterSeconds: settings.suggestAudioAfterSeconds
     }
   };
 }
@@ -55,7 +60,7 @@ export const actions = {
   start: (event) =>
     change(event, async (sb, room) => {
       if (room.status === 'live') return;
-      const settings = await connectionSettings(sb);
+      const settings = await readConnection(sb);
       await db.startRoom(sb, room.id, chooseChannel(room.plannedChannel, settings));
     }),
 
@@ -67,7 +72,10 @@ export const actions = {
   },
 
   end: async (event) => {
-    const result = await change(event, (sb, room) => db.endByLawyer(sb, room.id));
+    const result = await change(event, async (sb, room) => {
+      await db.endByLawyer(sb, room.id);
+      await endCalls(room.id);
+    });
     if ('ok' in result) redirect(303, '/cabinet');
     return result;
   },

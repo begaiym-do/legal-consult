@@ -37,7 +37,8 @@
 | Тексты загрузки документов (ошибки, подсказки) | `src/lib/i18n/common.ru.json`, ключи `docs.…` | `"docs.title": "Загрузите фото документов заранее"` |
 | Сколько файлов можно загрузить и какого размера; длина рассказа клиента | `src/config/business.js` | `documentsMaxFiles: 10,` · `documentMaxMb: 10,` · `storyMaxLength: 3000,` |
 | Тексты комнаты консультации (ожидание, таймер, «Закон», «Связь», «Консультация завершена») | `src/lib/features/room/i18n/ru.json` | `"room.wait.title": "Юрист скоро подключится"` |
-| Как проводим консультацию по умолчанию; основной и запасной видеосервис | `src/config/business.js`, раздел `connection` | `defaultChannel: 'video',` · `videoProvider: 'daily',` (можно `'daily'` или `'whereby'`). Позже это же можно будет менять в кабинете: Настройки → Связь |
+| Как проводим консультацию по умолчанию; основной и запасной видеосервис | `src/config/business.js`, раздел `connection` | `defaultChannel: 'video',` · `videoProvider: 'daily',` (можно `'daily'` или `'whereby'`) · `backupChannel: 'audio',`. Это только первые значения: дальше юрист меняет их в кабинете, Настройки → Связь |
+| Тексты Настройки → Связь и «Пробного звонка» | `src/lib/features/connection/i18n/ru.json` | `"connection.main.title": "Основной способ"` |
 | Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
 | Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |
