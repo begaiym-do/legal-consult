@@ -50,6 +50,10 @@ describe('content security policy', () => {
 
   it('lets in video, Google Docs and fonts', () => {
     expect(cspDirectives['frame-src']).toEqual(expect.arrayContaining(['https://*.daily.co', 'https://*.whereby.com', 'https://docs.google.com']));
+    // Daily loads its call program from c.dailywebrtc.net as a script (avoidEval), so no 'unsafe-eval'
+    expect(cspDirectives['script-src']).toEqual(expect.arrayContaining(['https://*.daily.co', 'https://*.dailywebrtc.net']));
+    expect(cspDirectives['script-src']).not.toContain('unsafe-eval');
+    expect(cspDirectives['connect-src']).toEqual(expect.arrayContaining(['wss://*.dailywebrtc.net', 'wss://*.daily.co']));
     expect(cspDirectives['font-src']).toContain('https://fonts.gstatic.com');
     expect(cspDirectives['style-src']).toContain('https://fonts.googleapis.com');
   });

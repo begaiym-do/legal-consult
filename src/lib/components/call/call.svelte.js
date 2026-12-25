@@ -68,7 +68,11 @@ export class VideoCall {
     try {
       const { default: Daily } = await import('@daily-co/daily-js');
       if (attempt !== this.attempt) return;
-      const call = Daily.createCallObject({ videoSource: !this.audioOnly, audioSource: true });
+      const call = Daily.createCallObject({
+        videoSource: !this.audioOnly, audioSource: true,
+        // load Daily's call program as a plain <script> (allowed by our CSP), not through eval
+        dailyConfig: { avoidEval: true }
+      });
       this.call = call;
       const update = () => this.update();
       for (const e of ['joined-meeting', 'participant-joined', 'participant-updated', 'participant-left', 'track-started', 'track-stopped']) {

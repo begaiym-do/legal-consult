@@ -7,7 +7,8 @@
  */
 export const externalOrigins = {
   supabase: ['https://*.supabase.co', 'wss://*.supabase.co'],
-  daily: ['https://*.daily.co', 'wss://*.daily.co'],
+  // Daily serves its call program and media signalling from dailywebrtc.net / .com, not only daily.co
+  daily: ['https://*.daily.co', 'wss://*.daily.co', 'https://*.dailywebrtc.net', 'wss://*.dailywebrtc.net', 'https://*.dailywebrtc.com', 'wss://*.dailywebrtc.com'],
   whereby: ['https://*.whereby.com'],
   googleDocs: ['https://docs.google.com'],
   googleFontsCss: ['https://fonts.googleapis.com'],
