@@ -2,6 +2,7 @@
 // Daily runs inside our own tiles and buttons, Whereby in a frame, WhatsApp has no call on the site.
 // When the channel changes the page calls connect() again: the old call is left first.
 // The Daily library is loaded only when a call starts.
+import { describeError, watchBlocked } from './call-errors.js';
 
 /** How the network has been since the last good moment (only the lawyer sees the hint). */
 const POOR = ['warning', 'bad'];
@@ -13,6 +14,8 @@ export class VideoCall {
   reason = $state('');
   /** Why it failed, in the service's words (test call only: a code for the developer). */
   detail = $state('');
+  /** Stops the CSP watch of the current start and says what it saw. */
+  blocked = () => '';
   frameUrl = $state('');
   audioOnly = $state(false);
   mic = $state(true);
@@ -65,6 +68,7 @@ export class VideoCall {
 
   /** @param {{ url: string, token: string }} info @param {number} attempt */
   async joinDaily(info, attempt) {
+    this.blocked = watchBlocked();
     try {
       const { default: Daily } = await import('@daily-co/daily-js');
       if (attempt !== this.attempt) return;
@@ -79,20 +83,23 @@ export class VideoCall {
         call.on(e, update);
       }
       call.on('network-quality-change', (e) => this.network(e?.networkState));
-      call.on('error', (e) => this.fail(e?.errorMsg));
+      call.on('error', (e) => this.fail(e));
       call.on('left-meeting', () => attempt === this.attempt && this.status === 'daily' && this.fail());
       await call.join({ url: info.url, token: info.token, startVideoOff: this.audioOnly });
       if (attempt !== this.attempt) return;
       this.status = 'daily';
+      this.blocked();
       this.update();
     } catch (e) {
-      if (attempt === this.attempt) this.fail(e instanceof Error ? e.message : String(e ?? ''));
+      if (attempt === this.attempt) this.fail(e);
     }
   }
 
-  /** @param {string} [why] what the browser part of the service said */
+  /** @param {unknown} [why] what the browser part of the service said */
   fail(why) {
-    if (why) this.detail = `browser ${String(why).slice(0, 160)}`;
+    const blocked = this.blocked();
+    const said = describeError(why);
+    if (said || blocked) this.detail = `browser ${said}${blocked ? ` | csp ${blocked}` : ''}`.slice(0, 300);
     this.reason = 'failed';
     this.status = 'none';
   }
