@@ -130,4 +130,17 @@ describe('the common door', () => {
     expect(call.kind).toBe('daily');
     expect(api.calls.at(-1).body.properties).toMatchObject({ is_owner: true, exp: Date.parse('2026-12-24T10:15:00Z') / 1000 });
   });
+  it('a refused test call says why, without the key', async () => {
+    const api = fakeApi({ 'POST /v1/rooms': [401, { error: 'authentication-error', info: 'bad key' }] });
+    const call = await testCall('daily', 'A', false, { adapterFor: () => dailyAdapter('secret-key', api.fetcher), now: NOW });
+    expect(call).toMatchObject({ kind: 'none', reason: 'failed', detail: 'daily rooms 401 authentication-error: bad key' });
+    expect(JSON.stringify(call)).not.toContain('secret-key');
+  });
+
+  it('a 400 that is not "already exists" is a refusal, not a room to take', async () => {
+    const api = fakeApi({ 'POST /v1/rooms': [400, { error: 'invalid-request-error', info: 'lang is invalid' }] });
+    const adapter = dailyAdapter('key', api.fetcher);
+    expect(await adapter.createRoom({ name: 'x', expiresAt: NOW })).toBeNull();
+    expect(adapter.problem).toBe('rooms 400 invalid-request-error: lang is invalid');
+  });
 });

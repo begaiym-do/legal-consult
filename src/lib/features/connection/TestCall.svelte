@@ -42,6 +42,7 @@
     <CallFrame url={call.frameUrl} title={t('connection.test.title')} />
   {:else if call?.status === 'none'}
     <Notice tone="warn">{t(call.reason === 'notConnected' ? 'connection.test.notConnected' : 'connection.test.failed')}</Notice>
+    {#if call.detail}<p class="code">{t('connection.test.detail', { code: call.detail })}</p>{/if}
   {:else}
     <div class="tile">
       {#if call?.selfVideo}<MediaVideo track={call.selfVideo} mirror />{:else}<Icon name="user" size={48} />{/if}
@@ -57,6 +58,7 @@
 
 <style>
   .text { margin: 0; color: var(--muted); font-size: var(--fs-note); }
+  .code { margin: 0; color: var(--muted); font-size: var(--fs-note); overflow-wrap: anywhere; }
   .tile { position: relative; height: 300px; border-radius: var(--radius-l); overflow: hidden; background: var(--video); color: var(--video-icon); display: flex; align-items: center; justify-content: center; }
   .net { margin: 0; display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
 </style>

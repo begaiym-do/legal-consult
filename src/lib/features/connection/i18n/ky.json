@@ -35,5 +35,6 @@
   "connection.test.net.unknown": "TODO-KY",
   "connection.test.failed": "TODO-KY",
   "connection.test.notConnected": "TODO-KY",
+  "connection.test.detail": "TODO-KY",
   "connection.test.end": "TODO-KY"
 }

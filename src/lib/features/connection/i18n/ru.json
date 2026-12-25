@@ -35,5 +35,6 @@
   "connection.test.net.unknown": "Проверяем связь…",
   "connection.test.failed": "Не удалось начать пробный звонок. Попробуйте ещё раз чуть позже.",
   "connection.test.notConnected": "Видеосервис ещё не подключён — пробный звонок появится, когда программист его подключит.",
+  "connection.test.detail": "Код для программиста: {code}",
   "connection.test.end": "Закончить пробный звонок"
 }

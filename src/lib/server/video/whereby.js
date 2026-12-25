@@ -9,15 +9,20 @@ import { callApi } from './http.js';
  */
 export function wherebyAdapter(key, fetcher = fetch) {
   const api = serverApis.whereby;
-  return {
+  const adapter = {
     name: 'whereby',
+    /** What the last failed request said (shown to the lawyer as a code for the developer). */
+    problem: '',
 
     /** @param {{ name: string, expiresAt: Date }} r */
     async createRoom({ expiresAt }) {
       const body = { endDate: expiresAt.toISOString(), fields: ['hostRoomUrl'], roomMode: 'normal', roomNamePrefix: 'consult' };
       const res = await callApi(`${api}/meetings`, key, { method: 'POST', body }, fetcher);
       const d = res.data;
-      if (!res.ok || typeof d?.meetingId !== 'string' || typeof d?.roomUrl !== 'string') return null;
+      if (!res.ok || typeof d?.meetingId !== 'string' || typeof d?.roomUrl !== 'string') {
+        adapter.problem = `meetings ${res.problem || 'no url'}`;
+        return null;
+      }
       return { roomName: d.meetingId, roomUrl: d.roomUrl, hostUrl: typeof d.hostRoomUrl === 'string' ? d.hostRoomUrl : null, expiresAt };
     },
 
@@ -40,4 +45,5 @@ export function wherebyAdapter(key, fetcher = fetch) {
       return res.ok || res.status === 404;
     }
   };
+  return adapter;
 }

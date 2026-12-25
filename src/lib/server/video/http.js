@@ -23,10 +23,21 @@ export async function callApi(url, key, { method = 'GET', body } = {}, fetcher =
     } catch {
       data = null;
     }
-    return { ok: res.ok, status: res.status, data };
-  } catch {
-    return { ok: false, status: 0, data: null };
+    return { ok: res.ok, status: res.status, data, problem: res.ok ? '' : describe(res.status, data) };
+  } catch (e) {
+    const timeout = e instanceof Error && e.name === 'TimeoutError';
+    return { ok: false, status: 0, data: null, problem: timeout ? 'timeout' : 'network' };
   }
+}
+
+/**
+ * What the service said, for the lawyer's "code for the developer" line and the server log.
+ * Only the status and the service's own error words: never the key or the request.
+ * @param {number} status @param {any} data
+ */
+function describe(status, data) {
+  const words = [data?.error, data?.info, data?.message].filter((w) => typeof w === 'string').join(': ');
+  return `${status}${words ? ` ${words}` : ''}`.replace(/[^\w .:,'()/-]/g, '').slice(0, 160);
 }
 
 /** Unix seconds for a Date. */

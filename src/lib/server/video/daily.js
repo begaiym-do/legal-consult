@@ -11,8 +11,10 @@ import { callApi, unix } from './http.js';
  */
 export function dailyAdapter(key, fetcher = fetch) {
   const api = serverApis.daily;
-  return {
+  const adapter = {
     name: 'daily',
+    /** What the last failed request said (shown to the lawyer as a code for the developer). */
+    problem: '',
 
     /**
      * @param {{ name: string, expiresAt: Date }} r
@@ -28,9 +30,14 @@ export function dailyAdapter(key, fetcher = fetch) {
         }
       };
       let res = await callApi(`${api}/rooms`, key, { method: 'POST', body }, fetcher);
-      // Already made by the other side a moment ago: take it.
-      if (!res.ok && res.status === 400) res = await callApi(`${api}/rooms/${encodeURIComponent(name)}`, key, {}, fetcher);
-      if (!res.ok || typeof res.data?.url !== 'string') return null;
+      // Already made by the other side a moment ago: take it. Any other 400 is a real refusal.
+      if (!res.ok && res.status === 400 && /already exists/i.test(String(res.data?.info ?? ''))) {
+        res = await callApi(`${api}/rooms/${encodeURIComponent(name)}`, key, {}, fetcher);
+      }
+      if (!res.ok || typeof res.data?.url !== 'string') {
+        adapter.problem = `rooms ${res.problem || 'no url'}`;
+        return null;
+      }
       return { roomName: res.data.name ?? name, roomUrl: res.data.url, hostUrl: null, expiresAt };
     },
 
@@ -45,7 +52,10 @@ export function dailyAdapter(key, fetcher = fetch) {
         start_video_off: audioOnly, enable_screenshare: !audioOnly
       };
       const res = await callApi(`${api}/meeting-tokens`, key, { method: 'POST', body: { properties } }, fetcher);
-      if (!res.ok || typeof res.data?.token !== 'string') return null;
+      if (!res.ok || typeof res.data?.token !== 'string') {
+        adapter.problem = `token ${res.problem || 'no token'}`;
+        return null;
+      }
       return { kind: /** @type {const} */ ('daily'), url: room.roomUrl, token: res.data.token };
     },
 
@@ -55,4 +65,5 @@ export function dailyAdapter(key, fetcher = fetch) {
       return res.ok || res.status === 404;
     }
   };
+  return adapter;
 }
