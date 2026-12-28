@@ -1,6 +1,6 @@
 // Ready texts for WhatsApp (CabinetCreated and «Отправить ссылку на вход / регистрацию»).
 // Texts are in features/consultations/i18n; sending goes only through server/messaging (rule 16).
-import { translate } from '#lib/i18n/translate.js';
+import { textLang, translate } from '#lib/i18n/translate.js';
 import { formatDate, formatTime } from '#lib/logic/format.js';
 import { cancelText } from '#lib/logic/cancel-message.js';
 import { prepareWhatsapp } from '../messaging/index.js';
@@ -10,7 +10,8 @@ import { prepareWhatsapp } from '../messaging/index.js';
  * key: 'consultations.message.moved' after «Перенести» (same link, new time and code).
  * @param {{ whatsapp: string, startsAt: string | Date, slug: string, code: string, origin: string, lang: string, key?: string }} c
  */
-export function roomMessage({ whatsapp, startsAt, slug, code, origin, lang, key = 'consultations.message.room' }) {
+export function roomMessage({ whatsapp, startsAt, slug, code, origin, lang: wanted, key = 'consultations.message.room' }) {
+  const lang = textLang(wanted, key);
   const at = new Date(startsAt);
   const url = `${origin}/room/${slug}`;
   const text = translate(lang, key, { date: formatDate(at, lang), time: formatTime(at, lang), url, code });
@@ -35,6 +36,6 @@ export function accountMessage({ name, whatsapp, origin, lang }) {
  * @param {{ whatsapp: string, startsAt: string | Date, reason: string, origin: string, lang: string }} c
  */
 export function cancelMessage({ whatsapp, startsAt, reason, origin, lang }) {
-  const text = cancelText((key, params) => translate(lang, key, params), { startsAt, reason, origin, lang });
+  const text = cancelText(translate, { startsAt, reason, origin, lang });
   return prepareWhatsapp({ to: whatsapp, text });
 }
