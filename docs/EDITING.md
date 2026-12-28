@@ -26,7 +26,8 @@
 | Тексты входа юриста, кода из Google Authenticator и Настройки → Безопасность | `src/lib/features/lawyer-auth/i18n/ru.json` | `"lawyer.login.title": "Вход в кабинет"` |
 | Тексты писем (код, ссылка для нового пароля) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
 | Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
-| Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"` |
+| Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp (в том числе о переносе и отмене) | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"`, `"consultations.message.cancel": …` |
+| Экран «Консультация отменена» по ссылке клиента | `src/lib/features/room/i18n/ru.json` | `"room.cancelled.title": "Консультация отменена"` |
 | Страница записи и экран «Вы записаны» | `src/lib/features/booking/i18n/ru.json` | `"book.done.title": "Вы записаны на консультацию"` |
 | Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
 | Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |

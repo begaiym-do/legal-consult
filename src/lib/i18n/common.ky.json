@@ -143,5 +143,6 @@
   "docs.error.broken": "TODO-KY",
   "docs.error.tooMany": "TODO-KY",
   "docs.error.tooOften": "TODO-KY",
-  "docs.error.unavailable": "TODO-KY"
+  "docs.error.unavailable": "TODO-KY",
+  "db.error.CANNOT_MOVE": "TODO-KY"
 }

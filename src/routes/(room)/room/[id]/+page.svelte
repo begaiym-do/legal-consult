@@ -3,13 +3,14 @@
   import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
   import RoomCodeForm from '#lib/features/room/RoomCodeForm.svelte';
   import RoomPage from '#lib/features/room/RoomPage.svelte';
+  import RoomCancelled from '#lib/features/room/RoomCancelled.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   let { data, form } = $props();
   const { t } = useI18n();
 </script>
 
-<svelte:head><title>{data.entered ? data.room.topic || t('room.code.title') : t('room.code.title')}</title></svelte:head>
+<svelte:head><title>{data.entered ? data.room.topic || t('room.code.title') : data.cancelled ? t('room.cancelled.title') : t('room.code.title')}</title></svelte:head>
 
 {#if data.entered}
   {#key data.room.slug}
@@ -17,7 +18,9 @@
   {/key}
 {:else}
   <SiteHeader variant="minimal" />
-  <main class="code"><RoomCodeForm consultation={data.consultation} {form} /></main>
+  <main class="code">
+    {#if data.cancelled}<RoomCancelled {...data.cancelled} />{:else}<RoomCodeForm consultation={data.consultation} {form} />{/if}
+  </main>
 {/if}
 
 <style>

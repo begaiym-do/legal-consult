@@ -31,6 +31,11 @@ export class RoomLive {
     try {
       const sent = Date.now();
       const res = await fetch(this.url, { cache: 'no-store', headers: { accept: 'application/json' } });
+      if (res.status === 410) {
+        // cancelled by the lawyer: the page itself shows «Консультация отменена»
+        location.reload();
+        return;
+      }
       if (res.ok) {
         const next = await res.json();
         // Half the round trip: the server time was read in the middle of it.

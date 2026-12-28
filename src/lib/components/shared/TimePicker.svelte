@@ -1,5 +1,6 @@
 <script>
-  // Free times by day; each time is a submit button of the booking form (clicking it signs the agreement).
+  // Free times by day; each time is a submit button of the form around it (name="startsAt").
+  // Booking: clicking a time signs the agreement. Cabinet "move": clicking a time moves the consultation.
   import { formatDate } from '#lib/logic/format.js';
   import { siteTimeToDate } from '#lib/logic/site-time.js';
   import { useI18n } from '#lib/i18n/context.js';

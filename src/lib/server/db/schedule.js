@@ -39,10 +39,13 @@ export async function getSchedule(sb) {
  * @param {import('@supabase/supabase-js').SupabaseClient} sb
  * @param {Date} from
  * @param {Date} to
+ * @param {string} [exceptId] a consultation being moved: its own time is not busy for it
  */
-export async function busyTimes(sb, from, to) {
-  const { data, error } = await sb.from('consultations').select('starts_at, blocked_until')
+export async function busyTimes(sb, from, to, exceptId) {
+  let q = sb.from('consultations').select('starts_at, blocked_until')
     .in('status', ['scheduled', 'waiting', 'live']).gt('blocked_until', from.toISOString()).lt('starts_at', to.toISOString());
+  if (exceptId) q = q.neq('id', exceptId);
+  const { data, error } = await q;
   if (error) throw new DbError('UNAVAILABLE');
   return (data ?? []).map((r) => ({ startsAt: r.starts_at, blockedUntil: r.blocked_until }));
 }

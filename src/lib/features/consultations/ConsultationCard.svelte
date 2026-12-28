@@ -4,6 +4,8 @@
   import { enhance } from '$app/forms';
   import Button from '#lib/components/ui/Button.svelte';
   import Chip from '#lib/components/ui/Chip.svelte';
+  import CancelDialog from './CancelDialog.svelte';
+  import MoveDialog from './MoveDialog.svelte';
   import { formatDate, formatTime, relativeDay } from '#lib/logic/format.js';
   import { useI18n } from '#lib/i18n/context.js';
 
@@ -14,6 +16,10 @@
   let { item, origin, past = false } = $props();
   const { t, lang } = useI18n();
   let copied = $state(false);
+  let moving = $state(false);
+  let cancelling = $state(false);
+  // Only a consultation that has not started can be moved or cancelled (the database checks it too).
+  const changeable = $derived(item.status === 'scheduled' || item.status === 'waiting');
   let busy = $state('');
   const at = $derived(new Date(item.startsAt));
   const day = $derived(relativeDay(at));
@@ -73,8 +79,16 @@
       {#if item.docUrl}
         <Button variant="secondary" icon="file" href={item.docUrl} target="_blank" rel="noopener noreferrer">{t('consultations.openDoc')}</Button>
       {/if}
+      {#if changeable}
+        <Button variant="secondary" icon="calendar" onclick={() => (moving = true)}>{t('consultations.move.open')}</Button>
+        <Button variant="quiet-danger" onclick={() => (cancelling = true)}>{t('consultations.cancel.open')}</Button>
+      {/if}
     </div>
   </article>
+  {#if changeable}
+    <MoveDialog bind:open={moving} {item} />
+    <CancelDialog bind:open={cancelling} {item} {origin} />
+  {/if}
 {/if}
 
 <style>

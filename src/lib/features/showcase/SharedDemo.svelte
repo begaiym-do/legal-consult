@@ -9,12 +9,18 @@
   import AuthCard from '#lib/components/shared/AuthCard.svelte';
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
   import Countdown from '#lib/components/shared/Countdown.svelte';
+  import TimePicker from '#lib/components/shared/TimePicker.svelte';
   import Button from '#lib/components/ui/Button.svelte';
   import { useI18n } from '#lib/i18n/context.js';
   import Section from './Section.svelte';
 
   const { t } = useI18n();
   let stepUp = $state(false);
+  // Two demo days for TimePicker (booking and the cabinet's move dialog).
+  const demoDays = [
+    { date: '2026-12-29', weekday: 2, slots: [{ time: '10:00', startsAt: '2026-12-29T04:00:00Z' }, { time: '11:30', startsAt: '2026-12-29T05:30:00Z' }] },
+    { date: '2026-12-30', weekday: 3, slots: [{ time: '15:00', startsAt: '2026-12-30T09:00:00Z' }] }
+  ];
   let agreed = $state(false);
   // Sample requisites: placeholders only, the real ones are entered in the cabinet (spec 3.4).
   const resendAt = new Date(Date.now() + 42_000).toISOString();
@@ -38,6 +44,9 @@
       <p><Countdown until={resendAt} key="auth.resendIn" /></p>
     </AuthCard>
   </div>
+  <form onsubmit={(e) => e.preventDefault()}>
+    <TimePicker days={demoDays} />
+  </form>
 </Section>
 
 <StepUpCodeDialog bind:open={stepUp} action={t('showcase.stepUp.action')} onsubmit={() => (stepUp = false)} />
