@@ -1582,3 +1582,14 @@ end $$;
 
 revoke all on function public.save_schedule(jsonb) from public, anon, service_role;
 grant execute on function public.save_schedule(jsonb) to authenticated;
+
+-- ==== 20261224000300_ai_usage_prompt_version.sql ====
+-- 2026-12-24 · Stage 5b: the AI log also keeps the prompt version (spec 4.7.9). Still no request or answer text.
+alter table public.ai_usage_log add column prompt_version int check (prompt_version > 0);
+
+-- ==== 20261224000400_prep_checklist_ky.sql ====
+-- 2026-12-24 · Stage 5b: «Что подготовить» keeps the hint and the Kyrgyz version made by AI («Показать на кыргызском»).
+alter table public.prep_checklist
+  add column hint text check (char_length(hint) <= 300),
+  add column item_ky text check (char_length(item_ky) <= 300),
+  add column hint_ky text check (char_length(hint_ky) <= 300);

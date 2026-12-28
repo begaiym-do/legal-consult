@@ -1,6 +1,7 @@
 <script>
   // Shared parts: requisites, step-up code dialog, consent, AI unavailable, cookie notice, login card with a message and a countdown.
   import RequisitesCard from '#lib/components/shared/RequisitesCard.svelte';
+  import DocumentUploads from '#lib/components/shared/DocumentUploads.svelte';
   import StepUpCodeDialog from '#lib/components/shared/StepUpCodeDialog.svelte';
   import ConsentCheckbox from '#lib/components/shared/ConsentCheckbox.svelte';
   import AiUnavailable from '#lib/components/shared/AiUnavailable.svelte';
@@ -30,6 +31,7 @@
       </ConsentCheckbox>
       <AiUnavailable />
       <CookieNotice preview />
+      <DocumentUploads documents={[{ id: 'd1', fileName: 'dogovor.pdf', sizeBytes: 182000 }]} action="demo" openHref={() => '#shared'} />
     </div>
     <AuthCard step={t('auth.step', { n: 1 })} title={t('auth.login.title')} lead={t('auth.login.lead')}>
       <FormMessage code="WRONG_PASSWORD" params={{ attemptsLeft: 4 }} />

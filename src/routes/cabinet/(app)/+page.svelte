@@ -3,6 +3,7 @@
   // After an action the server returns the ready WhatsApp message; it opens in MessageDialog.
   import site from '#config/site.js';
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
+  import Slot from '#lib/slots/Slot.svelte';
   import CabinetGreeting from '#lib/features/consultations/CabinetGreeting.svelte';
   import ConsultationList from '#lib/features/consultations/ConsultationList.svelte';
   import MessageDialog from '#lib/features/consultations/MessageDialog.svelte';
@@ -32,6 +33,7 @@
   <CabinetGreeting {firstName} today={data.summary.today} week={data.summary.week} total={data.upcoming.length} />
   {#if data.loadError}<FormMessage code={data.loadError} context="lawyer" />{/if}
   {#if form?.action === 'list' && form?.error}<FormMessage code={form.error} context="lawyer" />{/if}
+  <Slot name="cabinet.requests" enabled={data.ai} props={{ data: data.requestsSlot }} />
   <div class="columns">
     <div class="new">
       <NewConsultationForm settingsNote={settingsNote(data.settings, t)} form={form?.action === 'create' && !form?.dialog ? form : null} />

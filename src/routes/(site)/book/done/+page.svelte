@@ -4,6 +4,7 @@
   import Button from '#lib/components/ui/Button.svelte';
   import Chip from '#lib/components/ui/Chip.svelte';
   import Icon from '#lib/components/ui/Icon.svelte';
+  import Slot from '#lib/slots/Slot.svelte';
   import { formatDate, formatNumber, formatPhone, formatTime } from '#lib/logic/format.js';
   import { useI18n } from '#lib/i18n/context.js';
 
@@ -36,6 +37,8 @@
     <h2 id="next-title">{t('book.done.next')}</h2>
     <ol>{#each steps as s, i (i)}<li><span class="n">{i + 1}</span><span>{s}</span></li>{/each}</ol>
   </section>
+
+  <Slot name="booking.confirmed" enabled={data.ai} props={{ data: data.confirmedSlot, token: data.token }} />
 
   <div class="actions">
     {#if data.signedIn}

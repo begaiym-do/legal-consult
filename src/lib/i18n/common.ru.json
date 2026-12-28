@@ -130,5 +130,18 @@
   "weekday.short.6": "Сб",
   "weekday.long.6": "Суббота",
   "weekday.short.7": "Вс",
-  "weekday.long.7": "Воскресенье"
+  "weekday.long.7": "Воскресенье",
+  "docs.title": "Загрузите фото документов заранее",
+  "docs.lead": "Юрист посмотрит их до консультации. Загружено: {count}",
+  "docs.label": "Фото или файлы документов",
+  "docs.hint": "JPG, PNG или PDF, до {mb} МБ, не больше {max} файлов",
+  "docs.uploading": "загружается…",
+  "docs.open": "Открыть",
+  "docs.error.empty": "Файл пустой — выберите другой",
+  "docs.error.tooBig": "Файл больше {mb} МБ — сожмите фото или разделите файл",
+  "docs.error.type": "Подходят только JPG, PNG и PDF",
+  "docs.error.broken": "Файл не открывается — сфотографируйте документ ещё раз",
+  "docs.error.tooMany": "Можно загрузить не больше {max} файлов",
+  "docs.error.tooOften": "Слишком много загрузок за сутки — попробуйте завтра",
+  "docs.error.unavailable": "Не получилось — попробуйте ещё раз чуть позже"
 }

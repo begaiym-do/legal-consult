@@ -2,7 +2,7 @@
 
 /** Build the request from input. No phone numbers, payment details, codes or e-mails (spec 4.7). */
 export function buildRequest(input) {
-  return { userText: String(input?.text ?? '') };
+  return { userData: String(input?.text ?? '') };
 }
 
 /** Turn a validated answer into what the page needs. */
