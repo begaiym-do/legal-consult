@@ -3,6 +3,17 @@ import business from '#config/business.js';
 
 const LOCALE = { ru: 'ru-RU', ky: 'ky-KG' };
 
+/**
+ * The locale for dates and numbers. Some browsers (Chrome on a computer among them) have no Kyrgyz
+ * dates and would show English ones («December 28, 02:00 PM»): then Russian is used instead.
+ * @param {string} lang
+ * @param {(l: string[]) => string[]} [supported]
+ */
+export function localeFor(lang, supported = (l) => Intl.DateTimeFormat.supportedLocalesOf(l)) {
+  const wanted = LOCALE[lang] ?? LOCALE.ru;
+  return wanted === LOCALE.ru || supported([wanted]).length ? wanted : LOCALE.ru;
+}
+
 /** «4 700» — thousands separated by a space (as in the mockup). */
 export function formatNumber(n) {
   return String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -21,7 +32,7 @@ export function formatFileSize(bytes, lang = 'ru', units = ['B', 'KB', 'MB']) {
     value /= 1024;
     unit++;
   }
-  const shown = unit === 0 ? String(value) : value.toLocaleString(LOCALE[lang] ?? LOCALE.ru, { maximumFractionDigits: 1 });
+  const shown = unit === 0 ? String(value) : value.toLocaleString(localeFor(lang), { maximumFractionDigits: 1 });
   return `${shown} ${units[unit]}`;
 }
 
@@ -32,7 +43,7 @@ export function formatPaymentCode(code) {
 
 /** Time in Bishkek, «15:00». */
 export function formatTime(date, lang = 'ru') {
-  return new Intl.DateTimeFormat(LOCALE[lang] ?? LOCALE.ru, { hour: '2-digit', minute: '2-digit', timeZone: business.timeZone }).format(date);
+  return new Intl.DateTimeFormat(localeFor(lang), { hour: '2-digit', minute: '2-digit', timeZone: business.timeZone }).format(date);
 }
 
 /** Calendar day in Bishkek as «2026-12-21» — to compare days. */
@@ -42,7 +53,7 @@ function dayKey(date) {
 
 /** «21 декабря» in Bishkek. */
 export function formatDate(date, lang = 'ru') {
-  return new Intl.DateTimeFormat(LOCALE[lang] ?? LOCALE.ru, { day: 'numeric', month: 'long', timeZone: business.timeZone }).format(date);
+  return new Intl.DateTimeFormat(localeFor(lang), { day: 'numeric', month: 'long', timeZone: business.timeZone }).format(date);
 }
 
 /**
