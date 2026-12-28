@@ -27,6 +27,10 @@
 | Тексты писем (код, ссылка для нового пароля) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
 | Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
 | Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"` |
+| Страница записи и экран «Вы записаны» | `src/lib/features/booking/i18n/ru.json` | `"book.done.title": "Вы записаны на консультацию"` |
+| Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
+| Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |
+| Что можно выбрать в Расписании: перерывы, пределы «не позже чем за» и «вперёд на» | `src/config/business.js`, раздел `scheduleChoices` | `breaks: [15, 30]` |
 | Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
 | Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |

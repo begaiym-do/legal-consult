@@ -1,4 +1,4 @@
--- Receipt → pending → confirmed / not found; booking reopens after the receipt; only the owner may send it.
+-- Receipt → pending → confirmed / not found; booking stays closed until the lawyer confirms; only the owner may send it.
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(9);
@@ -22,7 +22,7 @@ select lives_ok($$ select public.submit_receipt(pg_temp.pay_id(), '00000000-0000
   'r/1.jpg', 4700, '2026-12-08', 'с карты мужа') $$, 'the client sends the receipt');
 select throws_ok($$ select public.submit_receipt(pg_temp.pay_id(), '00000000-0000-4000-8000-000000000001',
   'r/1.jpg', 4700, '2026-12-08', null) $$, 'P0001', 'ALREADY_SUBMITTED', 'no second receipt while waiting');
-select is((public.can_book('+996555000001') ->> 'allowed')::boolean, true, 'after the receipt booking opens again');
+select is(public.can_book('+996555000001') ->> 'reason', 'BOOKING_LOCKED', 'a sent receipt keeps booking closed until the lawyer confirms');
 
 reset role;
 select pg_temp.lawyer();

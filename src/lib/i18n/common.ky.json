@@ -116,5 +116,19 @@
   "db.error.UNAVAILABLE": "TODO-KY",
   "status.today": "TODO-KY",
   "status.soon": "TODO-KY",
-  "status.done": "TODO-KY"
+  "status.done": "TODO-KY",
+  "weekday.short.1": "TODO-KY",
+  "weekday.long.1": "TODO-KY",
+  "weekday.short.2": "TODO-KY",
+  "weekday.long.2": "TODO-KY",
+  "weekday.short.3": "TODO-KY",
+  "weekday.long.3": "TODO-KY",
+  "weekday.short.4": "TODO-KY",
+  "weekday.long.4": "TODO-KY",
+  "weekday.short.5": "TODO-KY",
+  "weekday.long.5": "TODO-KY",
+  "weekday.short.6": "TODO-KY",
+  "weekday.long.6": "TODO-KY",
+  "weekday.short.7": "TODO-KY",
+  "weekday.long.7": "TODO-KY"
 }

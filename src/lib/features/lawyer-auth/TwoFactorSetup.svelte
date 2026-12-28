@@ -62,7 +62,7 @@
     <div class="body">
       <FormMessage code={form?.error} params={form?.params} context="lawyer" />
       <form method="POST" {action} class="form" bind:this={codeForm}
-        use:enhance={() => { busy = true; return async ({ result, update }) => { await update({ reset: false, invalidateAll: result.type !== 'failure' }); busy = false; code = ''; }; }}>
+        use:enhance={() => { busy = true; return async ({ result, update }) => { await update({ reset: false, refreshAll: result.type !== 'failure' }); busy = false; code = ''; }; }}>
         <input type="hidden" name="factorId" value={enroll.factorId} />
         <input type="hidden" name="secret" value={enroll.secret} />
         <input type="hidden" name="qr" value={enroll.qr} />

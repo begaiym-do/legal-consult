@@ -8,4 +8,4 @@
 
 <svelte:head><title>{t('auth.signup.title')}</title></svelte:head>
 
-<SignupForm privacyVersion={data.privacyVersion} {form} />
+<SignupForm privacyVersion={data.privacyVersion} form={form ?? (data.prefill ? { values: data.prefill } : null)} />

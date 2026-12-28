@@ -62,7 +62,8 @@ export async function checkConfig(root, ctx) {
         if (!Array.isArray(value) || !value.every(isPositive)) report.error(file, undefined, 'durations: список чисел больше нуля, например [30, 60, 90]');
       } else if (value && typeof value === 'object') {
         for (const [sub, v] of Object.entries(value)) {
-          if (!isPositive(v)) report.error(file, undefined, `${key}.${sub}: нужно число больше нуля`);
+          const ok = Array.isArray(v) ? v.length > 0 && v.every(isPositive) : isPositive(v);
+          if (!ok) report.error(file, undefined, `${key}.${sub}: нужно число больше нуля (или список таких чисел, например [15, 30])`);
         }
       } else if (!isPositive(value)) {
         report.error(file, undefined, `${key}: нужно число больше нуля (без кавычек)`);
