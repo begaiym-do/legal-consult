@@ -9,7 +9,8 @@
   const tabs = [
     { href: '/cabinet/settings/connection', label: 'settings.tab.connection', icon: 'wifi' },
     { href: '/cabinet/settings/security', label: 'settings.tab.security', icon: 'lock' },
-    { href: '/cabinet/settings/schedule', label: 'settings.tab.schedule', icon: 'calendar' }
+    { href: '/cabinet/settings/schedule', label: 'settings.tab.schedule', icon: 'calendar' },
+    { href: '/cabinet/settings/payment', label: 'requisites.title', icon: 'card' }
   ];
 </script>
 

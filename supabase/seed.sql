@@ -16,9 +16,11 @@ insert into public.schedule_days_off (starts, ends, title) values
   ('2026-12-31', '2027-01-03', 'Новогодние праздники'),
   ('2027-03-08', '2027-03-08', 'Праздничный день');
 
-insert into public.payment_details (recipient_name, method, bank_name, account_number, client_note, is_example)
-values ('Токтакунов Нурбек', 'bank_account', 'Пример Банк', '1234567890123456',
-        'Вымышленные реквизиты для проверки сайта.', true);
+-- Requisites from the mockup (CabinetSettingsPayment): made up, the cabinet warns until they are replaced.
+insert into public.payment_details (recipient_name, show_bank, bank_name, account_number, bik, inn, show_phone,
+  purpose_template, client_note, is_example)
+values ('Токтакунов Нурбек', true, 'Пример Банк', '1234567890123456', '123456', '12345678901234', false,
+        'Оплата консультации, код [код платежа]', 'Вымышленные реквизиты для проверки сайта.', true);
 
 insert into public.clients (id, name, whatsapp) values
   ('00000000-0000-4000-8000-000000000001', 'Айгуль С.', '+996555000001'),
