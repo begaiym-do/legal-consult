@@ -1,6 +1,7 @@
 <script>
   // Ready WhatsApp message for the client (CabinetCreated). variant: 'created' (new consultation),
-  // 'newCode' (the list's "send in WhatsApp": a new code, the old one stops) or 'account' (login / signup links).
+  // 'newCode' (the list's "send in WhatsApp": a new code, the old one stops), 'account' (login / signup links),
+  // 'moved' (new time and code, same link) or 'cancelled' (the reason and where to book again).
   import business from '#config/business.js';
   import Modal from '#lib/components/ui/Modal.svelte';
   import Button from '#lib/components/ui/Button.svelte';
@@ -8,13 +9,16 @@
   import { useI18n } from '#lib/i18n/context.js';
 
   /**
-   * @type {{ open?: boolean, variant: 'created' | 'newCode' | 'account', subtitle: string,
+   * @type {{ open?: boolean, variant: 'created' | 'newCode' | 'account' | 'moved' | 'cancelled', subtitle: string,
    *   message: { url: string, text: string, roomUrl?: string, code?: string }, onclose?: () => void }}
    */
   let { open = $bindable(false), variant, subtitle, message, onclose } = $props();
   const { t } = useI18n();
   let copied = $state(false);
-  const titles = { created: 'consultations.created.title', newCode: 'consultations.newCode.title', account: 'consultations.account.title' };
+  const titles = {
+    created: 'consultations.created.title', newCode: 'consultations.newCode.title', account: 'consultations.account.title',
+    moved: 'consultations.moved.title', cancelled: 'consultations.cancelled.title'
+  };
 
   async function copy() {
     try {
@@ -29,7 +33,8 @@
 </script>
 
 <Modal bind:open title={t(titles[variant])} {subtitle} center {onclose}>
-  {#if variant === 'newCode'}<p class="note">{t('consultations.newCode.note')}</p>{/if}
+  {#if variant === 'newCode' || variant === 'moved'}<p class="note">{t('consultations.newCode.note')}</p>{/if}
+  {#if variant === 'cancelled'}<p class="note">{t('consultations.cancelled.note')}</p>{/if}
   {#if variant === 'account'}<p class="note">{t('consultations.account.note')}</p>{/if}
   {#if message.roomUrl && message.code}
     <div class="boxes">

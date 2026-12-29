@@ -65,5 +65,15 @@ export async function createConsultation(sb, c) {
   return { id: row.consultation_id, slug: row.room_slug, code: row.room_code };
 }
 
+/**
+ * «Перенести»: a new time (the database checks it is free) and a new room code, returned once.
+ * @param {import('@supabase/supabase-js').SupabaseClient} sb @param {string} id @param {Date} startsAt
+ */
+export const moveConsultation = async (sb, id, startsAt) =>
+  String(await rpc(sb, 'move_consultation', { p_id: id, p_starts_at: startsAt.toISOString(), p_room_code_digits: business.roomCodeDigits }));
+
+/** «Отменить» with a reason the client sees. The time becomes free. */
+export const cancelConsultation = (sb, id, reason) => rpc(sb, 'cancel_consultation', { p_id: id, p_reason: reason });
+
 /** New room code for «Отправить в WhatsApp»: the old one stops working. */
 export const resetRoomCode = (sb, id) => rpc(sb, 'reset_room_code', { p_id: id, p_room_code_digits: business.roomCodeDigits });

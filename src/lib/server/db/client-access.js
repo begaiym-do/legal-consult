@@ -64,6 +64,18 @@ export async function roomPreview(slug) {
   return { topic: data.topic, startsAt: data.starts_at, durationMinutes: data.duration_minutes, status: data.status };
 }
 
+/**
+ * A cancelled consultation behind a room link: when it was and the lawyer's reason (the client sees them
+ * instead of the code form). Null for any other link.
+ * @param {string} slug
+ */
+export async function cancelledRoom(slug) {
+  const { data, error } = await db()
+    .from('consultations').select('starts_at, status, cancel_reason').eq('room_slug', slug).maybeSingle();
+  if (error || !data || data.status !== 'cancelled') return null;
+  return { startsAt: data.starts_at, reason: data.cancel_reason ?? '' };
+}
+
 /** Whose consultation is behind a room link (to check a session against it). */
 export async function roomOwner(slug) {
   const { data, error } = await db().from('consultations').select('id, client_id').eq('room_slug', slug).maybeSingle();

@@ -2,8 +2,12 @@
 // so RLS and require_lawyer() check access in the database, not only here (rule 8).
 import { fail } from '@sveltejs/kit';
 import { parseConsultationForm } from '#lib/server/cabinet/consultation-form.js';
-import { accountMessage, roomMessage } from '#lib/server/cabinet/client-messages.js';
-import { connectionSettings, createConsultation, getConsultation, listConsultations, resetRoomCode } from '#lib/server/db/consultations.js';
+import { accountMessage, cancelMessage, roomMessage } from '#lib/server/cabinet/client-messages.js';
+import {
+  cancelConsultation, connectionSettings, createConsultation, getConsultation, listConsultations, moveConsultation, resetRoomCode
+} from '#lib/server/db/consultations.js';
+import { CANCEL_REASON_MAX } from '#lib/logic/cancel-message.js';
+import { endCalls } from '#lib/server/video/provider.js';
 import { DbError } from '#lib/server/db/errors.js';
 import { consultationSummary } from '#lib/logic/consultation-summary.js';
 import { enabledFeatureIds } from '#lib/server/ai/settings.js';
@@ -74,6 +78,43 @@ export const actions = {
       if (!item) return fail(404, { action: 'list', error: 'NOT_FOUND' });
       const message = accountMessage({ name: item.client.name, whatsapp: item.client.whatsapp, origin: url.origin, lang: locals.lang });
       return { action: 'list', dialog: { variant: 'account', client: item.client.name, startsAt: item.startsAt, minutes: item.minutes, topic: item.topic, message } };
+    } catch (e) {
+      const f = dbFail(e);
+      return fail(f.status, { action: 'list', ...f.data });
+    }
+  },
+  // «Перенести» (owner's request): the new time is checked again by the database (SLOT_TAKEN);
+  // a new code goes to the client with the same link.
+  move: async ({ request, locals, url }) => {
+    const form = await request.formData();
+    const id = idOf(form);
+    const startsAt = new Date(String(form.get('startsAt') ?? ''));
+    if (!id || Number.isNaN(startsAt.getTime()) || startsAt.getTime() <= Date.now()) return fail(400, { action: 'list', error: 'BAD_INPUT' });
+    try {
+      const item = await getConsultation(locals.supabase, id);
+      if (!item) return fail(404, { action: 'list', error: 'NOT_FOUND' });
+      const code = await moveConsultation(locals.supabase, id, startsAt);
+      const message = roomMessage({ whatsapp: item.client.whatsapp, startsAt, slug: item.slug, code, origin: url.origin, lang: locals.lang, key: 'consultations.message.moved' });
+      return { action: 'list', dialog: { variant: 'moved', client: item.client.name, startsAt: startsAt.toISOString(), minutes: item.minutes, topic: item.topic, message: { ...message, code } } };
+    } catch (e) {
+      const f = dbFail(e);
+      return fail(f.status, { action: 'list', ...f.data });
+    }
+  },
+
+  // «Отменить» with a reason; the client sees it on the room link. A video room, if one was made, is closed.
+  cancel: async ({ request, locals, url }) => {
+    const form = await request.formData();
+    const id = idOf(form);
+    if (!id) return fail(400, { action: 'list', error: 'NOT_FOUND' });
+    const reason = String(form.get('reason') ?? '').trim().slice(0, CANCEL_REASON_MAX);
+    try {
+      const item = await getConsultation(locals.supabase, id);
+      if (!item) return fail(404, { action: 'list', error: 'NOT_FOUND' });
+      await cancelConsultation(locals.supabase, id, reason);
+      await endCalls(id);
+      const message = cancelMessage({ whatsapp: item.client.whatsapp, startsAt: item.startsAt, reason, origin: url.origin, lang: locals.lang });
+      return { action: 'list', dialog: { variant: 'cancelled', client: item.client.name, startsAt: item.startsAt, minutes: item.minutes, topic: item.topic, message } };
     } catch (e) {
       const f = dbFail(e);
       return fail(f.status, { action: 'list', ...f.data });

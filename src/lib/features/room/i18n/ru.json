@@ -114,5 +114,9 @@
   "room.whatsapp.timer": "Время консультации считается дальше: {elapsed} из {total}.",
   "room.whatsapp.keep": "Не закрывайте эту страницу — документ остаётся открытым, его можно дописывать во время звонка.",
   "room.whatsapp.ok": "Понятно, жду звонка",
-  "room.whatsapp.write": "Открыть WhatsApp и написать юристу"
+  "room.whatsapp.write": "Открыть WhatsApp и написать юристу",
+  "room.cancelled.title": "Консультация отменена",
+  "room.cancelled.text": "Консультация {date} в {time} отменена юристом.",
+  "room.cancelled.reason": "Причина: {reason}",
+  "room.cancelled.book": "Записаться на другое время"
 }

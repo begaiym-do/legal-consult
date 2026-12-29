@@ -9,7 +9,7 @@
   import AgreementBox from '#lib/features/booking/AgreementBox.svelte';
   import BookLocked from '#lib/features/booking/BookLocked.svelte';
   import BookSteps from '#lib/features/booking/BookSteps.svelte';
-  import TimePicker from '#lib/features/booking/TimePicker.svelte';
+  import TimePicker from '#lib/components/shared/TimePicker.svelte';
   import Slot from '#lib/slots/Slot.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 

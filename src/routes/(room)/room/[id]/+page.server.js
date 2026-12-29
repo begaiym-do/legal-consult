@@ -2,7 +2,7 @@
 // Each stage comes from the database state; the page asks /room/[id]/state again on every signal.
 import { error, fail } from '@sveltejs/kit';
 import { enterRoom } from '#lib/server/auth/room-code.js';
-import { roomPreview } from '#lib/server/db/client-access.js';
+import { cancelledRoom, roomPreview } from '#lib/server/db/client-access.js';
 import { dbConfigured } from '#lib/server/db/connection.js';
 import { DbError } from '#lib/server/db/errors.js';
 import { endByClient, markClientWaiting } from '#lib/server/db/room.js';
@@ -28,7 +28,11 @@ export async function load({ params, locals }) {
     return { entered: true, room: publicState(room, 'client', locals.lang) };
   }
   const consultation = await roomPreview(params.id);
-  if (!consultation) error(404);
+  if (!consultation) {
+    const cancelled = await cancelledRoom(params.id);
+    if (cancelled) return { entered: false, cancelled };
+    error(404);
+  }
   return { entered: false, consultation };
 }
 

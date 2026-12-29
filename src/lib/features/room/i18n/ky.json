@@ -114,5 +114,9 @@
   "room.whatsapp.timer": "TODO-KY",
   "room.whatsapp.keep": "TODO-KY",
   "room.whatsapp.ok": "TODO-KY",
-  "room.whatsapp.write": "TODO-KY"
+  "room.whatsapp.write": "TODO-KY",
+  "room.cancelled.title": "TODO-KY",
+  "room.cancelled.text": "TODO-KY",
+  "room.cancelled.reason": "TODO-KY",
+  "room.cancelled.book": "TODO-KY"
 }

@@ -32,6 +32,15 @@ export function translate(lang, key, params) {
   return substitute(value, lang, params);
 }
 
+/**
+ * The language a text will actually be shown in: Kyrgyz only once it has a Kyrgyz text, otherwise Russian.
+ * Dates inside the text use the same language («21 декабря», not «21-декабрь» inside a Russian sentence).
+ * @param {string} lang @param {string} key
+ */
+export function textLang(lang, key) {
+  return lang === DEFAULT_LANG || hasKyrgyz(key) ? lang : DEFAULT_LANG;
+}
+
 /** Whether a key has a real Kyrgyz text. */
 export function hasKyrgyz(key) {
   const value = dictionaries.ky[key];
