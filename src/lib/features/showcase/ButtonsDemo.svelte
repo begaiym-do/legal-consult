@@ -10,7 +10,7 @@
   import Section from './Section.svelte';
 
   const { t } = useI18n();
-  const variants = ['primary', 'outline', 'secondary', 'strong', 'ghost', 'ai', 'danger'];
+  const variants = ['primary', 'outline', 'secondary', 'strong', 'ghost', 'ai', 'danger', 'quiet-danger'];
   const chips = ['today', 'soon', 'done', 'ok', 'warn', 'danger'];
   const badges = /** @type {const} */ (['prepared', 'review', 'translated', 'receipt', 'summary']);
 </script>

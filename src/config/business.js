@@ -56,6 +56,17 @@ export default {
     transcriptAfterSummary: 30,
     aiUsageLog: 365
   },
+  // Связь по умолчанию (юрист меняет её в Настройки → Связь): основной и запасной видеосервис,
+  // как проводим (video — видео, audio — только звук, whatsapp — звонок в WhatsApp),
+  // подсказка «перейти на звук» через сколько секунд плохой связи, предлагать ли WhatsApp
+  connection: {
+    videoProvider: 'daily',
+    backupProvider: 'whereby',
+    defaultChannel: 'video',
+    suggestAudio: true,
+    suggestAudioAfterSeconds: 30,
+    offerWhatsapp: true
+  },
   // Часовой пояс сайта
   timeZone: 'Asia/Bishkek',
   // Код страны для номера WhatsApp (Кыргызстан). Не менять.

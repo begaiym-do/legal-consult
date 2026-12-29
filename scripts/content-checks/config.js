@@ -58,6 +58,8 @@ export async function checkConfig(root, ctx) {
     for (const [key, value] of Object.entries(business)) {
       if (['currency', 'timeZone', 'phoneCountryCode'].includes(key)) {
         if (!isText(value) || !value) report.error(file, undefined, `${key}: нужен текст в кавычках`);
+      } else if (key === 'connection') {
+        checkConnection(value, file, report);
       } else if (key === 'durations') {
         if (!Array.isArray(value) || !value.every(isPositive)) report.error(file, undefined, 'durations: список чисел больше нуля, например [30, 60, 90]');
       } else if (value && typeof value === 'object') {
@@ -70,6 +72,20 @@ export async function checkConfig(root, ctx) {
       }
     }
   }
+}
+
+/** business.connection: which video services and how a consultation is held by default. */
+function checkConnection(c, file, report) {
+  const providers = ['daily', 'whereby'];
+  const channels = ['video', 'video_backup', 'audio', 'whatsapp'];
+  if (!c || typeof c !== 'object') return report.error(file, undefined, 'connection: нужен блок в фигурных скобках { }');
+  if (!providers.includes(c.videoProvider)) report.error(file, undefined, "connection.videoProvider: 'daily' или 'whereby'");
+  if (!providers.includes(c.backupProvider)) report.error(file, undefined, "connection.backupProvider: 'daily' или 'whereby'");
+  if (!channels.includes(c.defaultChannel)) report.error(file, undefined, "connection.defaultChannel: 'video', 'video_backup', 'audio' или 'whatsapp'");
+  for (const k of ['suggestAudio', 'offerWhatsapp']) {
+    if (typeof c[k] !== 'boolean') report.error(file, undefined, `connection.${k}: только true или false`);
+  }
+  if (!isPositive(c.suggestAudioAfterSeconds)) report.error(file, undefined, 'connection.suggestAudioAfterSeconds: нужно число больше нуля');
 }
 
 /** Every owner-editable code file starts with a «Можно править: …» hint (spec 5.5). */

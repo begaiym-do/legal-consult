@@ -1,11 +1,12 @@
 <script>
   // Button or link styled as a button. Variants and sizes follow the mockup:
-  // primary (green / gold action), outline, secondary (light with border), strong (navy), ghost, ai, danger.
+  // primary (green / gold action), outline, secondary (light with border), strong (navy), ghost, ai, danger,
+  // quiet-danger (red frame: "yes, end" in RoomEndConfirm).
   import Icon from './Icon.svelte';
 
   /**
    * @type {{
-   *   variant?: 'primary' | 'outline' | 'secondary' | 'strong' | 'ghost' | 'ai' | 'danger',
+   *   variant?: 'primary' | 'outline' | 'secondary' | 'strong' | 'ghost' | 'ai' | 'danger' | 'quiet-danger',
    *   size?: 's' | 'm' | 'l', href?: string, type?: 'button' | 'submit', disabled?: boolean,
    *   full?: boolean, icon?: string, iconEnd?: string, label?: string, pressed?: boolean,
    *   onclick?: (e: MouseEvent) => void, children?: import('svelte').Snippet, [key: string]: unknown
@@ -58,6 +59,7 @@
   .ghost { background: transparent; color: var(--primary); padding-left: var(--space-2); padding-right: var(--space-2); }
   .ai { background: var(--ai-soft); color: var(--ai); border: 1.5px solid var(--ai-line); }
   .danger { background: var(--danger); color: var(--on-danger); }
+  .quiet-danger { background: var(--surface); color: var(--danger); border: 1px solid var(--danger); }
   .btn[aria-pressed='true'].ai { background: var(--ai); color: var(--surface); }
   .btn:disabled { background: var(--surface-2); color: var(--muted); border-color: transparent; cursor: not-allowed; }
   .btn:disabled.secondary { border-color: var(--line); background: var(--bg); }

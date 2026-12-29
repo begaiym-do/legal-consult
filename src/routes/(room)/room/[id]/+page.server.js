@@ -1,0 +1,57 @@
+// Client's room by the link from WhatsApp (spec 3.2): code → waiting → consultation → «Консультация завершена».
+// Each stage comes from the database state; the page asks /room/[id]/state again on every signal.
+import { error, fail } from '@sveltejs/kit';
+import { enterRoom } from '#lib/server/auth/room-code.js';
+import { roomPreview } from '#lib/server/db/client-access.js';
+import { dbConfigured } from '#lib/server/db/connection.js';
+import { DbError } from '#lib/server/db/errors.js';
+import { endByClient, markClientWaiting } from '#lib/server/db/room.js';
+import { roomForClient } from '#lib/server/room/client-room.js';
+import { publicState } from '#lib/server/room/public-state.js';
+import { signalRoom } from '#lib/server/room/signal.js';
+import { ipHash } from '#lib/server/security/client-ip.js';
+import { field } from '#lib/server/security/validate.js';
+
+const SLUG = /^[a-z0-9]{6,40}$/;
+
+/** @type {import('./$types').PageServerLoad} */
+export async function load({ params, locals }) {
+  if (!SLUG.test(params.id) || !dbConfigured()) error(404);
+  const room = await roomForClient(params.id, locals.client);
+  if (room) {
+    if (room.status === 'scheduled') {
+      await markClientWaiting(room.id);
+      room.status = 'waiting';
+      await signalRoom(room.slug);
+    }
+    return { entered: true, room: publicState(room, 'client', locals.lang) };
+  }
+  const consultation = await roomPreview(params.id);
+  if (!consultation) error(404);
+  return { entered: false, consultation };
+}
+
+/** @type {import('./$types').Actions} */
+export const actions = {
+  default: async (event) => {
+    const form = await event.request.formData();
+    const result = await enterRoom({
+      slug: event.params.id, code: field(form, 'code', 10), ipHash: ipHash(event),
+      cookies: event.cookies, current: event.locals.client
+    });
+    if (!result.ok) return fail(400, { error: result.error, params: result.params ?? {} });
+    return { entered: true };
+  },
+  end: async ({ params, locals }) => {
+    const room = await roomForClient(params.id, locals.client);
+    if (!room) error(404);
+    try {
+      await endByClient(room.id, /** @type {{ clientId: string }} */ (locals.client).clientId);
+    } catch (e) {
+      // Already ended by the lawyer — the page simply shows the end.
+      if (!(e instanceof DbError && e.code === 'NOT_LIVE')) return fail(400, { error: e instanceof DbError ? e.key : 'error.generic' });
+    }
+    await signalRoom(room.slug);
+    return { ended: true };
+  }
+};

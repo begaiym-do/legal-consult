@@ -59,5 +59,6 @@
   "consultations.account.title": "Ссылка на вход / регистрацию",
   "consultations.account.note": "Клиент входит в личный кабинет по почте и паролю. Если кабинета ещё нет, он создаст его по второй ссылке.",
   "consultations.message.room": "Здравствуйте! Ваша консультация {date} в {time}.\nСсылка: {url}\nКод: {code}",
-  "consultations.message.account": "Здравствуйте, {name}! Ваш личный кабинет: {loginUrl}\nЕсли вы ещё не зарегистрированы, создайте кабинет: {signupUrl}\nТам ваши консультации, документы и квитанции."
+  "consultations.message.account": "Здравствуйте, {name}! Ваш личный кабинет: {loginUrl}\nЕсли вы ещё не зарегистрированы, создайте кабинет: {signupUrl}\nТам ваши консультации, документы и квитанции.",
+  "consultations.enterRoom": "Войти в комнату"
 }

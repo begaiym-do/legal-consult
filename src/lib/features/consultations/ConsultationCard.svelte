@@ -58,6 +58,7 @@
       <Chip tone={day === 'today' ? 'today' : 'soon'}>{t(day === 'today' ? 'status.today' : 'status.soon')}</Chip>
     </div>
     <div class="actions">
+      <Button variant={day === 'today' ? 'strong' : 'outline'} icon="login" href="/cabinet/consultations/{item.id}/room">{t('consultations.enterRoom')}</Button>
       <Button variant="secondary" icon={copied ? 'check' : 'copy'} onclick={copyLink}>
         {copied ? t('ui.copied') : t('consultations.copyLink')}
       </Button>

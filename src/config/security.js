@@ -21,7 +21,9 @@ export const externalLinks = {
   authenticatorIos: 'https://apps.apple.com/app/google-authenticator/id388497605',
   authenticatorAndroid: 'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2',
   // WhatsApp message with ready text: the number and ?text= are added by server/messaging/wa-link.js
-  whatsapp: 'https://wa.me/'
+  whatsapp: 'https://wa.me/',
+  // Ministry of Justice legal database: «Искать в ЦБД Минюста» and the only allowed host of law cards
+  minjust: 'https://cbd.minjust.gov.kg/'
 };
 
 const o = externalOrigins;
