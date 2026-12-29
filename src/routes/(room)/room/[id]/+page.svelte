@@ -13,7 +13,7 @@
 
 {#if data.entered}
   {#key data.room.slug}
-    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" />
+    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" />
   {/key}
 {:else}
   <SiteHeader variant="minimal" />

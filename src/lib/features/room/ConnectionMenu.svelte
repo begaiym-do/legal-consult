@@ -8,7 +8,10 @@
   import { channelLabel } from './channel-label.js';
   import { roomAction } from './room-action.js';
 
-  /** @type {{ room: any, connection: { main: string | null, backup: string | null }, onchanged: () => void }} */
+  /**
+   * @type {{ room: any, connection: { main: string | null, backup: string | null, backupChannel?: string,
+   *   offerWhatsapp?: boolean }, onchanged: () => void }}
+   */
   let { room, connection, onchanged } = $props();
   const { t } = useI18n();
   let open = $state(false);
@@ -18,13 +21,19 @@
   const current = $derived(room.channel ?? 'video');
   const name = (p) => (p ? t(`consultations.providerName.${p}`) : '');
 
-  const items = $derived([
-    current !== 'video' && { id: 'video', icon: 'video', title: t('room.connection.video.title', { provider: name(connection.main) }), hint: t('room.connection.video.hint') },
-    current !== 'audio' && { id: 'audio', icon: 'mic', title: t('room.channel.audio'), hint: t('room.connection.audio.hint') },
-    current !== 'video_backup' && connection.backup && connection.backup !== connection.main &&
-      { id: 'video_backup', icon: 'swap', title: t('room.channel.video_backup', { provider: name(connection.backup) }), hint: t('room.connection.backup.hint') },
-    current !== 'whatsapp' && { id: 'whatsapp', icon: 'message', title: t('room.connection.whatsapp.title'), hint: t('room.connection.whatsapp.hint') }
-  ].filter(Boolean));
+  // The backup way from Settings → Connection comes first; WhatsApp only if the settings offer it.
+  const items = $derived.by(() => {
+    const all = [
+      { id: 'video', icon: 'video', title: t('room.connection.video.title', { provider: name(connection.main) }), hint: t('room.connection.video.hint') },
+      { id: 'audio', icon: 'mic', title: t('room.channel.audio'), hint: t('room.connection.audio.hint') },
+      connection.backup && connection.backup !== connection.main &&
+        { id: 'video_backup', icon: 'swap', title: t('room.channel.video_backup', { provider: name(connection.backup) }), hint: t('room.connection.backup.hint') },
+      (connection.offerWhatsapp !== false || connection.backupChannel === 'whatsapp') &&
+        { id: 'whatsapp', icon: 'message', title: t('room.connection.whatsapp.title'), hint: t('room.connection.whatsapp.hint') }
+    ].filter((i) => i && i.id !== current);
+    const first = all.filter((i) => i.id === connection.backupChannel);
+    return [...first, ...all.filter((i) => i.id !== connection.backupChannel)];
+  });
 
   async function choose(id) {
     to = id;

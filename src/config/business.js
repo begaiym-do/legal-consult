@@ -63,6 +63,8 @@ export default {
     videoProvider: 'daily',
     backupProvider: 'whereby',
     defaultChannel: 'video',
+    // Запасной способ в меню «Связь»: 'audio' (только звук), 'video_backup' (другой видеосервис) или 'whatsapp'
+    backupChannel: 'audio',
     suggestAudio: true,
     suggestAudioAfterSeconds: 30,
     offerWhatsapp: true

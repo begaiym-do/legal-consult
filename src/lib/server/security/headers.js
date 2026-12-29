@@ -3,7 +3,7 @@ import { externalOrigins, mediaPaths, noStorePaths } from '#config/security.js';
 
 const BLOCKED_EVERYWHERE = ['geolocation=()', 'payment=()', 'usb=()', 'interest-cohort=()'];
 
-/** Permissions-Policy: camera and microphone only on room pages. */
+/** Permissions-Policy: camera, microphone and screen sharing only on room pages. */
 export function permissionsPolicy(pathname) {
   const media = mediaPaths.some((re) => re.test(pathname));
   const allow = media
@@ -12,7 +12,7 @@ export function permissionsPolicy(pathname) {
         .map((u) => `"${u}"`)
         .join(' ')})`
     : '()';
-  return [`camera=${allow}`, `microphone=${allow}`, `display-capture=()`, ...BLOCKED_EVERYWHERE].join(', ');
+  return [`camera=${allow}`, `microphone=${allow}`, `display-capture=${allow}`, ...BLOCKED_EVERYWHERE].join(', ');
 }
 
 /** All security headers for the given pathname. */

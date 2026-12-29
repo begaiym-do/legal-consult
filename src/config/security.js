@@ -7,13 +7,20 @@
  */
 export const externalOrigins = {
   supabase: ['https://*.supabase.co', 'wss://*.supabase.co'],
-  daily: ['https://*.daily.co', 'wss://*.daily.co'],
+  // Daily serves its call program and media signalling from dailywebrtc.net / .com, not only daily.co
+  daily: ['https://*.daily.co', 'wss://*.daily.co', 'https://*.dailywebrtc.net', 'wss://*.dailywebrtc.net', 'https://*.dailywebrtc.com', 'wss://*.dailywebrtc.com'],
   whereby: ['https://*.whereby.com'],
   googleDocs: ['https://docs.google.com'],
   googleFontsCss: ['https://fonts.googleapis.com'],
   googleFontsFiles: ['https://fonts.gstatic.com'],
   // Speech recognition service is chosen in stage 7
   speech: []
+};
+
+/** Server-to-server APIs (never loaded by the browser). Keys are in DAILY_API_KEY / WHEREBY_API_KEY. */
+export const serverApis = {
+  daily: 'https://api.daily.co/v1',
+  whereby: 'https://api.whereby.dev/v1'
 };
 
 /** Links the lawyer opens from the cabinet (not loaded by the site itself, so not in the CSP). */
@@ -50,7 +57,7 @@ export const cspDirectives = {
 };
 
 /** Pages that need camera and microphone (room and speech test). */
-export const mediaPaths = [/^\/room\//, /^\/cabinet\/consultations\/[^/]+\/room/, /^\/dev\/speech-test/];
+export const mediaPaths = [/^\/room\//, /^\/cabinet\/consultations\/[^/]+\/room/, /^\/cabinet\/settings\/connection/, /^\/dev\/speech-test/];
 
 /** Pages with personal data: the browser must not cache them. */
 export const noStorePaths = [/^\/cabinet/, /^\/account/, /^\/pay\//, /^\/room\//];

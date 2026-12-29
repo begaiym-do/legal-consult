@@ -1,7 +1,7 @@
 // Numbers, money, file sizes, payment code and Bishkek time look as in the mockup.
 import { describe, expect, it } from 'vitest';
 import business from '../src/config/business.js';
-import { formatFileSize, formatMoney, formatNumber, formatPaymentCode, formatTime } from '../src/lib/logic/format.js';
+import { formatFileSize, formatMoney, formatNumber, formatPaymentCode, formatTime, localeFor } from '../src/lib/logic/format.js';
 
 describe('format', () => {
   it('separates thousands with a space', () => {
@@ -28,5 +28,14 @@ describe('format', () => {
 
   it('shows time in Bishkek (UTC+6)', () => {
     expect(formatTime(new Date('2026-12-09T09:00:00Z'))).toBe('15:00');
+  });
+});
+
+describe('localeFor', () => {
+  it('uses Russian dates where the browser has no Kyrgyz ones (not English)', () => {
+    expect(localeFor('ky', () => [])).toBe('ru-RU');
+    expect(localeFor('ky', (l) => l)).toBe('ky-KG');
+    expect(localeFor('ru', () => [])).toBe('ru-RU');
+    expect(localeFor('xx')).toBe('ru-RU');
   });
 });

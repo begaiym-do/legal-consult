@@ -7,4 +7,5 @@
 
 <svelte:head><title>{data.room.topic || data.room.clientName}</title></svelte:head>
 
-<RoomPage initial={data.room} stateUrl="/cabinet/consultations/{data.id}/room/state" connection={data.connection} />
+<RoomPage initial={data.room} stateUrl="/cabinet/consultations/{data.id}/room/state"
+  callUrl="/cabinet/consultations/{data.id}/room/call" connection={data.connection} />

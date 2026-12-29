@@ -9,6 +9,7 @@ import { endByClient, markClientWaiting } from '#lib/server/db/room.js';
 import { roomForClient } from '#lib/server/room/client-room.js';
 import { publicState } from '#lib/server/room/public-state.js';
 import { signalRoom } from '#lib/server/room/signal.js';
+import { endCalls } from '#lib/server/video/provider.js';
 import { ipHash } from '#lib/server/security/client-ip.js';
 import { field } from '#lib/server/security/validate.js';
 
@@ -51,6 +52,7 @@ export const actions = {
       // Already ended by the lawyer — the page simply shows the end.
       if (!(e instanceof DbError && e.code === 'NOT_LIVE')) return fail(400, { error: e instanceof DbError ? e.key : 'error.generic' });
     }
+    await endCalls(room.id);
     await signalRoom(room.slug);
     return { ended: true };
   }
