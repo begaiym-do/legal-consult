@@ -2,7 +2,7 @@
 // Daily runs inside our own tiles and buttons, Whereby in a frame, WhatsApp has no call on the site.
 // When the channel changes the page calls connect() again: the old call is left first.
 // The Daily library is loaded only when a call starts.
-import { describeError, watchBlocked } from './call-errors.js';
+import { describeError, describeMediaError, mediaBlocked, watchBlocked } from './call-errors.js';
 
 /** How the network has been since the last good moment (only the lawyer sees the hint). */
 const POOR = ['warning', 'bad'];
@@ -10,6 +10,8 @@ const POOR = ['warning', 'bad'];
 export class VideoCall {
   /** idle · joining · daily · frame · whatsapp · none */
   status = $state('idle');
+  /** Camera or microphone could not start: '' | 'blocked' | 'busy' | 'missing' | 'other' (describeMediaError). */
+  media = $state('');
   /** none: notConnected · failed · notLive */
   reason = $state('');
   /** Why it failed, in the service's words (test call only: a code for the developer). */
@@ -44,6 +46,7 @@ export class VideoCall {
     await this.leave();
     this.status = 'joining';
     this.detail = '';
+    this.media = '';
     let info;
     try {
       const res = await fetch(this.url, { method: 'POST', headers: { accept: 'application/json' } });
@@ -84,6 +87,12 @@ export class VideoCall {
       }
       call.on('network-quality-change', (e) => this.network(e?.networkState));
       call.on('error', (e) => this.fail(e));
+      // the call goes on (the other side is still heard and seen), but say why our camera or mic is missing
+      call.on('camera-error', (e) => {
+        const m = describeMediaError(e);
+        this.media = m.kind;
+        this.detail = m.detail;
+      });
       call.on('left-meeting', () => attempt === this.attempt && this.status === 'daily' && this.fail());
       await call.join({ url: info.url, token: info.token, startVideoOff: this.audioOnly });
       if (attempt !== this.attempt) return;
@@ -125,6 +134,8 @@ export class VideoCall {
     this.mic = local?.tracks?.audio?.state !== 'off' && local?.tracks?.audio?.state !== 'blocked';
     this.camera = !this.audioOnly && Boolean(this.selfVideo);
     this.screen = local?.tracks?.screenVideo?.state === 'playable';
+    // Daily also marks a track «blocked» without a camera-error event in some browsers
+    this.media ||= mediaBlocked(local?.tracks, this.audioOnly);
     const other = Object.values(all).find((p) => p && !p.local);
     this.remote = {
       present: Boolean(other),

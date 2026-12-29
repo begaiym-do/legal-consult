@@ -9,6 +9,7 @@
   import AudioSuggest from './AudioSuggest.svelte';
   import CallControls from './CallControls.svelte';
   import CallNote from './CallNote.svelte';
+  import MediaProblem from '#lib/components/call/MediaProblem.svelte';
   import CallStage from './CallStage.svelte';
   import ConnectionMenu from './ConnectionMenu.svelte';
   import DocumentPanel from './DocumentPanel.svelte';
@@ -55,6 +56,7 @@
     {#if !phone.current}<CallStage {call} {room} {other} {short} />
     {:else if lawyer && call.status === 'whatsapp'}<WhatsAppCard name={other} phone={room.clientWhatsapp} />{/if}
     <CallNote {call} role={room.role} {other} />
+    <MediaProblem kind={call.media} />
     {#if suggest}<AudioSuggest seconds={slowFor} {onchanged} onwait={() => call.waitLonger()} />{/if}
     <div class="desk">
       <CallControls {onend} ontoggle={toggle} connection={connectionMenu} ready={daily} buttons={ownButtons}
