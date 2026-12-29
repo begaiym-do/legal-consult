@@ -144,5 +144,13 @@
   "docs.error.tooMany": "TODO-KY",
   "docs.error.tooOften": "TODO-KY",
   "docs.error.unavailable": "TODO-KY",
-  "db.error.CANNOT_MOVE": "TODO-KY"
+  "db.error.CANNOT_MOVE": "TODO-KY",
+  "call.media.blocked.title": "TODO-KY",
+  "call.media.blocked.text": "TODO-KY",
+  "call.media.busy.title": "TODO-KY",
+  "call.media.busy.text": "TODO-KY",
+  "call.media.missing.title": "TODO-KY",
+  "call.media.missing.text": "TODO-KY",
+  "call.media.other.title": "TODO-KY",
+  "call.media.other.text": "TODO-KY"
 }

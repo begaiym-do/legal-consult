@@ -2,6 +2,7 @@
   // Test call (Settings → Connection): a short call only for the lawyer, through the
   // main service chosen above. Shows the own camera and how the network is; nothing is saved.
   import CallFrame from '#lib/components/call/CallFrame.svelte';
+  import MediaProblem from '#lib/components/call/MediaProblem.svelte';
   import MediaVideo from '#lib/components/call/MediaVideo.svelte';
   import { VideoCall } from '#lib/components/call/call.svelte.js';
   import Button from '#lib/components/ui/Button.svelte';
@@ -50,6 +51,8 @@
     <p class="net" role="status">
       <Icon name="wifi" size={20} />{call?.status === 'daily' ? t(netKey) : t('connection.test.joining')}
     </p>
+    <MediaProblem kind={call?.media ?? ''} />
+    {#if call?.media && call.detail}<p class="code">{t('connection.test.detail', { code: call.detail })}</p>{/if}
   {/if}
   {#snippet actions()}
     <Button variant="strong" full onclick={() => (open = false)}>{t('connection.test.end')}</Button>

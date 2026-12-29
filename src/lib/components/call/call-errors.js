@@ -32,3 +32,30 @@ export function watchBlocked() {
     return [...seen].slice(0, 4).join(', ');
   };
 }
+
+/**
+ * Daily's «camera-error» → what to tell a person: 'blocked' (no permission), 'busy' (another program or tab
+ * uses it), 'missing' (no camera or microphone) or 'other'. The service's own words go to «Код для программиста».
+ * @param {any} e the camera-error event
+ * @returns {{ kind: 'blocked' | 'busy' | 'missing' | 'other', detail: string }}
+ */
+export function describeMediaError(e) {
+  const type = String(e?.error?.type ?? '');
+  const kind = type === 'permissions' ? 'blocked'
+    : type.endsWith('in-use') ? 'busy'
+      : type === 'not-found' ? 'missing' : 'other';
+  const said = describeError(e?.error ?? e?.errorMsg ?? e);
+  return { kind, detail: `media ${type || 'unknown'}${said && said !== type ? ` ${said}` : ''}`.slice(0, 200) };
+}
+
+/**
+ * A local track Daily marks «blocked» → the same kinds as describeMediaError, or ''.
+ * @param {any} tracks participants().local.tracks
+ * @param {boolean} audioOnly the camera is not wanted
+ */
+export function mediaBlocked(tracks, audioOnly) {
+  const parts = audioOnly ? [tracks?.audio] : [tracks?.video, tracks?.audio];
+  const b = parts.find((t) => t?.state === 'blocked')?.blocked;
+  if (!b) return '';
+  return b.byPermissions ? 'blocked' : b.byDeviceInUse ? 'busy' : b.byDeviceMissing ? 'missing' : 'other';
+}
