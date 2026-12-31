@@ -22,7 +22,10 @@
     recipient: '', showBank: true, bankName: '', account: '', bik: '', inn: '', showPhone: false, phoneBank: '', phone: '',
     purpose: t('requisites.purpose.default', { tag: data.tag }), isExample: false
   };
-  const start = data.requisites ? { ...data.requisites, account: groupAccount(data.requisites.account) } : empty;
+  // requisites saved before 2026-12-29 have no purpose yet: start with the default text
+  const start = data.requisites
+    ? { ...data.requisites, account: groupAccount(data.requisites.account), purpose: data.requisites.purpose || empty.purpose }
+    : empty;
   let r = $state(structuredClone(start));
   const payload = $derived(JSON.stringify(r));
   const WHOLE_FORM = ['form', 'ways'];
