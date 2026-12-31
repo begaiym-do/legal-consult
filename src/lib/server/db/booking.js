@@ -12,7 +12,7 @@ export async function canBook(whatsapp) {
 
 /**
  * The unpaid (or «not found») consultation that closes booking: day, full minutes, amount, payment code.
- * @returns {Promise<{ startsAt: string, minutes: number, amount: number, paymentCode: string, status: string } | null>}
+ * @returns {Promise<{ paymentId: string, startsAt: string, minutes: number, amount: number, paymentCode: string, status: string } | null>}
  */
 export async function lockDetails(whatsapp) {
   const db = serverDb();
@@ -20,12 +20,12 @@ export async function lockDetails(whatsapp) {
   if (error) throw new DbError('UNAVAILABLE');
   if (!client) return null;
   const { data, error: e2 } = await db.from('payments')
-    .select('amount, payment_code, status, consultations(starts_at, price_per_minute)')
+    .select('id, amount, payment_code, status, consultations(starts_at, price_per_minute)')
     .eq('client_id', client.id).in('status', ['unpaid', 'pending', 'rejected']).order('created_at').limit(1).maybeSingle();
   if (e2) throw new DbError('UNAVAILABLE');
   if (!data) return null;
   const price = data.consultations?.price_per_minute || business.pricePerMinute;
-  return { startsAt: data.consultations?.starts_at ?? '', minutes: Math.floor(data.amount / price), amount: data.amount, paymentCode: data.payment_code, status: data.status };
+  return { paymentId: data.id, startsAt: data.consultations?.starts_at ?? '', minutes: Math.floor(data.amount / price), amount: data.amount, paymentCode: data.payment_code, status: data.status };
 }
 
 /**

@@ -45,7 +45,7 @@
   .text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
   .label { font-size: var(--fs-small); color: var(--muted); }
   .highlight .label { color: var(--text); font-weight: 600; }
-  .value { font-weight: 600; word-break: break-all; }
+  .value { font-weight: 600; overflow-wrap: anywhere; }
   .l .value { font-size: var(--fs-name); font-weight: 700; }
   .highlight .value { font-size: var(--fs-h2); font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
   .hint { font-size: var(--fs-small); color: var(--muted); }
@@ -53,5 +53,10 @@
     min-height: var(--tap-min); padding: 0 var(--space-3); border-radius: var(--radius-field); border: 1px solid var(--line);
     background: var(--surface); color: var(--text); font-size: var(--fs-note); font-weight: 500;
     display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0;
+  }
+  /* on a phone the copy button is an icon (PayPhone); its name stays for screen readers */
+  @media (max-width: 600px) {
+    button { width: var(--tap-min); padding: 0; justify-content: center; }
+    button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>

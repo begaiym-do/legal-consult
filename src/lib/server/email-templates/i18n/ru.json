@@ -16,5 +16,22 @@
   "mail.reset.validity": "Ссылка действует {hours} час и только один раз.",
   "mail.reset.footer": "Не просили сменить пароль? Просто удалите письмо — пароль останется прежним.",
   "mail.lawyerReset.title": "Новый пароль для кабинета юриста",
-  "mail.lawyerReset.lead": "Вы попросили сменить пароль от кабинета юриста."
+  "mail.lawyerReset.lead": "Вы попросили сменить пароль от кабинета юриста.",
+  "mail.receipt.title": "Оплата {amount} · код {code} · {client}",
+  "mail.receipt.lead": "Клиент загрузил квитанцию об оплате консультации.",
+  "mail.receipt.code": "Код платежа",
+  "mail.receipt.client": "Клиент",
+  "mail.receipt.consultation": "Консультация",
+  "mail.receipt.minutes": "Полных минут",
+  "mail.receipt.minutesValue": "{minutes} × {price}",
+  "mail.receipt.amount": "К оплате / указано клиентом",
+  "mail.receipt.match": "совпадает",
+  "mail.receipt.mismatch": "не совпадает — проверьте",
+  "mail.receipt.date": "Дата перевода",
+  "mail.receipt.comment": "Комментарий клиента",
+  "mail.receipt.noComment": "—",
+  "mail.receipt.attached": "{size} · во вложении",
+  "mail.receipt.confirm": "Подтвердить оплату",
+  "mail.receipt.open": "Открыть в кабинете",
+  "mail.receipt.footer": "Пока оплата не подтверждена, клиент не может записаться на следующую консультацию. После подтверждения запись откроется автоматически."
 }

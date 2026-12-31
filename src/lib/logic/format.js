@@ -77,3 +77,9 @@ export function initials(name) {
 export function formatPhone(phone) {
   return String(phone).replace(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1 $2 $3 $4');
 }
+
+/** «07.12.2026» from «2026-12-07» (transfer date, as in the mockup). */
+export function formatNumericDate(day) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day ?? ''));
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(day ?? '');
+}

@@ -8,11 +8,12 @@
   /**
    * @type {{ label: string, hint: string, name?: string, accept?: string, multiple?: boolean, maxFiles?: number,
    *   files?: Array<{ name: string, size: number, status?: string }>, error?: string, onpick?: (files: File[]) => void,
-   *   onremove?: (index: number) => void }}
+   *   onremove?: (index: number) => void, phoneButtons?: { camera: string, gallery: string } }}
+   * phoneButtons: on a phone, two buttons (camera and gallery) instead of the drop zone (PayPhone).
    */
   let {
     label, hint, name, accept = 'image/jpeg,image/png,application/pdf', multiple = false, maxFiles = 1,
-    files = [], error, onpick, onremove
+    files = [], error, onpick, onremove, phoneButtons
   } = $props();
 
   const id = $props.id();
@@ -38,6 +39,14 @@
       <span class="hint">{hint}</span>
     </label>
     <input {id} {name} {accept} {multiple} type="file" class="visually-hidden" aria-labelledby="{id}-label" onchange={(e) => pick(e.currentTarget.files)} />
+    {#if phoneButtons}
+      <div class="phone">
+        <label for="{id}-camera" class="pick"><Icon name="camera" size={24} /><span>{phoneButtons.camera}</span></label>
+        <label for="{id}-gallery" class="pick"><Icon name="image" size={24} /><span>{phoneButtons.gallery}</span></label>
+      </div>
+      <input id="{id}-camera" accept="image/jpeg,image/png" capture="environment" type="file" class="visually-hidden" onchange={(e) => pick(e.currentTarget.files)} />
+      <input id="{id}-gallery" {accept} type="file" class="visually-hidden" onchange={(e) => pick(e.currentTarget.files)} />
+    {/if}
   {/if}
   {#if error}<span class="error" role="alert">{error}</span>{/if}
   {#each files as file, i (file.name + i)}
@@ -60,6 +69,15 @@
   .zone {
     display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: 28px 20px; border-radius: var(--radius-card-s);
     border: 2px dashed var(--upload-line); background: var(--field); text-align: center; cursor: pointer;
+  }
+  .phone { display: none; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .pick {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); min-height: 88px; padding: var(--space-3);
+    border-radius: var(--radius-card-s); border: 2px dashed var(--upload-line); background: var(--field); font-weight: 600; text-align: center; cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .phone { display: grid; }
+    .upload:has(.phone) .zone { display: none; }
   }
   .zone.over { border-color: var(--accent); background: var(--accent-soft); }
   .zone.invalid { border-color: var(--danger); }

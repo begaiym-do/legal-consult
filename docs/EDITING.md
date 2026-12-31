@@ -24,11 +24,12 @@
 | Название сайта, WhatsApp, почту, меню, ссылки подвала | `src/config/site.js` | `whatsapp: '+996555123456',` |
 | Тексты входа, регистрации и «Забыли пароль» у клиента | `src/lib/features/auth/i18n/ru.json` | `"auth.login.title": "…"` |
 | Тексты входа юриста, кода из Google Authenticator и Настройки → Безопасность | `src/lib/features/lawyer-auth/i18n/ru.json` | `"lawyer.login.title": "Вход в кабинет"` |
-| Тексты писем (код, ссылка для нового пароля) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
+| Тексты писем (код, ссылка для нового пароля, квитанция юристу) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
 | Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
 | Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp (в том числе о переносе и отмене) | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"`, `"consultations.message.cancel": …` |
 | Экран «Консультация отменена» по ссылке клиента | `src/lib/features/room/i18n/ru.json` | `"room.cancelled.title": "Консультация отменена"` |
 | Настройки → Реквизиты: подписи полей, предупреждение перед сменой, история | `src/lib/features/payment-details/i18n/ru.json` | `"requisites.change.title": "Сменить реквизиты?"` |
+| Страница оплаты и «Квитанция отправлена» | `src/lib/features/payment/i18n/ru.json` | `"pay.send": "Отправить квитанцию адвокату"` |
 | Страница записи и экран «Вы записаны» | `src/lib/features/booking/i18n/ru.json` | `"book.done.title": "Вы записаны на консультацию"` |
 | Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
 | Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |
@@ -38,6 +39,7 @@
 | Тексты блока «Новые заявки» в кабинете | `src/lib/ai-features/request-triage/i18n/ru.json` | `"triage.title": "Новые заявки"` |
 | Тексты загрузки документов (ошибки, подсказки) | `src/lib/i18n/common.ru.json`, ключи `docs.…` | `"docs.title": "Загрузите фото документов заранее"` |
 | Сколько файлов можно загрузить и какого размера; длина рассказа клиента | `src/config/business.js` | `documentsMaxFiles: 10,` · `documentMaxMb: 10,` · `storyMaxLength: 3000,` |
+| Квитанция: размер файла, длина комментария, самая большая сумма | `src/config/business.js` | `receiptMaxMb: 10,` · `receiptCommentMaxLength: 300,` · `transferMaxAmount: 1000000,` |
 | Тексты комнаты консультации (ожидание, таймер, «Закон», «Связь», «Консультация завершена») | `src/lib/features/room/i18n/ru.json` | `"room.wait.title": "Юрист скоро подключится"` |
 | Как проводим консультацию по умолчанию; основной и запасной видеосервис | `src/config/business.js`, раздел `connection` | `defaultChannel: 'video',` · `videoProvider: 'daily',` (можно `'daily'` или `'whereby'`) · `backupChannel: 'audio',`. Это только первые значения: дальше юрист меняет их в кабинете, Настройки → Связь |
 | Тексты Настройки → Связь и «Пробного звонка» | `src/lib/features/connection/i18n/ru.json` | `"connection.main.title": "Основной способ"` |

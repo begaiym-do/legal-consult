@@ -1,10 +1,11 @@
 <script>
   // Booking closed until the last consultation is paid (BookLocked): amount and payment code, when known.
+  import Button from '#lib/components/ui/Button.svelte';
   import Notice from '#lib/components/ui/Notice.svelte';
   import { formatDate, formatMoney, formatPaymentCode } from '#lib/logic/format.js';
   import { useI18n } from '#lib/i18n/context.js';
 
-  /** @type {{ locked: { startsAt?: string, minutes?: number, amount?: number, paymentCode?: string, status?: string } }} */
+  /** @type {{ locked: { paymentId?: string, startsAt?: string, minutes?: number, amount?: number, paymentCode?: string, status?: string } }} */
   let { locked } = $props();
   const { t, lang } = useI18n();
   const known = $derived(Boolean(locked.amount && locked.paymentCode));
@@ -20,7 +21,9 @@
       <div><span class="label">{t('book.locked.amount')}</span><span class="value">{formatMoney(locked.amount)}</span></div>
       <div><span class="label">{t('book.locked.code')}</span><span class="value code">{formatPaymentCode(locked.paymentCode)}</span></div>
     </div>
-    {#if locked.status !== 'pending'}<p class="hint">{t('book.locked.payLater')}</p>{/if}
+    {#if locked.status !== 'pending' && locked.paymentId}
+      <div><Button variant="primary" size="l" href="/pay/{locked.paymentId}">{t('book.locked.pay')}</Button></div>
+    {/if}
   {:else}
     <p>{t('book.locked.textShort')}</p>
   {/if}
