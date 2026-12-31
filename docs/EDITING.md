@@ -28,6 +28,7 @@
 | Тексты входа в комнату по коду | `src/lib/features/room/i18n/ru.json` | `"room.code.title": "…"` |
 | Кабинет: консультации, форма «Новая консультация», сообщения клиенту в WhatsApp (в том числе о переносе и отмене) | `src/lib/features/consultations/i18n/ru.json` | `"consultations.message.room": "Здравствуйте! …"`, `"consultations.message.cancel": …` |
 | Экран «Консультация отменена» по ссылке клиента | `src/lib/features/room/i18n/ru.json` | `"room.cancelled.title": "Консультация отменена"` |
+| Настройки → Реквизиты: подписи полей, предупреждение перед сменой, история | `src/lib/features/payment-details/i18n/ru.json` | `"requisites.change.title": "Сменить реквизиты?"` |
 | Страница записи и экран «Вы записаны» | `src/lib/features/booking/i18n/ru.json` | `"book.done.title": "Вы записаны на консультацию"` |
 | Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
 | Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |
@@ -42,6 +43,7 @@
 | Тексты Настройки → Связь и «Пробного звонка» | `src/lib/features/connection/i18n/ru.json` | `"connection.main.title": "Основной способ"` |
 | Имя юриста (шапка кабинета, вход в комнату) | `src/config/site.js` | `lawyerName: { ru: 'Нурбек Токтакунов', … }` |
 | Контакт администратора для «Потеряли телефон?» | `src/config/site.js` | `adminContact: 'Имя, +996…',`. Пока пусто — на экране «контакт уточняется» |
+| Метка кода платежа в «Назначении перевода» | `src/config/site.js` | `paymentCodeTag: '[код платежа]',` — если поменять, впишите новую метку и в Настройки → Реквизиты |
 | Включить или выключить регистрацию, кыргызский язык, «Я не робот» | `src/config/features.js` | `signup: true,` |
 | Цвета, шрифты, скругления | `src/styles/tokens.css`. Цвета разложены по палитрам: `--bk-…` — сайт клиента, `--dark-…` — тёмная тема комнаты, `--cab-…` — кабинет юриста, `--ai-…` — фиолетовые метки ИИ. Поменяли цвет — он меняется везде. Как выглядит всё вместе — витрина `/dev/components` в предпросмотре Vercel | `--bk-accent: #2D6A52;` |
 | Простую страницу («О юристе», «Вопросы и ответы», «Контакты») | `content/pages/ru/<адрес>.md` | см. ниже |
