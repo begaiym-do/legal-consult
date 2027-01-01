@@ -3,29 +3,19 @@
 import { z } from 'zod';
 import business from '#config/business.js';
 import { siteDay } from '#lib/logic/site-time.js';
-import { openToken, sealToken } from '../auth/tokens.js';
+import * as direct from '../files/direct-upload.js';
 import { safeName } from '../files/upload-form.js';
 
 const UPLOAD_PURPOSE = 'receipt-upload';
-// The storage keeps a one-time upload link for two hours
-const UPLOAD_SECONDS = 2 * 3600;
 
 /** A sealed note «this upload belongs to this payment», so the browser cannot point at another file. */
-export const sealUpload = (paymentId, name) => sealToken(UPLOAD_PURPOSE, { p: paymentId, n: name }, UPLOAD_SECONDS);
+export const sealUpload = (paymentId, name) => direct.sealUpload(UPLOAD_PURPOSE, paymentId, name);
 
 /** @returns {string | null} the upload name, when the note is genuine and for this payment */
-export function openUpload(token, paymentId) {
-  const data = openToken(UPLOAD_PURPOSE, token);
-  return data && data.p === paymentId && typeof data.n === 'string' ? data.n : null;
-}
+export const openUpload = (token, paymentId) => direct.openUpload(UPLOAD_PURPOSE, token, paymentId);
 
 /** Before the upload link: the file the browser is about to send must fit. */
-export function checkFileInfo(size, type) {
-  if (!(Number(size) > 0)) return 'empty';
-  if (Number(size) > business.receiptMaxMb * 1024 * 1024) return 'tooBig';
-  if (!['image/jpeg', 'image/png', 'application/pdf'].includes(String(type))) return 'type';
-  return null;
-}
+export const checkFileInfo = (size, type) => direct.checkFileInfo(size, type, business.receiptMaxMb);
 
 const schema = (consultationDay, today) => z.object({
   upload: z.string().min(1, 'file'),

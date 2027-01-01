@@ -2,8 +2,7 @@
 // mark the payment «on check», then the letter with the receipt to the lawyer. The letter may fail: the
 // receipt is kept anyway and the lawyer sees it in Платежи.
 import business from '#config/business.js';
-import { cleanFile } from '../files/clean.js';
-import { sniffType } from '../files/sniff.js';
+import { checkIncoming } from '../files/direct-upload.js';
 import { sendMail } from '../email.js';
 import { clientContact, lawyerEmail, readIncoming, removeIncoming, submitReceipt } from '../db/client-payments.js';
 import { buildReceiptLetter } from './receipt-letter.js';
@@ -23,16 +22,9 @@ export async function sendReceipt({ payment, clientId, form, origin }) {
   const name = openUpload(parsed.data.upload, payment.id);
   if (!name) return { ok: false, field: 'file' };
   const raw = await readIncoming(payment.id, name).catch(() => null);
-  if (!raw?.length) return { ok: false, field: 'file' };
-  if (raw.length > business.receiptMaxMb * 1024 * 1024) return { ok: false, field: 'tooBig' };
-  const type = sniffType(raw);
-  if (!type) return { ok: false, field: 'type' };
-  let bytes;
-  try {
-    bytes = await cleanFile(raw, type);
-  } catch {
-    return { ok: false, field: 'broken' };
-  }
+  const file = await checkIncoming(raw, business.receiptMaxMb);
+  if (!file.ok) return { ok: false, field: file.error === 'empty' ? 'file' : file.error };
+  const { bytes, type } = file;
   try {
     await submitReceipt({ payment, clientId, bytes, type, fileName: parsed.data.fileName, ...parsed.data });
   } catch (e) {

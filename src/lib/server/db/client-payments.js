@@ -2,6 +2,7 @@
 // client_id of the session. The receipt goes straight from the browser to the private «receipts» bucket by a
 // one-time upload link (a site function takes at most 4.5 MB), then the server checks it and keeps a clean copy.
 import { randomUUID } from 'node:crypto';
+import { readIncoming as readIncomingFile, removeIncoming as removeIncomingFile, uploadLink } from '../files/direct-upload.js';
 import { fromRow } from '#lib/logic/requisites.js';
 import { EXTENSIONS } from '../files/sniff.js';
 import { rpc, serverDb } from './connection.js';
@@ -12,8 +13,6 @@ const FIELDS = 'id, amount, payment_code, status, transfer_amount, transfer_date
   + 'receipt_file_name, receipt_size_bytes, reject_reason, reject_note, '
   + 'consultation:consultations (id, starts_at, billed_minutes, price_per_minute, topic, doc_url)';
 
-/** A raw upload waits here until the server has checked it. */
-export const incomingPath = (paymentId, name) => `${paymentId}/incoming-${name}`;
 
 /**
  * One payment of this client, or null.
@@ -43,23 +42,9 @@ export async function currentRequisites() {
 }
 
 /** A one-time link for the browser to upload the receipt; valid for two hours (Supabase). */
-export async function receiptUploadLink(paymentId) {
-  const name = randomUUID();
-  const { data, error } = await serverDb().storage.from(BUCKET).createSignedUploadUrl(incomingPath(paymentId, name));
-  if (error || !data) throw new DbError('UNAVAILABLE');
-  return { name, url: data.signedUrl };
-}
-
-/** The raw upload, or null when there is none (never uploaded, or already taken). */
-export async function readIncoming(paymentId, name) {
-  const { data, error } = await serverDb().storage.from(BUCKET).download(incomingPath(paymentId, name));
-  if (error || !data) return null;
-  return new Uint8Array(await data.arrayBuffer());
-}
-
-export async function removeIncoming(paymentId, name) {
-  await serverDb().storage.from(BUCKET).remove([incomingPath(paymentId, name)]);
-}
+export const receiptUploadLink = (paymentId) => uploadLink(BUCKET, paymentId);
+export const readIncoming = (paymentId, name) => readIncomingFile(BUCKET, paymentId, name);
+export const removeIncoming = (paymentId, name) => removeIncomingFile(BUCKET, paymentId, name);
 
 /**
  * Keeps the clean receipt and marks the payment «on check». A replaced receipt (after «not found») is removed.
