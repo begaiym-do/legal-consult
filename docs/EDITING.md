@@ -30,6 +30,7 @@
 | Экран «Консультация отменена» по ссылке клиента | `src/lib/features/room/i18n/ru.json` | `"room.cancelled.title": "Консультация отменена"` |
 | Настройки → Реквизиты: подписи полей, предупреждение перед сменой, история | `src/lib/features/payment-details/i18n/ru.json` | `"requisites.change.title": "Сменить реквизиты?"` |
 | Страница оплаты и «Квитанция отправлена» | `src/lib/features/payment/i18n/ru.json` | `"pay.send": "Отправить квитанцию адвокату"` |
+| Кабинет → «Платежи» и готовые сообщения клиенту (напоминание, «Платёж не найден», «Оплата подтверждена») | `src/lib/features/payments/i18n/ru.json` | `"payments.message.remind": "Здравствуйте, {name}! …"` |
 | Страница записи и экран «Вы записаны» | `src/lib/features/booking/i18n/ru.json` | `"book.done.title": "Вы записаны на консультацию"` |
 | Настройки → Расписание (тексты) | `src/lib/features/schedule/i18n/ru.json` | `"schedule.save": "Сохранить расписание"` |
 | Названия дней недели (Пн, Понедельник…) | `src/lib/i18n/common.ru.json` | `"weekday.short.1": "Пн"` |
@@ -40,6 +41,7 @@
 | Тексты загрузки документов (ошибки, подсказки) | `src/lib/i18n/common.ru.json`, ключи `docs.…` | `"docs.title": "Загрузите фото документов заранее"` |
 | Сколько файлов можно загрузить и какого размера; длина рассказа клиента | `src/config/business.js` | `documentsMaxFiles: 10,` · `documentMaxMb: 10,` · `storyMaxLength: 3000,` |
 | Квитанция: размер файла, длина комментария, самая большая сумма | `src/config/business.js` | `receiptMaxMb: 10,` · `receiptCommentMaxLength: 300,` · `transferMaxAmount: 1000000,` |
+| Самое длинное сообщение клиенту из «Платежей» | `src/config/business.js` | `paymentMessageMaxLength: 500,` |
 | Тексты комнаты консультации (ожидание, таймер, «Закон», «Связь», «Консультация завершена») | `src/lib/features/room/i18n/ru.json` | `"room.wait.title": "Юрист скоро подключится"` |
 | Как проводим консультацию по умолчанию; основной и запасной видеосервис | `src/config/business.js`, раздел `connection` | `defaultChannel: 'video',` · `videoProvider: 'daily',` (можно `'daily'` или `'whereby'`) · `backupChannel: 'audio',`. Это только первые значения: дальше юрист меняет их в кабинете, Настройки → Связь |
 | Тексты Настройки → Связь и «Пробного звонка» | `src/lib/features/connection/i18n/ru.json` | `"connection.main.title": "Основной способ"` |

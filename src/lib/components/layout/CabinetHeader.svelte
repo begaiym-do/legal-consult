@@ -1,6 +1,6 @@
 <script>
   // Lawyer cabinet header: logo, sections, lawyer name, log out, language.
-  // The unconfirmed-payments count comes from the page (stage 7); 0 hides the badge.
+  // The count of receipts waiting for the lawyer comes from the cabinet layout; 0 hides the badge.
   import { page } from '$app/state';
   import { useI18n } from '#lib/i18n/context.js';
   import Brand from './Brand.svelte';

@@ -25,6 +25,8 @@ export default {
   receiptMaxMb: 10,
   receiptCommentMaxLength: 300,
   transferMaxAmount: 1000000,
+  // Платежи: самое длинное сообщение клиенту в WhatsApp (напоминание, «Платёж не найден»)
+  paymentMessageMaxLength: 500,
   // Код из письма при входе клиента
   emailCodeDigits: 6,
   emailCodeMinutes: 10,

@@ -46,6 +46,11 @@ export function formatTime(date, lang = 'ru') {
   return new Intl.DateTimeFormat(localeFor(lang), { hour: '2-digit', minute: '2-digit', timeZone: business.timeZone }).format(date);
 }
 
+/** «7 дек» in Bishkek (short lists: Payments). */
+export function formatShortDate(date, lang = 'ru') {
+  return new Intl.DateTimeFormat(localeFor(lang), { day: 'numeric', month: 'short', timeZone: business.timeZone }).format(date).replace(/\.$/, '');
+}
+
 /** Calendar day in Bishkek as «2026-12-21» — to compare days. */
 function dayKey(date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: business.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
