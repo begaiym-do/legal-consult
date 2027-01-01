@@ -23,7 +23,7 @@
   /**
    * @type {{ room: any, call: import('#lib/components/call/call.svelte.js').VideoCall, now: number, connection?: any,
    *   onchanged: () => void, onend: () => void, videoExtra?: import('svelte').Snippet<[any, any, () => void]>,
-   *   panels?: Array<{ id: string, label: string, ai?: boolean, first?: boolean, content: import('svelte').Snippet<[any, any, () => void]> }>,
+   *   panels?: Array<{ id: string, label: string, ai?: boolean, first?: boolean, content: import('svelte').Snippet<[any, any, () => void, (tab: string) => void]> }>,
    *   lawExtra?: import('svelte').Snippet<[any, () => void]> }}
    * lawExtra(room, onchanged): a block above the law links (stage 8c: the AI law search)
    */
@@ -45,6 +45,9 @@
     lawyer && connection?.suggestAudio && daily && !call.audioOnly && slowFor >= (connection?.suggestAfterSeconds ?? 30)
   );
   const toggle = (what) => call.toggle(what);
+  // a panel may open another tab (stage 12: 'Copy to document' opens the document)
+  /** @param {string} id */
+  const show = (id) => (tab = id);
   const panelTabs = $derived([
     ...before.map((p) => ({ id: p.id, label: p.label, ai: p.ai })),
     { id: 'doc', label: t('room.tabs.doc') },
@@ -65,7 +68,7 @@
 {#if call.remote.audio}<RemoteAudio track={call.remote.audio} />{/if}
 
 {#snippet extra(p)}
-  <div class="col extra" class:active={tab === p.id} id="room-tab-{p.id}-panel">{@render p.content(room, call, onchanged)}</div>
+  <div class="col extra" class:active={tab === p.id} id="room-tab-{p.id}-panel">{@render p.content(room, call, onchanged, show)}</div>
 {/snippet}
 
 <div class="screen" class:tabbed>

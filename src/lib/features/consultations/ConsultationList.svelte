@@ -4,8 +4,8 @@
   import ConsultationCard from './ConsultationCard.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
-  /** @type {{ upcoming: any[], past: any[], origin: string, pastExtra?: import('svelte').Snippet<[any]> }} */
-  let { upcoming, past, origin, pastExtra } = $props();
+  /** @type {{ upcoming: any[], past: any[], origin: string, pastExtra?: import('svelte').Snippet<[any]>, upcomingExtra?: import('svelte').Snippet<[any]> }} */
+  let { upcoming, past, origin, pastExtra, upcomingExtra } = $props();
   const { t } = useI18n();
 </script>
 
@@ -13,7 +13,7 @@
   <section aria-labelledby="up-title">
     <div class="title"><h2 id="up-title">{t('consultations.upcoming')}</h2>{#if upcoming.length}<span class="count">{upcoming.length}</span>{/if}</div>
     {#if upcoming.length}
-      <div class="items">{#each upcoming as item (item.id)}<ConsultationCard {item} {origin} />{/each}</div>
+      <div class="items">{#each upcoming as item (item.id)}<ConsultationCard {item} {origin} extra={upcomingExtra} />{/each}</div>
     {:else}
       <EmptyState title={t('consultations.empty.title')} text={t('consultations.empty.text')} />
     {/if}

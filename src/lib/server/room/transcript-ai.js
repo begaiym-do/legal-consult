@@ -45,6 +45,9 @@ export async function roomAi(offered, deps = {}) {
   const { featureSettings } = await import('../ai/settings.js');
   const read = deps.read ?? featureSettings;
   const on = (id) => read(id).then((s) => s.enabled).catch(() => false);
-  const [notes, captions, laws] = await Promise.all([offered && on('live-notes'), offered && on('live-captions'), on('law-hints')]);
-  return { notes: Boolean(notes), captions: Boolean(captions), laws: Boolean(laws) };
+  const [notes, captions, laws, assistant] = await Promise.all([
+    offered && on('live-notes'), offered && on('live-captions'), on('law-hints'), on('lawyer-assistant')
+  ]);
+  // slots: the features the page may put into its slots (stage 12: the «Помощник» tab)
+  return { notes: Boolean(notes), captions: Boolean(captions), laws: Boolean(laws), slots: assistant ? ['lawyer-assistant'] : [] };
 }
