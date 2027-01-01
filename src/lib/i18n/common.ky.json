@@ -157,5 +157,6 @@
   "db.error.NO_CONSENT": "TODO-KY",
   "db.error.TRANSCRIPTION_OFF": "TODO-KY",
   "db.error.BAD_STATE": "TODO-KY",
-  "db.error.SPEECH_FAILED": "TODO-KY"
+  "db.error.SPEECH_FAILED": "TODO-KY",
+  "db.error.NOT_ENDED": "TODO-KY"
 }

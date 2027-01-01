@@ -16,6 +16,7 @@ import { switchTranscription } from '#lib/server/room/transcription.js';
 import { field } from '#lib/server/security/validate.js';
 import { CHANNELS, chooseChannel, providerFor } from '#lib/server/video/choose-provider.js';
 import { endCalls } from '#lib/server/video/provider.js';
+import { queueSummary } from '#lib/server/summary/prepare.js';
 
 const ID = /^[0-9a-f-]{36}$/;
 
@@ -77,11 +78,14 @@ export const actions = {
   },
 
   end: async (event) => {
+    let summary = false;
     const result = await change(event, async (sb, room) => {
       await db.endByLawyer(sb, room.id);
       await endCalls(room.id);
+      // stage 9: the summary job; with it the lawyer goes straight to «Итоги консультации» (sketch A)
+      summary = await queueSummary(room.id);
     });
-    if ('ok' in result) redirect(303, '/cabinet');
+    if ('ok' in result) redirect(303, summary ? `/cabinet/consultations/${event.params.id}/summary` : '/cabinet');
     return result;
   },
 

@@ -19,11 +19,11 @@
   /**
    * @type {{ initial: any, stateUrl: string, callUrl: string, connection?: any,
    *   waitingExtra?: import('svelte').Snippet<[any, () => void]>, videoExtra?: import('svelte').Snippet<[any, any, () => void]>,
-   *   panels?: any[], lawExtra?: import('svelte').Snippet<[any, () => void]> }}
+   *   panels?: any[], lawExtra?: import('svelte').Snippet<[any, () => void]>, endAi?: string[] }}
    * waitingExtra(room, refresh), videoExtra(room, call, refresh), panels (tabs, see RoomScreen): blocks of other
    * features (stage 8: transcription, subtitles)
    */
-  let { initial, stateUrl, callUrl, connection = null, waitingExtra, videoExtra, panels = [], lawExtra } = $props();
+  let { initial, stateUrl, callUrl, connection = null, waitingExtra, videoExtra, panels = [], lawExtra, endAi = [] } = $props();
   const { t } = useI18n();
   // svelte-ignore state_referenced_locally
   const live = new RoomLive(initial, stateUrl);
@@ -75,7 +75,7 @@
   {#if !lawyer}<SwitchNotice {room} now={now.value} />{/if}
 {:else if room.status === 'ended'}
   <SiteHeader variant="minimal" />
-  <main class="center"><EndScreen {room} /></main>
+  <main class="center"><EndScreen {room} ai={endAi} /></main>
 {:else if lawyer}
   <RoomHeader {room} now={now.value} />
   <main class="center">

@@ -2,13 +2,15 @@
   // "Consultation ended" (End): the document card, length and the lawyer, link to the client's cabinet.
   import Button from '#lib/components/ui/Button.svelte';
   import Icon from '#lib/components/ui/Icon.svelte';
+  import Slot from '#lib/slots/Slot.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
-  /** @type {{ room: any }} */
-  let { room } = $props();
+  /** @type {{ room: any, ai?: string[] }} ai: AI features the server allowed for the end screen */
+  let { room, ai = [] } = $props();
   const { t, tp } = useI18n();
 </script>
 
+{#snippet plain()}
 <section class="end">
   <span class="badge"><Icon name="check" size={32} /></span>
   <h1>{t('room.done.title')}</h1>
@@ -29,6 +31,10 @@
   </div>
   <a class="account" href="/account">{t('book.done.toAccount')}</a>
 </section>
+{/snippet}
+
+<!-- stage 9: with the summary feature the slot shows AI page 4; otherwise (and until it loads) the usual end -->
+<Slot name="room.end" enabled={ai} props={{ room, fallback: plain }}>{@render plain()}</Slot>
 
 <style>
   .end { width: min(100%, 640px); margin: 0 auto; padding: var(--space-7) var(--space-4); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }

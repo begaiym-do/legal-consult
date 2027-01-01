@@ -14,6 +14,7 @@ import { roomForClient } from '#lib/server/room/client-room.js';
 import { publicState } from '#lib/server/room/public-state.js';
 import { signalRoom } from '#lib/server/room/signal.js';
 import { endCalls } from '#lib/server/video/provider.js';
+import { endScreenAi, queueSummary } from '#lib/server/summary/prepare.js';
 import { ipHash } from '#lib/server/security/client-ip.js';
 import { field } from '#lib/server/security/validate.js';
 
@@ -38,7 +39,9 @@ export async function load({ params, locals }) {
     }
     return {
       entered: true, room: publicState(room, 'client', locals.lang), consent: transcriptConsentText(room, locals.lang),
-      ai: await roomAi(room.transcriptionStart !== 'none')
+      ai: await roomAi(room.transcriptionStart !== 'none'),
+      // stage 9: the end screen with the summary (the feature is on, or a summary was already sent)
+      endAi: await endScreenAi(room, /** @type {{ clientId: string }} */ (locals.client).clientId)
     };
   }
   const consultation = await roomPreview(params.id);
@@ -103,6 +106,8 @@ export const actions = {
       if (!(e instanceof DbError && e.code === 'NOT_LIVE')) return fail(400, { error: e instanceof DbError ? e.key : 'error.generic' });
     }
     await endCalls(room.id);
+    // stage 9: a job for the summary (only if the feature is on)
+    await queueSummary(room.id);
     await signalRoom(room.slug);
     return { ended: true };
   }

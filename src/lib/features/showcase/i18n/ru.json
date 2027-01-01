@@ -75,5 +75,6 @@
   "showcase.main": "Основная часть",
   "showcase.aside": "Боковая панель",
   "showcase.initials": "НТ",
-  "showcase.contactsEmpty": "Контакты пока не указаны в config/site.js — блок ничего не показывает."
+  "showcase.contactsEmpty": "Контакты пока не указаны в config/site.js — блок ничего не показывает.",
+  "showcase.documentText": "Руководителю [название организации]\nот Айгуль С.\n\nПрошу в течение [срок] выплатить задолженность."
 }

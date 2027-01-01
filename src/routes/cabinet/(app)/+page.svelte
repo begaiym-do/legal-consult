@@ -39,7 +39,11 @@
       <NewConsultationForm settingsNote={settingsNote(data.settings, t)} form={form?.action === 'create' && !form?.dialog ? form : null} />
     </div>
     <div class="list">
-      <ConsultationList upcoming={data.upcoming} past={data.past} origin={data.origin} />
+      <ConsultationList upcoming={data.upcoming} past={data.past} origin={data.origin}>
+        {#snippet pastExtra(item)}
+          <Slot name="cabinet.consultation.after" enabled={data.ai} props={{ item, data: data.pastSlot }} />
+        {/snippet}
+      </ConsultationList>
     </div>
   </div>
 </div>

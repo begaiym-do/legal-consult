@@ -39,7 +39,7 @@ export function anthropicProvider(apiKey) {
           messages,
           ...(tools ? { tools } : {}),
           output_config: { format: zodOutputFormat(req.schema), effort: aiConfig.effort }
-        });
+        }, req.timeoutMs ? { timeout: req.timeoutMs } : undefined);
         total.input += res.usage.input_tokens;
         total.output += res.usage.output_tokens;
         total.searches += res.usage.server_tool_use?.web_search_requests ?? 0;

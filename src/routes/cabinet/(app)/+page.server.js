@@ -29,7 +29,9 @@ export async function load({ locals, url }) {
   return {
     ...list, settings, loadError, summary: consultationSummary(list.upcoming), origin: url.origin, ai,
     // Streamed: the list shows at once, the AI block comes when ready.
-    requestsSlot: slotData('cabinet.requests', ai, { supabase: locals.supabase, lawyer: locals.lawyer })
+    requestsSlot: slotData('cabinet.requests', ai, { supabase: locals.supabase, lawyer: locals.lawyer }),
+    // stage 9: the summary status of past consultations (streamed too)
+    pastSlot: slotData('cabinet.consultation.after', ai, { slot: 'cabinet.consultation.after', supabase: locals.supabase, ids: list.past.map((c) => c.id) })
   };
 }
 

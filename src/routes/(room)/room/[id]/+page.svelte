@@ -26,7 +26,7 @@
 
 {#if data.entered}
   {#key data.room.slug}
-    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" {panels}>
+    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" {panels} endAi={data.endAi}>
       {#snippet waitingExtra(room, onchanged)}
         {#if room.transcriptionStart !== 'none'}
           <TranscriptConsent consent={data.consent} agreed={room.transcriptConsent} {onchanged} />

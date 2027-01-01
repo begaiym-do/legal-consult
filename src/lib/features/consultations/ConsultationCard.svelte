@@ -11,9 +11,11 @@
 
   /**
    * @type {{ item: { id: string, startsAt: string, minutes: number, topic: string, status: string, slug: string,
-   *   docUrl: string | null, bookedBy: string, client: { name: string } }, origin: string, past?: boolean }}
+   *   docUrl: string | null, bookedBy: string, client: { name: string } }, origin: string, past?: boolean,
+   *   extra?: import('svelte').Snippet<[any]> }}
+   * extra(item): more for a past consultation (stage 9: the summary status and 'Results')
    */
-  let { item, origin, past = false } = $props();
+  let { item, origin, past = false, extra } = $props();
   const { t, lang } = useI18n();
   let copied = $state(false);
   let moving = $state(false);
@@ -45,6 +47,7 @@
       <span class="name">{item.client.name}{#if item.topic}{' · '}{item.topic}{/if}</span>
     </div>
     <Chip tone="done">{t('status.done')}</Chip>
+    {@render extra?.(item)}
     {#if item.docUrl}
       <Button variant="secondary" icon="file" href={item.docUrl} target="_blank" rel="noopener noreferrer">{t('consultations.openDoc')}</Button>
     {/if}

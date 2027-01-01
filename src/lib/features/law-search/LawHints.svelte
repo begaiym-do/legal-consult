@@ -3,6 +3,7 @@
   // cbd.minjust.gov.kg, each card with a link. 'To document' adds the link to the client's law block (addLaw);
   // the text of the article is never inserted. AI off or no answer: words to search by hand and the Minjust site.
   import { deserialize } from '$app/forms';
+  import AiUnavailable from '#lib/components/shared/AiUnavailable.svelte';
   import AiBadge from '#lib/components/ui/AiBadge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
   import Notice from '#lib/components/ui/Notice.svelte';
@@ -71,9 +72,7 @@
     <div class="send"><Button variant="strong" type="submit" icon="search" disabled={busy || !query.trim()}>{t(busy ? 'lawSearch.searching' : 'lawSearch.submit')}</Button></div>
   </form>
 
-  {#if off}
-    <Notice tone="warn">{t('lawSearch.off')}</Notice>
-  {/if}
+  {#if off}<AiUnavailable />{/if}
   {#if hints}
     {#each hints.cards as card (card.url)}
       <article class="hint">

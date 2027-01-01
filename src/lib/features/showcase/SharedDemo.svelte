@@ -10,6 +10,7 @@
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
   import Countdown from '#lib/components/shared/Countdown.svelte';
   import TimePicker from '#lib/components/shared/TimePicker.svelte';
+  import DocumentText from '#lib/components/shared/DocumentText.svelte';
   import Button from '#lib/components/ui/Button.svelte';
   import { useI18n } from '#lib/i18n/context.js';
   import Section from './Section.svelte';
@@ -47,6 +48,7 @@
   <form onsubmit={(e) => e.preventDefault()}>
     <TimePicker days={demoDays} />
   </form>
+  <DocumentText text={t('showcase.documentText')} />
 </Section>
 
 <StepUpCodeDialog bind:open={stepUp} action={t('showcase.stepUp.action')} onsubmit={() => (stepUp = false)} />

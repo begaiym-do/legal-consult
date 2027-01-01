@@ -3,7 +3,7 @@
 
 /**
  * @typedef {{ model: string, system: string, userData: string, schema: import('zod').ZodType, maxTokens: number,
- *   webSearch?: { domains: string[], maxUses: number } }} AiRequest
+ *   webSearch?: { domains: string[], maxUses: number }, timeoutMs?: number }} AiRequest
  *   webSearch: the model may search the web, only on these sites
  * @typedef {{ json: unknown, inputTokens: number, outputTokens: number, searches?: number, sources?: string[] }} AiAnswer
  *   sources: addresses the web search returned; searches: how many searches were made (they cost money)

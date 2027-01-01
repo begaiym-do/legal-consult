@@ -82,7 +82,9 @@ export async function callAi(featureId, input, who = {}) {
     try {
       answer = await provider.complete({
         model, system: `${prompt}\n\n${DATA_RULE}`, userData: `<user_data>\n${request.userData}\n</user_data>`,
-        schema: server.responseSchema, maxTokens: aiConfig.maxOutputTokens, webSearch: webSearchOf(feature)
+        schema: server.responseSchema, webSearch: webSearchOf(feature),
+        // a long answer (the summary with a document) may ask for more room and time in its passport
+        maxTokens: feature.limits.maxTokens ?? aiConfig.maxOutputTokens, timeoutMs: feature.limits.timeoutMs
       });
     } catch (e) {
       await logUsage({ ...log, outcome: 'error', errorCode: String(e?.code ?? e?.status ?? 'PROVIDER') });

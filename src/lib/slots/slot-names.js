@@ -7,6 +7,7 @@ export const SLOT_NAMES = [
   'cabinet.requests',
   'cabinet.consultation.card',
   'cabinet.consultation.after',
+  'cabinet.consultation.summary',
   'cabinet.payments',
   'room.client.panel',
   'room.lawyer.tabs',
