@@ -59,6 +59,7 @@
   "requisites.title": "Реквизиты",
   "requisites.recipient": "Получатель",
   "requisites.bankAccount": "Банк и номер счёта",
+  "requisites.purpose.title": "Назначение перевода",
   "requisites.phone": "Перевод по номеру телефона",
   "requisites.code": "Ваш код платежа — укажите его в назначении перевода",
   "requisites.codeHint": "По этому коду адвокат узнает, что оплатили именно вы.",

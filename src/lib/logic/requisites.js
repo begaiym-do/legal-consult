@@ -22,12 +22,14 @@ export function groupAccount(account) {
 
 /**
  * What RequisitesCard shows to the client: only the ways the lawyer turned on.
- * @param {Requisites} r
- * @returns {{ recipient: string, bank?: string, account?: string, phone?: string, phoneBank?: string }}
+ * With the payment code, also the transfer purpose with that code in it.
+ * @param {Requisites} r @param {string} [code]
+ * @returns {{ recipient: string, bank?: string, account?: string, phone?: string, phoneBank?: string, purpose?: string }}
  */
-export function clientView(r) {
+export function clientView(r, code) {
   return {
     recipient: r.recipient,
+    ...(code && r.purpose ? { purpose: purposeText(r.purpose, code) } : {}),
     ...(r.showBank ? { bank: r.bankName, account: groupAccount(r.account) } : {}),
     ...(r.showPhone ? { phone: r.phone, phoneBank: r.phoneBank } : {})
   };

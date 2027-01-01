@@ -25,7 +25,6 @@
   "book.locked.amount": "TODO-KY",
   "book.locked.code": "TODO-KY",
   "book.locked.pending": "TODO-KY",
-  "book.locked.payLater": "TODO-KY",
   "book.done.title": "TODO-KY",
   "book.done.signed": "TODO-KY",
   "book.done.when": "TODO-KY",
@@ -37,5 +36,6 @@
   "book.done.accountHint": "TODO-KY",
   "book.done.toAccount": "Жеке кабинетке өтүү",
   "book.done.agreement": "TODO-KY",
-  "book.locked.waiting": "TODO-KY"
+  "book.locked.waiting": "TODO-KY",
+  "book.locked.pay": "TODO-KY"
 }

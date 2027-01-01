@@ -21,6 +21,10 @@ export default {
   roomCodeLockMinutes: 15,
   // Код платежа: цифр
   paymentCodeDigits: 6,
+  // Квитанция об оплате: мегабайт в файле, символов в комментарии клиента, самая большая сумма перевода, сом
+  receiptMaxMb: 10,
+  receiptCommentMaxLength: 300,
+  transferMaxAmount: 1000000,
   // Код из письма при входе клиента
   emailCodeDigits: 6,
   emailCodeMinutes: 10,

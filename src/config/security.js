@@ -86,5 +86,7 @@ export const rateLimits = {
   bookingPerIp: { max: 20, seconds: 24 * 60 * 60 },
   aiClientPerItem: { max: 5, seconds: 24 * 60 * 60 },
   aiClientPerIp: { max: 30, seconds: 24 * 60 * 60 },
-  uploadsPerClient: { max: 20, seconds: 24 * 60 * 60 }
+  uploadsPerClient: { max: 20, seconds: 24 * 60 * 60 },
+  // receipt uploads on the payment page (each try asks for an upload link)
+  receiptUploadsPerClient: { max: 20, seconds: 24 * 60 * 60 }
 };

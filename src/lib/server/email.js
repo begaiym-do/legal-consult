@@ -88,7 +88,19 @@ export function buildLetter({ kind, layout, lang, params }) {
  * @param {typeof fetch} [fetcher]
  */
 export async function sendLetter({ to, ...letter }, fetcher = fetch) {
-  const { subject, html, text } = buildLetter(letter);
+  await sendMail({ to, lang: letter.lang, ...buildLetter(letter) }, fetcher);
+}
+
+/** Text of a letter by key (mail.*), for letters built elsewhere (the receipt to the lawyer). */
+export const mailText = translate;
+
+/**
+ * Sends a ready letter, with files if any (content: base64). Throws MailError when it cannot be sent.
+ * @param {{ to: string, lang: string, subject: string, html: string, text: string,
+ *   attachments?: { filename: string, content: string }[] }} mail
+ * @param {typeof fetch} [fetcher]
+ */
+export async function sendMail({ to, lang, subject, html, text, attachments }, fetcher = fetch) {
   if (!RESEND_API_KEY || !MAIL_FROM) {
     if (dev) {
       console.info(`[mail · dev, not sent] to ${to}\n${subject}\n\n${text}\n`);
@@ -96,13 +108,13 @@ export async function sendLetter({ to, ...letter }, fetcher = fetch) {
     }
     throw new MailError('not configured');
   }
-  const from = `${translate(letter.lang, 'mail.fromName')} <${MAIL_FROM}>`;
+  const from = `${translate(lang, 'mail.fromName')} <${MAIL_FROM}>`;
   let response;
   try {
     response = await fetcher(RESEND_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], subject, html, text })
+      body: JSON.stringify({ from, to: [to], subject, html, text, ...(attachments?.length ? { attachments } : {}) })
     });
   } catch {
     throw new MailError('network');

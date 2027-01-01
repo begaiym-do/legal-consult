@@ -11,7 +11,7 @@
 </script>
 
 <RequisitesSection id="req-preview" title={t('requisites.preview.title')} tone="soft">
-  <div class="client"><RequisitesCard details={clientView(r)} paymentCode={sampleCode} /></div>
+  <div class="client"><RequisitesCard details={clientView(r, sampleCode)} paymentCode={sampleCode} /></div>
 </RequisitesSection>
 
 <style>

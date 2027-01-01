@@ -16,5 +16,22 @@
   "mail.reset.validity": "TODO-KY",
   "mail.reset.footer": "TODO-KY",
   "mail.lawyerReset.title": "TODO-KY",
-  "mail.lawyerReset.lead": "TODO-KY"
+  "mail.lawyerReset.lead": "TODO-KY",
+  "mail.receipt.title": "TODO-KY",
+  "mail.receipt.lead": "TODO-KY",
+  "mail.receipt.code": "TODO-KY",
+  "mail.receipt.client": "TODO-KY",
+  "mail.receipt.consultation": "TODO-KY",
+  "mail.receipt.minutes": "TODO-KY",
+  "mail.receipt.minutesValue": "TODO-KY",
+  "mail.receipt.amount": "TODO-KY",
+  "mail.receipt.match": "TODO-KY",
+  "mail.receipt.mismatch": "TODO-KY",
+  "mail.receipt.date": "TODO-KY",
+  "mail.receipt.comment": "TODO-KY",
+  "mail.receipt.noComment": "TODO-KY",
+  "mail.receipt.attached": "TODO-KY",
+  "mail.receipt.confirm": "TODO-KY",
+  "mail.receipt.open": "TODO-KY",
+  "mail.receipt.footer": "TODO-KY"
 }

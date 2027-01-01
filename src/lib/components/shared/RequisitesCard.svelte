@@ -6,7 +6,7 @@
   import { formatPaymentCode } from '#lib/logic/format.js';
 
   /**
-   * @type {{ details: { recipient: string, bank?: string, account?: string, phone?: string, phoneBank?: string },
+   * @type {{ details: { recipient: string, bank?: string, account?: string, phone?: string, phoneBank?: string, purpose?: string },
    *   paymentCode?: string, title?: boolean }}
    */
   let { details, paymentCode, title = true } = $props();
@@ -21,6 +21,9 @@
   {/if}
   {#if details.phone}
     <CopyField label={t('requisites.phone')} value={details.phone} display={details.phoneBank ? `${details.phoneBank} · ${details.phone}` : details.phone} />
+  {/if}
+  {#if details.purpose}
+    <CopyField label={t('requisites.purpose.title')} value={details.purpose} />
   {/if}
   {#if paymentCode}
     <CopyField

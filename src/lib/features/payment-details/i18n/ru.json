@@ -16,7 +16,6 @@
   "requisites.phoneWay.off": "Сейчас выключено.",
   "requisites.field.phoneBank": "Банк или кошелёк",
   "requisites.field.phone": "Номер телефона",
-  "requisites.purpose.title": "Назначение перевода",
   "requisites.purpose.lead": "Код платежа подставляется сам — по нему вы узнаёте, кто заплатил.",
   "requisites.field.purpose": "Текст для клиента",
   "requisites.purpose.sees": "Клиент увидит:",

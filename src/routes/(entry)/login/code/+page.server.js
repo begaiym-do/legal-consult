@@ -24,7 +24,7 @@ export const actions = {
     const result = await checkCode(pending, field(form, 'code', 20));
     if (!result.ok) return fail(400, { error: result.error, params: result.params ?? {} });
     await startClientSession(cookies, { clientId: pending.clientId, remember: checked(form, 'remember') });
-    redirect(303, '/account');
+    redirect(303, pending.next ?? '/account');
   },
   resend: async ({ request, locals }) => {
     const form = await request.formData();

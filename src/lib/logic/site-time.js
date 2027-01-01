@@ -41,3 +41,8 @@ export function siteWeek(at, timeZone = business.timeZone) {
   const next = new Date(monday.getTime() + 7 * 86400000);
   return { from: siteTimeToDate(iso(monday), '00:00', timeZone), to: siteTimeToDate(iso(next), '00:00', timeZone) };
 }
+
+/** The calendar day of a moment in the site time zone, «2026-12-07». */
+export function siteDay(at, timeZone = business.timeZone) {
+  return new Date(at.getTime() + zoneOffsetMinutes(at, timeZone) * 60000).toISOString().slice(0, 10);
+}
