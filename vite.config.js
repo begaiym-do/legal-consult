@@ -8,7 +8,9 @@ export default defineConfig({
     sveltekit({
       adapter: adapter(),
       // Content-Security-Policy: origins only from src/config/security.js (spec 4.3)
-      csp: { mode: 'auto', directives: cspDirectives }
+      csp: { mode: 'auto', directives: cspDirectives },
+      // the phone app registers its worker itself, only when switched on (features/install-app/register.js)
+      serviceWorker: { register: false }
     })
   ],
   server: { fs: { allow: ['content'] } },

@@ -10,5 +10,7 @@ export default {
   // Google Документ создаётся сам, если юрист не вставил ссылку (нужен служебный Google-аккаунт)
   autoCreateDocument: false,
   // Проверка «Я не робот» (Cloudflare Turnstile) — включить, если появится спам
-  captcha: false
+  captcha: false,
+  // Приложение на телефоне: «Добавить на главный экран», своя иконка и страница «Нет интернета»
+  installApp: false
 };
