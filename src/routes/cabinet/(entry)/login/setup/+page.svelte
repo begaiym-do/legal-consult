@@ -11,6 +11,6 @@
 
 <LawyerAuthPanel step={2} title={t('security.title')} lead={t('lawyer.setup.lead')}>
   {#if form?.enroll ?? data.enroll}
-    <TwoFactorSetup enroll={form?.enroll ?? data.enroll} action={data.keep ? '?keep=1' : ''} submit={t('security.enable')} {form} />
+    <TwoFactorSetup enroll={form?.enroll ?? data.enroll} action={data.action} submit={t('security.enable')} {form} />
   {/if}
 </LawyerAuthPanel>
