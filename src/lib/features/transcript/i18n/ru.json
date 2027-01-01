@@ -43,5 +43,20 @@
   "transcript.settings.onHint": "могу выключить или поставить на паузу",
   "transcript.settings.consentNote": "Если клиент не дал согласие на субтитры и расшифровку, для него она не включается совсем.",
   "transcript.settings.save": "Сохранить",
-  "transcript.settings.saved": "Сохранено."
+  "transcript.settings.saved": "Сохранено.",
+  "transcript.on.textNotes": "Записывать ничего не нужно — даты, суммы и договорённости помечаются сами.",
+  "transcript.mark.date": "Дата",
+  "transcript.mark.amount": "Сумма",
+  "transcript.mark.agreed": "Договорились",
+  "transcript.facts.title": "Факты из разговора",
+  "transcript.facts.badge": "ИИ",
+  "transcript.facts.check": "Проверяйте: ИИ может ошибиться.",
+  "transcript.speaker.you": "Вы",
+  "transcript.subtitles.title": "Что говорится",
+  "transcript.subtitles.translation": "Перевод субтитров",
+  "transcript.subtitles.none": "Без перевода",
+  "transcript.subtitles.ky": "Кыргызча",
+  "transcript.subtitles.off": "Расшифровка сейчас выключена. Субтитры появятся, когда юрист её включит.",
+  "transcript.tab.transcript": "Расшифровка",
+  "transcript.tab.subtitles": "Субтитры"
 }

@@ -8,7 +8,7 @@ import { readTranscriptionStart as transcriptionStart } from './transcription-se
 
 const COLUMNS =
   'id, client_id, room_slug, topic, starts_at, duration_minutes, status, doc_url, channel, current_channel, ' +
-  'started_at, ended_at, billed_minutes, amount, price_per_minute, transcription, clients(name, whatsapp), consultation_laws(id, title, url, added_at), ' +
+  'started_at, ended_at, billed_minutes, amount, price_per_minute, transcription, caption_lang, clients(name, whatsapp), consultation_laws(id, title, url, added_at), ' +
   'consents(kind)';
 
 /** @param {any} row */
@@ -36,6 +36,8 @@ function toState(row) {
     // off · on · paused, and whether the client agreed to subtitles and transcription (consent 3)
     transcription: row.transcription ?? 'off',
     transcriptConsent: (row.consents ?? []).some((k) => k.kind === 'transcript'),
+    // the client's choice under the subtitles: none · ky (AI translation)
+    captionLang: row.caption_lang === 'ky' ? 'ky' : 'none',
     serverNow: new Date().toISOString()
   };
 }
@@ -112,8 +114,8 @@ export const addTranscriptSegment = (sb, id, speaker, text, startedMs) =>
 
 /** The transcript so far (the lawyer's RLS). */
 export async function transcript(sb, id) {
-  const { data, error } = await sb.from('transcript_segments').select('id, speaker, text, started_ms')
+  const { data, error } = await sb.from('transcript_segments').select('id, speaker, text, started_ms, marks')
     .eq('consultation_id', id).order('started_ms').limit(2000);
   if (error) throw fromPostgres(error);
-  return (data ?? []).map((s) => ({ id: s.id, speaker: s.speaker, text: s.text, startedMs: s.started_ms }));
+  return (data ?? []).map((s) => ({ id: s.id, speaker: s.speaker, text: s.text, startedMs: s.started_ms, marks: Array.isArray(s.marks) ? s.marks : [] }));
 }

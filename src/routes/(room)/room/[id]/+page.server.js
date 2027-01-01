@@ -4,6 +4,8 @@ import { error, fail } from '@sveltejs/kit';
 import { enterRoom } from '#lib/server/auth/room-code.js';
 import { getLegal } from '#lib/server/content/legal.js';
 import { recordConsent } from '#lib/server/db/consents.js';
+import { setCaptionLang } from '#lib/server/db/transcripts.js';
+import { roomAi } from '#lib/server/room/transcript-ai.js';
 import { cancelledRoom, roomPreview } from '#lib/server/db/client-access.js';
 import { dbConfigured } from '#lib/server/db/connection.js';
 import { DbError } from '#lib/server/db/errors.js';
@@ -34,7 +36,10 @@ export async function load({ params, locals }) {
       room.status = 'waiting';
       await signalRoom(room.slug);
     }
-    return { entered: true, room: publicState(room, 'client', locals.lang), consent: transcriptConsentText(room, locals.lang) };
+    return {
+      entered: true, room: publicState(room, 'client', locals.lang), consent: transcriptConsentText(room, locals.lang),
+      ai: room.transcriptionStart === 'none' ? { notes: false, captions: false } : await roomAi()
+    };
   }
   const consultation = await roomPreview(params.id);
   if (!consultation) {
@@ -71,6 +76,21 @@ export const actions = {
     }
     await signalRoom(room.slug);
     return { consented: true };
+  },
+
+  // «Перевод субтитров»: Без перевода · Кыргызча (the translation itself is the AI's, live-captions)
+  captionLang: async ({ params, locals, request }) => {
+    const room = await roomForClient(params.id, locals.client);
+    if (!room) error(404);
+    const lang = field(await request.formData(), 'lang', 5);
+    if (!['none', 'ky'].includes(lang)) return fail(400, { error: 'error.generic' });
+    try {
+      await setCaptionLang(room.id, /** @type {{ clientId: string }} */ (locals.client).clientId, lang);
+    } catch {
+      return fail(400, { error: 'error.generic' });
+    }
+    await signalRoom(room.slug);
+    return { captionLang: lang };
   },
 
   end: async ({ params, locals }) => {

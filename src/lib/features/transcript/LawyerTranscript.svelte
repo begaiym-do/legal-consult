@@ -2,22 +2,23 @@
   // The lawyer's transcription card (approved sketch A): off -> a button to switch it on; on -> the live text with
   // pause and off buttons; paused -> a resume button. While on, each finished phrase from the Daily call is sent
   // to the server, which keeps it only while the transcription is on.
-  import { onMount, untrack } from 'svelte';
+  import { untrack } from 'svelte';
   import AiBadge from '#lib/components/ui/AiBadge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
   import Notice from '#lib/components/ui/Notice.svelte';
   import { useI18n } from '#lib/i18n/context.js';
   import { formatTime } from '#lib/logic/format.js';
-  import { keepPhrase, readTranscript, setState } from './transcript-client.js';
+  import { markedParts, markKinds } from './marks.js';
+  import { keepPhrase, setState } from './transcript-client.js';
 
   /**
-   * @type {{ room: any, call: import('#lib/components/call/call.svelte.js').VideoCall, url: string, onchanged: () => void }}
+   * @type {{ room: any, call: import('#lib/components/call/call.svelte.js').VideoCall, url: string, onchanged: () => void,
+   *   store: import('./store.svelte.js').TranscriptStore, notes?: boolean }}
+   * notes: live-notes is on, so the AI's marks (date, sum, agreed) are shown
    */
-  let { room, call, url, onchanged } = $props();
+  let { room, call, url, onchanged, store, notes = false } = $props();
   const { t, lang } = useI18n();
 
-  /** @type {Array<{ id: number, speaker: string, text: string, startedMs: number }>} */
-  let lines = $state([]);
   let busy = $state(false);
   let errorKey = $state('');
   let pausedAt = $state(/** @type {Date | null} */ (null));
@@ -29,8 +30,10 @@
   const canStart = $derived(room.transcriptConsent && daily);
   const clock = (ms) => formatTime(new Date(Date.parse(room.startedAt) + ms), lang());
 
-  onMount(async () => {
-    lines = await readTranscript(url);
+  // the server is asked again whenever the room changes (a new phrase, marks, a switch)
+  $effect(() => {
+    void room;
+    untrack(() => store.refresh());
   });
 
   // While on, every finished phrase goes to the server; a phrase it refuses is not shown either.
@@ -39,7 +42,7 @@
     call.onphrase = async (p) => {
       const speaker = p.own ? 'lawyer' : 'client';
       const kept = await keepPhrase(url, { speaker, text: p.text });
-      if (kept) lines = [...lines, { id: kept.id, speaker, text: p.text, startedMs: kept.startedMs }];
+      if (kept) store.add({ id: kept.id, speaker, text: p.text, startedMs: kept.startedMs });
     };
     return () => (call.onphrase = null);
   });
@@ -88,11 +91,16 @@
     <p class="small">{t('transcript.off.note')}</p>
   {:else}
     {#if state === 'on'}
-      <p class="muted">{call.transcribing ? t('transcript.on.text') : t('transcript.on.starting')}</p>
+      <p class="muted">{call.transcribing ? t(notes ? 'transcript.on.textNotes' : 'transcript.on.text') : t('transcript.on.starting')}</p>
     {/if}
     <ol class="lines" aria-label={t('transcript.list')} aria-live="polite">
-      {#each lines.slice(state === 'paused' ? -1 : -30) as line (line.id)}
-        <li><span class="who">{t(`transcript.speaker.${line.speaker}`)} · {clock(line.startedMs)}</span>{line.text}</li>
+      {#each store.lines.slice(state === 'paused' ? -1 : -30) as line (line.id)}
+        {@const marks = notes ? (line.marks ?? []) : []}
+        <li>
+          <span class="who">{t(`transcript.speaker.${line.speaker}`)} · {clock(line.startedMs)}</span>
+          <span>{#each markedParts(line.text, marks) as part}{#if part.kind}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
+            {#each markKinds(marks) as kind}<span class="tag">{t(`transcript.mark.${kind}`)}</span>{/each}</span>
+        </li>
       {:else}
         <li class="muted">{t('transcript.on.empty')}</li>
       {/each}
@@ -119,8 +127,10 @@
   .title { font-weight: 600; }
   .muted { color: var(--muted); font-size: var(--fs-note); }
   .small { color: var(--muted); font-size: var(--fs-xs); }
-  .lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; }
+  .lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; }
   .lines li { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-note); line-height: 1.45; }
+  mark { background: var(--ai-soft); color: inherit; border-radius: 4px; padding: 0 3px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--ai-soft); color: var(--ai); font-size: var(--fs-xs); font-weight: 700; }
   .who { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
   .paused { padding: 10px var(--space-3); border-radius: var(--radius-m); background: var(--warn-bg); color: var(--warn-text); font-size: var(--fs-note); }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

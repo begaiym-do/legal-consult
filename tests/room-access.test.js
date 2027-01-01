@@ -37,7 +37,7 @@ describe('what the browser gets', () => {
   it('only the fields the screens show', () => {
     const state = publicState(ROOM, 'client', 'ru');
     expect(Object.keys(state).sort()).toEqual([
-      'amount', 'billedMinutes', 'channel', 'clientName', 'clientWhatsapp', 'docUrl', 'durationMinutes', 'endedAt',
+      'amount', 'billedMinutes', 'captionLang', 'channel', 'clientName', 'clientWhatsapp', 'docUrl', 'durationMinutes', 'endedAt',
       'laws', 'lawyerName', 'pricePerMinute', 'role', 'serverNow', 'slug', 'startedAt', 'startsAt', 'status', 'topic',
       'transcriptConsent', 'transcription', 'transcriptionStart'
     ]);

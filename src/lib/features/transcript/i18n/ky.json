@@ -43,5 +43,20 @@
   "transcript.settings.onHint": "TODO-KY",
   "transcript.settings.consentNote": "TODO-KY",
   "transcript.settings.save": "TODO-KY",
-  "transcript.settings.saved": "TODO-KY"
+  "transcript.settings.saved": "TODO-KY",
+  "transcript.on.textNotes": "TODO-KY",
+  "transcript.mark.date": "TODO-KY",
+  "transcript.mark.amount": "TODO-KY",
+  "transcript.mark.agreed": "TODO-KY",
+  "transcript.facts.title": "TODO-KY",
+  "transcript.facts.badge": "TODO-KY",
+  "transcript.facts.check": "TODO-KY",
+  "transcript.speaker.you": "TODO-KY",
+  "transcript.subtitles.title": "TODO-KY",
+  "transcript.subtitles.translation": "TODO-KY",
+  "transcript.subtitles.none": "TODO-KY",
+  "transcript.subtitles.ky": "TODO-KY",
+  "transcript.subtitles.off": "TODO-KY",
+  "transcript.tab.transcript": "TODO-KY",
+  "transcript.tab.subtitles": "TODO-KY"
 }

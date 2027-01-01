@@ -1,9 +1,13 @@
 // The transcript of the consultation for the lawyer's page (spec 3.2: «Браузер юриста отправляет готовые фразы»).
 // GET: what is kept so far. POST: one finished phrase from the Daily call; the database keeps it only while
 // the transcription is on. The lawyer's own token: RLS and the database function check the role and AAL2.
+// After a phrase is kept the room AI (marks, facts, translation) runs, and the room gets a signal if it added something.
 import { error, json } from '@sveltejs/kit';
 import { DbError } from '#lib/server/db/errors.js';
 import { addTranscriptSegment, lawyerRoom, transcript } from '#lib/server/db/room.js';
+import { listFacts } from '#lib/server/db/transcripts.js';
+import { signalRoom } from '#lib/server/room/signal.js';
+import { afterPhrase } from '#lib/server/room/transcript-ai.js';
 import { offsetMs } from '#lib/server/room/transcription.js';
 
 const ID = /^[0-9a-f-]{36}$/;
@@ -22,9 +26,10 @@ async function roomOf({ params, locals }) {
 export async function GET(event) {
   const { sb, room } = await roomOf(event);
   try {
-    return json({ segments: await transcript(sb, room.id) }, { headers: NO_STORE });
+    const [segments, facts] = await Promise.all([transcript(sb, room.id), listFacts(sb, room.id).catch(() => [])]);
+    return json({ segments, facts }, { headers: NO_STORE });
   } catch {
-    return json({ segments: [] }, { status: 503, headers: NO_STORE });
+    return json({ segments: [], facts: [] }, { status: 503, headers: NO_STORE });
   }
 }
 
@@ -37,7 +42,9 @@ export async function POST(event) {
   const { sb, room } = await roomOf(event);
   const startedMs = offsetMs(room.startedAt);
   try {
-    const id = await addTranscriptSegment(sb, room.id, speaker, text, startedMs);
+    const id = Number(await addTranscriptSegment(sb, room.id, speaker, text, startedMs));
+    const added = await afterPhrase({ room, segment: { id, speaker, text }, lawyer: event.locals.lawyer, db: sb }).catch(() => false);
+    if (added) await signalRoom(room.slug);
     return json({ id, startedMs }, { headers: NO_STORE });
   } catch (e) {
     // off or paused a moment ago: the phrase is simply not kept
