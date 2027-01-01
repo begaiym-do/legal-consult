@@ -6,7 +6,7 @@
 </script>
 
 <div class="cab cabinet">
-  <CabinetHeader lawyerName={data.lawyerName} initials={data.lawyerInitials} />
+  <CabinetHeader lawyerName={data.lawyerName} initials={data.lawyerInitials} pendingPayments={data.pendingPayments} />
   <main>{@render children()}</main>
 </div>
 
