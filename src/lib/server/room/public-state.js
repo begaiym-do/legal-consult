@@ -24,6 +24,10 @@ export function publicState(room, role, lang) {
     amount: room.amount,
     pricePerMinute: room.pricePerMinute,
     laws: room.laws,
+    transcription: room.transcription,
+    transcriptConsent: room.transcriptConsent,
+    // none: no switch and no captions at all, the room looks as before
+    transcriptionStart: room.transcriptionStart ?? 'none',
     serverNow: room.serverNow,
     lawyerName,
     clientName: room.client.name,

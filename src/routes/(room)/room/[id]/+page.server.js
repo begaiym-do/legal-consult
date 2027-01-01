@@ -2,6 +2,8 @@
 // Each stage comes from the database state; the page asks /room/[id]/state again on every signal.
 import { error, fail } from '@sveltejs/kit';
 import { enterRoom } from '#lib/server/auth/room-code.js';
+import { getLegal } from '#lib/server/content/legal.js';
+import { recordConsent } from '#lib/server/db/consents.js';
 import { cancelledRoom, roomPreview } from '#lib/server/db/client-access.js';
 import { dbConfigured } from '#lib/server/db/connection.js';
 import { DbError } from '#lib/server/db/errors.js';
@@ -15,6 +17,13 @@ import { field } from '#lib/server/security/validate.js';
 
 const SLUG = /^[a-z0-9]{6,40}$/;
 
+/** Consent 3 «Субтитры и расшифровка» (4.9): shown only if the lawyer offers transcription at all. */
+function transcriptConsentText(room, lang) {
+  if (room.transcriptionStart === 'none' || room.transcriptConsent) return null;
+  const doc = getLegal('consents/transcript', lang);
+  return doc ? { title: doc.title, parts: doc.parts, fallback: doc.fallback } : null;
+}
+
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, locals }) {
   if (!SLUG.test(params.id) || !dbConfigured()) error(404);
@@ -25,7 +34,7 @@ export async function load({ params, locals }) {
       room.status = 'waiting';
       await signalRoom(room.slug);
     }
-    return { entered: true, room: publicState(room, 'client', locals.lang) };
+    return { entered: true, room: publicState(room, 'client', locals.lang), consent: transcriptConsentText(room, locals.lang) };
   }
   const consultation = await roomPreview(params.id);
   if (!consultation) {
@@ -47,6 +56,23 @@ export const actions = {
     if (!result.ok) return fail(400, { error: result.error, params: result.params ?? {} });
     return { entered: true };
   },
+  // The client agrees to subtitles and transcription for this consultation (append-only, with the text version).
+  consent: async ({ params, locals }) => {
+    const room = await roomForClient(params.id, locals.client);
+    if (!room) error(404);
+    const doc = getLegal('consents/transcript', 'ru');
+    if (!doc || room.transcriptionStart === 'none') return fail(400, { error: 'error.generic' });
+    if (!room.transcriptConsent) {
+      try {
+        await recordConsent(/** @type {{ clientId: string }} */ (locals.client).clientId, 'transcript', doc.version, room.id);
+      } catch {
+        return fail(400, { error: 'error.generic' });
+      }
+    }
+    await signalRoom(room.slug);
+    return { consented: true };
+  },
+
   end: async ({ params, locals }) => {
     const room = await roomForClient(params.id, locals.client);
     if (!room) error(404);

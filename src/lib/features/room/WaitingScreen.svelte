@@ -6,8 +6,11 @@
   import { formatTime, initials } from '#lib/logic/format.js';
   import DevicePreview from './DevicePreview.svelte';
 
-  /** @type {{ room: any, extra?: import('svelte').Snippet }} extra — a block under the camera check (stage 8: language and captions) */
-  let { room, extra } = $props();
+  /**
+   * @type {{ room: any, extra?: import('svelte').Snippet<[any, () => void]>, onchanged?: () => void }}
+   * extra(room, onchanged) — a block under the camera check (stage 8: consent to subtitles and transcription)
+   */
+  let { room, extra, onchanged = () => {} } = $props();
   const { t, tp, lang } = useI18n();
   const short = $derived(String(room.lawyerName).split(' ')[0]);
 </script>
@@ -31,7 +34,7 @@
         <span class="label">{t('room.wait.when', { time: formatTime(new Date(room.startsAt), lang()), duration: tp('room.duration', room.durationMinutes) })}</span>
       </div>
       <DevicePreview />
-      {@render extra?.()}
+      {@render extra?.(room, onchanged)}
       <p class="tip">{t('room.wait.tip')}</p>
     </div>
   </section>

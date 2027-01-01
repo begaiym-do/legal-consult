@@ -2,12 +2,14 @@
 // and for the lawyer (own token: the database checks AAL2 and the lawyer role).
 // Every answer carries the server time, so the timer is counted by the server clock.
 import business from '#config/business.js';
-import { DbError } from './errors.js';
+import { DbError, fromPostgres } from './errors.js';
 import { rpc, serverDb } from './connection.js';
+import { readTranscriptionStart as transcriptionStart } from './transcription-settings.js';
 
 const COLUMNS =
   'id, client_id, room_slug, topic, starts_at, duration_minutes, status, doc_url, channel, current_channel, ' +
-  'started_at, ended_at, billed_minutes, amount, price_per_minute, clients(name, whatsapp), consultation_laws(id, title, url, added_at)';
+  'started_at, ended_at, billed_minutes, amount, price_per_minute, transcription, clients(name, whatsapp), consultation_laws(id, title, url, added_at), ' +
+  'consents(kind)';
 
 /** @param {any} row */
 function toState(row) {
@@ -31,6 +33,9 @@ function toState(row) {
     pricePerMinute: row.price_per_minute,
     client: { name: row.clients?.name ?? '', whatsapp: row.clients?.whatsapp ?? '' },
     laws,
+    // off · on · paused, and whether the client agreed to subtitles and transcription (consent 3)
+    transcription: row.transcription ?? 'off',
+    transcriptConsent: (row.consents ?? []).some((k) => k.kind === 'transcript'),
     serverNow: new Date().toISOString()
   };
 }
@@ -44,7 +49,7 @@ export async function clientRoom(slug, clientId) {
     .eq('room_slug', slug).eq('client_id', clientId).maybeSingle();
   if (error) throw new DbError('UNAVAILABLE');
   if (!data || data.status === 'cancelled') return null;
-  return toState(data);
+  return { ...toState(data), transcriptionStart: await transcriptionStart(serverDb()) };
 }
 
 /** The client opened the waiting screen (scheduled → waiting). Harmless if already later. */
@@ -67,7 +72,7 @@ export async function lawyerRoom(sb, id) {
   const { data, error } = await sb.from('consultations').select(COLUMNS).eq('id', id).maybeSingle();
   if (error) throw new DbError('UNAVAILABLE');
   if (!data || data.status === 'cancelled') return null;
-  return toState(data);
+  return { ...toState(data), transcriptionStart: await transcriptionStart(sb) };
 }
 
 /** Lawyer enters: the timer starts. */
@@ -96,4 +101,19 @@ export async function addLaw(sb, id, title, url) {
 export async function removeLaw(sb, id, lawId) {
   const { error } = await sb.from('consultation_laws').delete().eq('id', lawId).eq('consultation_id', id);
   if (error) throw new DbError('INVALID_DATA');
+}
+
+/** The lawyer's switch «Расшифровка»: off · on · paused. «On» needs the client's consent 3. */
+export const setTranscription = (sb, id, state) => rpc(sb, 'set_transcription', { p_id: id, p_state: state });
+
+/** One finished phrase from the call; the database keeps it only while the transcription is on. */
+export const addTranscriptSegment = (sb, id, speaker, text, startedMs) =>
+  rpc(sb, 'add_transcript_segment', { p_id: id, p_speaker: speaker, p_text: text, p_started_ms: startedMs });
+
+/** The transcript so far (the lawyer's RLS). */
+export async function transcript(sb, id) {
+  const { data, error } = await sb.from('transcript_segments').select('id, speaker, text, started_ms')
+    .eq('consultation_id', id).order('started_ms').limit(2000);
+  if (error) throw fromPostgres(error);
+  return (data ?? []).map((s) => ({ id: s.id, speaker: s.speaker, text: s.text, startedMs: s.started_ms }));
 }

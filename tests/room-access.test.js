@@ -38,7 +38,8 @@ describe('what the browser gets', () => {
     const state = publicState(ROOM, 'client', 'ru');
     expect(Object.keys(state).sort()).toEqual([
       'amount', 'billedMinutes', 'channel', 'clientName', 'clientWhatsapp', 'docUrl', 'durationMinutes', 'endedAt',
-      'laws', 'lawyerName', 'pricePerMinute', 'role', 'serverNow', 'slug', 'startedAt', 'startsAt', 'status', 'topic'
+      'laws', 'lawyerName', 'pricePerMinute', 'role', 'serverNow', 'slug', 'startedAt', 'startsAt', 'status', 'topic',
+      'transcriptConsent', 'transcription', 'transcriptionStart'
     ]);
     expect(state).not.toHaveProperty('id');
     expect(state).not.toHaveProperty('plannedChannel');

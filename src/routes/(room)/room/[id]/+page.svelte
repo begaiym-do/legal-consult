@@ -4,6 +4,8 @@
   import RoomCodeForm from '#lib/features/room/RoomCodeForm.svelte';
   import RoomPage from '#lib/features/room/RoomPage.svelte';
   import RoomCancelled from '#lib/features/room/RoomCancelled.svelte';
+  import ClientTranscript from '#lib/features/transcript/ClientTranscript.svelte';
+  import TranscriptConsent from '#lib/features/transcript/TranscriptConsent.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   let { data, form } = $props();
@@ -14,7 +16,14 @@
 
 {#if data.entered}
   {#key data.room.slug}
-    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" />
+    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call">
+      {#snippet waitingExtra(room, onchanged)}
+        {#if room.transcriptionStart !== 'none'}
+          <TranscriptConsent consent={data.consent} agreed={room.transcriptConsent} {onchanged} />
+        {/if}
+      {/snippet}
+      {#snippet videoExtra(room, call)}<ClientTranscript {room} {call} />{/snippet}
+    </RoomPage>
   {/key}
 {:else}
   <SiteHeader variant="minimal" />

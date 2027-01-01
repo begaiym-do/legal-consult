@@ -19,9 +19,9 @@
 
   /**
    * @type {{ room: any, call: import('#lib/components/call/call.svelte.js').VideoCall, now: number, connection?: any,
-   *   onchanged: () => void, onend: () => void }}
+   *   onchanged: () => void, onend: () => void, videoExtra?: import('svelte').Snippet<[any, any, () => void]> }}
    */
-  let { room, call, now, connection = null, onchanged, onend } = $props();
+  let { room, call, now, connection = null, onchanged, onend, videoExtra } = $props();
   const phone = new MediaQuery('max-width: 900px');
   const { t } = useI18n();
   let tab = $state('doc');
@@ -57,6 +57,7 @@
     {:else if lawyer && call.status === 'whatsapp'}<WhatsAppCard name={other} phone={room.clientWhatsapp} />{/if}
     <CallNote {call} role={room.role} {other} />
     <MediaProblem kind={call.media} />
+    {@render videoExtra?.(room, call, onchanged)}
     {#if suggest}<AudioSuggest seconds={slowFor} {onchanged} onwait={() => call.waitLonger()} />{/if}
     <div class="desk">
       <CallControls {onend} ontoggle={toggle} connection={connectionMenu} ready={daily} buttons={ownButtons}
