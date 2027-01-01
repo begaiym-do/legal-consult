@@ -19,5 +19,7 @@
   "intake.questionsLead": "TODO-KY",
   "intake.answer": "TODO-KY",
   "intake.preview": "TODO-KY",
-  "intake.answered": "TODO-KY"
+  "intake.answered": "TODO-KY",
+  "aiFeature.intake-helper.name": "TODO-KY",
+  "aiFeature.intake-helper.about": "TODO-KY"
 }

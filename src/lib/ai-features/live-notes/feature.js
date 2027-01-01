@@ -12,5 +12,8 @@ export default {
   runs: 'now',
   // facts the AI sees to avoid repeating them
   limits: { knownFacts: 12 },
+  // Settings → AI: the group it is listed in, and what it needs to work
+  group: 'room',
+  needs: 'transcription',
   defaultEnabled: false
 };

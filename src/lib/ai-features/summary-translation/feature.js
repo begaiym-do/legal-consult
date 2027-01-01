@@ -11,5 +11,8 @@ export default {
   humanReview: true,
   runs: 'now',
   limits: { maxTokens: 4000, timeoutMs: 60000 },
+  // Settings → AI: the group it is listed in, and what it needs to work
+  group: 'after',
+  needs: 'consultation-summary',
   defaultEnabled: false
 };

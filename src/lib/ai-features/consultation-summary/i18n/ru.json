@@ -72,5 +72,7 @@
   "summary.client.paid": "Оплачено. Спасибо!",
   "summary.client.meta": "{minutes} · {lawyer} · {date}",
   "summary.client.print": "Напечатать или сохранить в PDF",
-  "summary.client.back": "К итогам консультации"
+  "summary.client.back": "К итогам консультации",
+  "aiFeature.consultation-summary.name": "Итоги консультации",
+  "aiFeature.consultation-summary.about": "Конспект, шаги со сроками, черновик документа — клиент видит после «Отправить» · видит: вы → клиент"
 }

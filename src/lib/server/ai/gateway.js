@@ -73,7 +73,7 @@ export async function callAi(featureId, input, who = {}) {
     const log = { feature: featureId, model, promptVersion, consultationId: who.consultationId ?? null };
     if (!prompt || !provider) return AI_OFF;
     if (!(await withinLimits(featureId, who))) return AI_OFF;
-    if (s.budgetUsd <= 0 || (await monthSpend(featureId)) >= s.budgetUsd) {
+    if (s.budgetUsd <= 0 || (await monthSpend()) >= s.budgetUsd) {
       await logUsage({ ...log, outcome: 'budget' });
       return AI_OFF;
     }

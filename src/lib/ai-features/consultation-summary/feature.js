@@ -13,5 +13,7 @@ export default {
   runs: 'job',
   // attempts per consultation; transcript characters sent; a longer answer and wait than the usual ones
   limits: { perConsultation: 3, transcriptChars: 40000, maxTokens: 8000, timeoutMs: 90000 },
+  // Settings → AI: the group it is listed in
+  group: 'after',
   defaultEnabled: false
 };

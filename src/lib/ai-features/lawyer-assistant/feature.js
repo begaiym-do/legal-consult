@@ -21,5 +21,7 @@ export default {
     maxTokens: 1500,
     timeoutMs: 45000
   },
+  // Settings → AI: the group it is listed in
+  group: 'cabinet',
   defaultEnabled: false
 };

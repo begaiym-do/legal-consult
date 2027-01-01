@@ -158,5 +158,6 @@
   "db.error.TRANSCRIPTION_OFF": "TODO-KY",
   "db.error.BAD_STATE": "TODO-KY",
   "db.error.SPEECH_FAILED": "TODO-KY",
-  "db.error.NOT_ENDED": "TODO-KY"
+  "db.error.NOT_ENDED": "TODO-KY",
+  "ui.save": "TODO-KY"
 }

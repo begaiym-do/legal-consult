@@ -22,5 +22,7 @@
   "triage.points": "TODO-KY",
   "triage.docs": "TODO-KY",
   "triage.clarify": "TODO-KY",
-  "triage.original": "TODO-KY"
+  "triage.original": "TODO-KY",
+  "aiFeature.request-triage.name": "TODO-KY",
+  "aiFeature.request-triage.about": "TODO-KY"
 }

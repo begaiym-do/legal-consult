@@ -72,5 +72,7 @@
   "summary.client.paid": "TODO-KY",
   "summary.client.meta": "TODO-KY",
   "summary.client.print": "TODO-KY",
-  "summary.client.back": "TODO-KY"
+  "summary.client.back": "TODO-KY",
+  "aiFeature.consultation-summary.name": "TODO-KY",
+  "aiFeature.consultation-summary.about": "TODO-KY"
 }

@@ -11,5 +11,8 @@ export default {
   humanReview: false,
   runs: 'now',
   limits: {},
+  // Settings → AI: the group it is listed in, and what it needs to work
+  group: 'room',
+  needs: 'transcription',
   defaultEnabled: false
 };

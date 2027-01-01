@@ -37,5 +37,7 @@
   "assistant.toDocument": "Скопировать в документ",
   "assistant.toDocument.done": "Скопировано — вставьте в документ (Ctrl+V)",
   "assistant.draft.note": "Помощник только пишет текст. Отправляете вы сами.",
-  "assistant.gist": "Суть от ИИ"
+  "assistant.gist": "Суть от ИИ",
+  "aiFeature.lawyer-assistant.name": "Помощник",
+  "aiFeature.lawyer-assistant.about": "Кнопка «Помощник», «Суть от ИИ» в карточках, вкладка в комнате · видит: вы"
 }

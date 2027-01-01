@@ -200,3 +200,12 @@ supabase/
 | `20270103000100_summary_review` | у итогов консультации — шаблон и название документа; юрист может начать итоги сам, без ИИ (`start_manual_summary`, только после завершения консультации); черновик от ИИ пишет только сервер |
 
 Проверки — `supabase/tests/20_summary_review.sql`.
+
+## Этап 13 — Настройки → ИИ и уборка
+
+| Миграция | Что |
+|---|---|
+| `20270104000100_ai_settings` | один бюджет на весь ИИ в месяц (`lawyer_settings.ai_monthly_budget_usd`, по умолчанию 0 — ИИ не вызывается); расход за месяц всего (`ai_total_month_spend`) и по функциям (`ai_month_spend_by_feature`, только юрист); журнал ночной уборки `cleanup_runs` (только числа, последние 30, пишет только сервер — `record_cleanup`). Бюджет в `ai_features.monthly_budget_usd` больше не читается |
+
+Проверки — `supabase/tests/21_ai_settings.sql`. Уборку запускает `/api/cron/cleanup` (Vercel Cron, `vercel.json`) с `CRON_SECRET`: база удаляет старые строки и называет файлы, сервер удаляет файлы из хранилища, потом `forget_files`.
+

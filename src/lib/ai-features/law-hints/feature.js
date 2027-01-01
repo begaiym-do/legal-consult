@@ -16,5 +16,7 @@ export default {
   limits: { searches: 3, cards: 3 },
   // web search limited to the Ministry of Justice database (the address is in config/security.js)
   webSearch: 'minjust',
+  // Settings → AI: the group it is listed in
+  group: 'room',
   defaultEnabled: false
 };
