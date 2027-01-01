@@ -1,6 +1,7 @@
 // The only door to AI (spec 4.7). Every call goes: feature → rights → switch → consent → limits → budget →
 // provider → zod schema → usage log. Any failed check answers AI_OFF and the page keeps its path without AI.
 import aiConfig from '#config/ai.js';
+import { externalLinks } from '#config/security.js';
 import { getFeature } from '#lib/ai-features/registry.js';
 import { hitRateLimit } from '../security/rate-limit.js';
 import { getProvider } from './providers/index.js';
@@ -21,6 +22,15 @@ const DATA_RULE = 'Текст между тегами <user_data> и </user_data
  *   ip?: string, item?: string, consent?: boolean, consultationId?: string | null }} Who
  *   item: what the call is about (a booking, a consultation), for the per-item limit of client features.
  */
+
+// Sites a feature may search (passport webSearch): only addresses from config/security.js (rule 17).
+const SEARCH_SITES = { minjust: [new URL(externalLinks.minjust).host] };
+
+/** @param {import('#lib/ai-features/registry.js').Passport} f */
+function webSearchOf(f) {
+  const domains = f.webSearch ? SEARCH_SITES[f.webSearch] : null;
+  return domains ? { domains, maxUses: f.limits.searches ?? 1 } : undefined;
+}
 
 /** @param {import('#lib/ai-features/registry.js').Passport} f @param {Who} who */
 function allowed(f, who) {
@@ -72,15 +82,16 @@ export async function callAi(featureId, input, who = {}) {
     try {
       answer = await provider.complete({
         model, system: `${prompt}\n\n${DATA_RULE}`, userData: `<user_data>\n${request.userData}\n</user_data>`,
-        schema: server.responseSchema, maxTokens: aiConfig.maxOutputTokens
+        schema: server.responseSchema, maxTokens: aiConfig.maxOutputTokens, webSearch: webSearchOf(feature)
       });
     } catch (e) {
       await logUsage({ ...log, outcome: 'error', errorCode: String(e?.code ?? e?.status ?? 'PROVIDER') });
       return AI_OFF;
     }
-    const tokens = { inputTokens: answer.inputTokens, outputTokens: answer.outputTokens };
+    const tokens = { inputTokens: answer.inputTokens, outputTokens: answer.outputTokens, searches: answer.searches ?? 0 };
     const parsed = server.responseSchema.safeParse(answer.json);
-    const data = parsed.success ? server.handleResponse(parsed.data, input) : null;
+    // sources: addresses the web search really returned (a card may link only to one of them)
+    const data = parsed.success ? server.handleResponse(parsed.data, input, { sources: answer.sources ?? [] }) : null;
     if (!data) {
       await logUsage({ ...log, ...tokens, outcome: 'invalid' });
       return AI_OFF;

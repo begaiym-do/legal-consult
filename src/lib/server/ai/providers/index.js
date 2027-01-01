@@ -2,8 +2,11 @@
 // tests put a fake one in its place. Without a provider every call is AI_OFF.
 
 /**
- * @typedef {{ model: string, system: string, userData: string, schema: import('zod').ZodType, maxTokens: number }} AiRequest
- * @typedef {{ json: unknown, inputTokens: number, outputTokens: number }} AiAnswer
+ * @typedef {{ model: string, system: string, userData: string, schema: import('zod').ZodType, maxTokens: number,
+ *   webSearch?: { domains: string[], maxUses: number } }} AiRequest
+ *   webSearch: the model may search the web, only on these sites
+ * @typedef {{ json: unknown, inputTokens: number, outputTokens: number, searches?: number, sources?: string[] }} AiAnswer
+ *   sources: addresses the web search returned; searches: how many searches were made (they cost money)
  * @typedef {{ complete: (req: AiRequest) => Promise<AiAnswer> }} AiProvider
  */
 

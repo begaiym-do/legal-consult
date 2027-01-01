@@ -4,7 +4,7 @@
 const passports = import.meta.glob('./*/feature.js', { eager: true, import: 'default' });
 const components = import.meta.glob('./*/components/*.svelte');
 
-/** @typedef {{ id: string, slots: string[], audience: 'client' | 'lawyer' | 'server', model: 'fast' | 'careful', prompt: string, consent: string | null, humanReview: boolean, runs: 'now' | 'job', limits: Record<string, number>, defaultEnabled: boolean }} Passport */
+/** @typedef {{ id: string, slots: string[], audience: 'client' | 'lawyer' | 'server', model: 'fast' | 'careful', prompt: string, consent: string | null, humanReview: boolean, runs: 'now' | 'job', limits: Record<string, number>, defaultEnabled: boolean, webSearch?: 'minjust' }} Passport */
 
 /** @type {Record<string, Passport>} */
 const features = {};

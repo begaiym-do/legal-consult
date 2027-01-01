@@ -36,10 +36,15 @@ export async function afterPhrase({ room, segment, lawyer, db }, deps = {}) {
   }
 }
 
-/** Which room AI features are on (the page shows their tabs and blocks only then). */
-export async function roomAi(deps = {}) {
+/**
+ * Which room AI features are on (the page shows their tabs and blocks only then). Marks and subtitles need the
+ * transcription to be offered at all; the law search does not.
+ * @param {boolean} offered Settings -> Connection offers transcription
+ */
+export async function roomAi(offered, deps = {}) {
   const { featureSettings } = await import('../ai/settings.js');
   const read = deps.read ?? featureSettings;
-  const [notes, captions] = await Promise.all(['live-notes', 'live-captions'].map((id) => read(id).then((s) => s.enabled).catch(() => false)));
-  return { notes, captions };
+  const on = (id) => read(id).then((s) => s.enabled).catch(() => false);
+  const [notes, captions, laws] = await Promise.all([offered && on('live-notes'), offered && on('live-captions'), on('law-hints')]);
+  return { notes: Boolean(notes), captions: Boolean(captions), laws: Boolean(laws) };
 }

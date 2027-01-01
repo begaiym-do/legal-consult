@@ -38,7 +38,7 @@ export async function load({ params, locals }) {
     }
     return {
       entered: true, room: publicState(room, 'client', locals.lang), consent: transcriptConsentText(room, locals.lang),
-      ai: room.transcriptionStart === 'none' ? { notes: false, captions: false } : await roomAi()
+      ai: await roomAi(room.transcriptionStart !== 'none')
     };
   }
   const consultation = await roomPreview(params.id);

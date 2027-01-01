@@ -19,11 +19,11 @@
   /**
    * @type {{ initial: any, stateUrl: string, callUrl: string, connection?: any,
    *   waitingExtra?: import('svelte').Snippet<[any, () => void]>, videoExtra?: import('svelte').Snippet<[any, any, () => void]>,
-   *   panels?: any[] }}
+   *   panels?: any[], lawExtra?: import('svelte').Snippet<[any, () => void]> }}
    * waitingExtra(room, refresh), videoExtra(room, call, refresh), panels (tabs, see RoomScreen): blocks of other
    * features (stage 8: transcription, subtitles)
    */
-  let { initial, stateUrl, callUrl, connection = null, waitingExtra, videoExtra, panels = [] } = $props();
+  let { initial, stateUrl, callUrl, connection = null, waitingExtra, videoExtra, panels = [], lawExtra } = $props();
   const { t } = useI18n();
   // svelte-ignore state_referenced_locally
   const live = new RoomLive(initial, stateUrl);
@@ -69,7 +69,7 @@
 {#if room.status === 'live'}
   <div class="live">
     <RoomHeader {room} now={now.value} />
-    <RoomScreen {room} {call} now={now.value} {connection} {videoExtra} {panels} onchanged={refresh} onend={() => (ending = true)} />
+    <RoomScreen {room} {call} now={now.value} {connection} {videoExtra} {panels} {lawExtra} onchanged={refresh} onend={() => (ending = true)} />
   </div>
   <EndCallDialog bind:open={ending} {room} {elapsed} onchanged={refresh} />
   {#if !lawyer}<SwitchNotice {room} now={now.value} />{/if}

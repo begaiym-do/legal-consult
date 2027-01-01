@@ -23,9 +23,11 @@
   /**
    * @type {{ room: any, call: import('#lib/components/call/call.svelte.js').VideoCall, now: number, connection?: any,
    *   onchanged: () => void, onend: () => void, videoExtra?: import('svelte').Snippet<[any, any, () => void]>,
-   *   panels?: Array<{ id: string, label: string, ai?: boolean, first?: boolean, content: import('svelte').Snippet<[any, any, () => void]> }> }}
+   *   panels?: Array<{ id: string, label: string, ai?: boolean, first?: boolean, content: import('svelte').Snippet<[any, any, () => void]> }>,
+   *   lawExtra?: import('svelte').Snippet<[any, () => void]> }}
+   * lawExtra(room, onchanged): a block above the law links (stage 8c: the AI law search)
    */
-  let { room, call, now, connection = null, onchanged, onend, videoExtra, panels = [] } = $props();
+  let { room, call, now, connection = null, onchanged, onend, videoExtra, panels = [], lawExtra } = $props();
   const phone = new MediaQuery('max-width: 900px');
   const { t } = useI18n();
   // svelte-ignore state_referenced_locally
@@ -91,6 +93,7 @@
       <DocumentPanel {room} {onchanged} />
     </div>
     <aside class="col law" class:active={tab === 'law'} id="room-tab-law-panel" aria-label={t('room.tabs.law')}>
+      {@render lawExtra?.(room, onchanged)}
       <LawPanel {room} {onchanged} />
     </aside>
     {#each after as p (p.id)}{@render extra(p)}{/each}

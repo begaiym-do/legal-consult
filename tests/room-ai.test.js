@@ -116,7 +116,8 @@ describe('after a phrase', () => {
   });
 
   it('an unreadable switch means the feature is off', async () => {
-    expect(await roomAi({ read: async () => { throw new Error('x'); } })).toEqual({ notes: false, captions: false });
+    expect(await roomAi(true, { read: async () => { throw new Error('x'); } })).toEqual({ notes: false, captions: false, laws: false });
+    expect(await roomAi(false, { read: async () => ({ enabled: true }) })).toEqual({ notes: false, captions: false, laws: true });
   });
 });
 

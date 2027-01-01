@@ -18,6 +18,11 @@ export default {
     'claude-haiku-5-5': { input: 0.1, output: 0.5 },
     'claude-sonnet-5-6': { input: 2, output: 10 }
   },
+  // Price of one web search (law-hints searches cbd.minjust.gov.kg), USD: 10 $ per 1000 searches.
+  // Check on docs.claude.com before switching law-hints on.
+  webSearchUsd: 0.01,
+  // How many times the model may continue a long search (pause_turn) before the answer is given up
+  maxSearchResumes: 2,
   // How much the model thinks: low is enough for short texts and lists.
   effort: 'low',
   // Max wait for one AI answer, ms. After that the page goes on without AI.

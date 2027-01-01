@@ -6,7 +6,7 @@ const schemas = import.meta.glob('/src/lib/ai-features/*/schema.js', { eager: tr
 /**
  * @param {string} id
  * @returns {{ buildRequest: (input: unknown) => { userData: string } | null,
- *   handleResponse: (answer: any, input: unknown) => unknown, responseSchema: import('zod').ZodType } | null}
+ *   handleResponse: (answer: any, input: unknown, found?: { sources?: string[] }) => unknown, responseSchema: import('zod').ZodType } | null}
  */
 export function featureServer(id) {
   if (id.startsWith('_')) return null;
