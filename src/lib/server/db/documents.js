@@ -3,6 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import business from '#config/business.js';
 import { EXTENSIONS } from '../files/sniff.js';
+import { readIncoming, removeIncoming, uploadLink } from '../files/direct-upload.js';
 import { serverDb } from './connection.js';
 import { DbError, fromPostgres } from './errors.js';
 
@@ -38,6 +39,11 @@ export async function addDocument(f) {
     throw fromPostgres(error);
   }
 }
+
+/** A one-time link for the browser to upload a document into the consultation's folder. */
+export const documentUploadLink = (consultationId) => uploadLink(BUCKET, consultationId);
+export const readIncomingDocument = (consultationId, name) => readIncoming(BUCKET, consultationId, name);
+export const removeIncomingDocument = (consultationId, name) => removeIncoming(BUCKET, consultationId, name);
 
 /** Removes one document of this consultation. */
 export async function removeDocument(consultationId, id) {
