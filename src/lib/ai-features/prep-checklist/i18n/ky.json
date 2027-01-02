@@ -6,5 +6,7 @@
   "prep.showKy": "TODO-KY",
   "prep.showRu": "TODO-KY",
   "prep.loading": "TODO-KY",
-  "prep.missing": "TODO-KY"
+  "prep.missing": "TODO-KY",
+  "aiFeature.prep-checklist.name": "TODO-KY",
+  "aiFeature.prep-checklist.about": "TODO-KY"
 }

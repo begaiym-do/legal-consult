@@ -9,7 +9,7 @@
   import { useI18n } from '#lib/i18n/context.js';
   import AuthCard from '#lib/components/shared/AuthCard.svelte';
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
-  import PasswordRules from './PasswordRules.svelte';
+  import PasswordRules from '#lib/components/shared/PasswordRules.svelte';
 
   /**
    * @type {{ privacyVersion: number, form: { values?: Record<string, string>, fields?: Record<string, string>,

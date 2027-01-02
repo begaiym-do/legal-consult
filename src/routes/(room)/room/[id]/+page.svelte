@@ -4,17 +4,38 @@
   import RoomCodeForm from '#lib/features/room/RoomCodeForm.svelte';
   import RoomPage from '#lib/features/room/RoomPage.svelte';
   import RoomCancelled from '#lib/features/room/RoomCancelled.svelte';
+  import ClientSubtitles from '#lib/features/transcript/ClientSubtitles.svelte';
+  import ClientTranscript from '#lib/features/transcript/ClientTranscript.svelte';
+  import { TranscriptStore } from '#lib/features/transcript/store.svelte.js';
+  import TranscriptConsent from '#lib/features/transcript/TranscriptConsent.svelte';
   import { useI18n } from '#lib/i18n/context.js';
 
   let { data, form } = $props();
   const { t } = useI18n();
+  // subtitles (stage 8b): the tab appears once the client agreed and the lawyer offers transcription
+  const store = $derived(data.entered ? new TranscriptStore(`/room/${data.room.slug}/transcript`) : null);
+  const panels = $derived(data.entered && data.room.transcriptionStart !== 'none'
+    ? [{ id: 'subtitles', label: t('transcript.tab.subtitles'), ai: true, content: subtitlesTab }] : []);
 </script>
 
 <svelte:head><title>{data.entered ? data.room.topic || t('room.code.title') : data.cancelled ? t('room.cancelled.title') : t('room.code.title')}</title></svelte:head>
 
+{#snippet subtitlesTab(room, call, onchanged)}
+  {#if store}<ClientSubtitles {room} {store} translate={data.ai.captions} {onchanged} />{/if}
+{/snippet}
+
 {#if data.entered}
   {#key data.room.slug}
-    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" />
+    <RoomPage initial={data.room} stateUrl="/room/{data.room.slug}/state" callUrl="/room/{data.room.slug}/call" {panels} endAi={data.endAi}>
+      {#snippet waitingExtra(room, onchanged)}
+        {#if room.transcriptionStart !== 'none'}
+          <TranscriptConsent consent={data.consent} agreed={room.transcriptConsent} {onchanged} />
+        {/if}
+      {/snippet}
+      {#snippet videoExtra(room, call)}
+        {#if store}<ClientTranscript {room} {call} {store} translate={data.ai.captions} />{/if}
+      {/snippet}
+    </RoomPage>
   {/key}
 {:else}
   <SiteHeader variant="minimal" />

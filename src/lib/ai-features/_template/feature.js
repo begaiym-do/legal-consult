@@ -17,5 +17,7 @@ export default {
   runs: 'now',
   limits: {},
   // new features are always off; the lawyer switches them on in Settings → AI
+  // Settings → AI: client · cabinet · room · after (and needs: 'transcription' or another feature id)
+  group: 'cabinet',
   defaultEnabled: false
 };

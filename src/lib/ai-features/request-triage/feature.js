@@ -11,5 +11,7 @@ export default {
   humanReview: false,
   runs: 'now',
   limits: { perPage: 5 },
+  // Settings → AI: the group it is listed in
+  group: 'cabinet',
   defaultEnabled: false
 };

@@ -88,5 +88,7 @@ export const rateLimits = {
   aiClientPerIp: { max: 30, seconds: 24 * 60 * 60 },
   uploadsPerClient: { max: 20, seconds: 24 * 60 * 60 },
   // receipt uploads on the payment page (each try asks for an upload link)
-  receiptUploadsPerClient: { max: 20, seconds: 24 * 60 * 60 }
+  receiptUploadsPerClient: { max: 20, seconds: 24 * 60 * 60 },
+  // questions to the lawyer's assistant a day (stage 12)
+  aiLawyerAssistant: { max: 80, seconds: 24 * 60 * 60 }
 };

@@ -22,5 +22,7 @@
   "triage.points": "Суть",
   "triage.docs": "Документы клиента · {count}",
   "triage.clarify": "Стоит уточнить на консультации",
-  "triage.original": "Исходный текст заявки"
+  "triage.original": "Исходный текст заявки",
+  "aiFeature.request-triage.name": "Разбор заявок",
+  "aiFeature.request-triage.about": "Порядок заявок, метки, «Стоит уточнить» · видит: вы"
 }

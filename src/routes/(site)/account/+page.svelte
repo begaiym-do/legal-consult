@@ -6,8 +6,8 @@
   import AccountBanner from '#lib/features/account/AccountBanner.svelte';
   import ConsultationCard from '#lib/features/account/ConsultationCard.svelte';
   import MyData from '#lib/features/account/MyData.svelte';
-  import { accountBanner, pendingOf } from '#lib/logic/account.js';
-  import { formatMoney } from '#lib/logic/format.js';
+  import BookButton from '#lib/components/blocks/BookButton.svelte';
+  import { accountBanner, nextOf, pendingOf } from '#lib/logic/account.js';
   import { useI18n } from '#lib/i18n/context.js';
 
   let { data } = $props();
@@ -15,6 +15,8 @@
   const firstName = $derived(String(data.name).split(' ')[0]);
   const banner = $derived(data.failed ? null : accountBanner(data.consultations));
   const pending = $derived(pendingOf(data.consultations));
+  const next = $derived(nextOf(data.consultations));
+  const payFor = $derived(data.toPay ? data.consultations.find((c) => c.payment?.id === data.toPay?.id) ?? null : null);
 </script>
 
 <svelte:head><title>{t('account.title')}</title></svelte:head>
@@ -25,13 +27,14 @@
     <form method="POST" action="/account/logout"><Button type="submit" icon="logout">{t('nav.logout')}</Button></form>
   </div>
 
+  {#if data.changed}<Notice tone="ok" icon="check">{t(`change.done.${data.changed}`)}</Notice>{/if}
+
   {#if data.toPay}
-    <div class="pay">
-      <Notice tone="warn" icon="card">{t('account.toPay', { amount: formatMoney(data.toPay.amount) })}</Notice>
-      <div><Button variant="primary" size="l" href="/pay/{data.toPay.id}">{t('book.locked.pay')}</Button></div>
-    </div>
+    <AccountBanner kind="pay" pay={{ id: data.toPay.id, amount: data.toPay.amount, startsAt: payFor?.startsAt ?? null, code: payFor?.payment?.code ?? null }} />
   {:else if banner === 'pending'}
     <AccountBanner kind="pending" pending={pending ? { startsAt: pending.startsAt, code: String(pending.payment?.code) } : null} />
+  {:else if banner === 'booked' && next}
+    <AccountBanner kind="booked" booked={{ id: next.id, startsAt: next.startsAt }} />
   {:else if banner === 'open'}
     <AccountBanner kind="open" first={!data.consultations.some((c) => c.payment)} />
   {/if}
@@ -42,12 +45,12 @@
       {#if data.failed}
         <Notice tone="warn">{t('account.failed')}</Notice>
       {:else if !data.consultations.length}
-        <EmptyState title={t('account.empty.title')} text={t('account.empty.text')} />
+        <EmptyState title={t('account.empty.title')} text={t('account.empty.text')} image={false}><BookButton /></EmptyState>
       {:else}
         {#each data.consultations as c (c.id)}<ConsultationCard {c} />{/each}
       {/if}
     </div>
-    <MyData name={data.name} whatsapp={data.whatsapp} />
+    <MyData name={data.name} whatsapp={data.whatsapp} email={data.email} />
   </div>
 </section>
 
@@ -59,7 +62,6 @@
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   h1 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h1-s); line-height: 1.15; }
   form { margin: 0; }
-  .pay { display: flex; flex-direction: column; gap: var(--space-3); }
   .cols { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
   .list { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); }
   h2 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h2-s); font-weight: 700; }

@@ -9,9 +9,14 @@ import * as db from '#lib/server/db/room.js';
 import { lawTitle, parseLawUrl } from '#lib/server/room/law-link.js';
 import { publicState } from '#lib/server/room/public-state.js';
 import { signalRoom } from '#lib/server/room/signal.js';
+import { MAX_QUERY } from '#lib/ai-features/law-hints/server.js';
+import { callAi } from '#lib/server/ai/gateway.js';
+import { roomAi } from '#lib/server/room/transcript-ai.js';
+import { switchTranscription } from '#lib/server/room/transcription.js';
 import { field } from '#lib/server/security/validate.js';
 import { CHANNELS, chooseChannel, providerFor } from '#lib/server/video/choose-provider.js';
 import { endCalls } from '#lib/server/video/provider.js';
+import { queueSummary } from '#lib/server/summary/prepare.js';
 
 const ID = /^[0-9a-f-]{36}$/;
 
@@ -44,6 +49,7 @@ export async function load(event) {
   return {
     id: room.id,
     room: publicState(room, 'lawyer', event.locals.lang),
+    ai: await roomAi(room.transcriptionStart !== 'none'),
     connection: {
       main: providerFor('video', settings),
       backup: providerFor('video_backup', settings),
@@ -72,11 +78,14 @@ export const actions = {
   },
 
   end: async (event) => {
+    let summary = false;
     const result = await change(event, async (sb, room) => {
       await db.endByLawyer(sb, room.id);
       await endCalls(room.id);
+      // stage 9: the summary job; with it the lawyer goes straight to «Итоги консультации» (sketch A)
+      summary = await queueSummary(room.id);
     });
-    if ('ok' in result) redirect(303, '/cabinet');
+    if ('ok' in result) redirect(303, summary ? `/cabinet/consultations/${event.params.id}/summary` : '/cabinet');
     return result;
   },
 
@@ -91,6 +100,22 @@ export const actions = {
     if (!url) return fail(400, { lawError: 'room.law.error.link' });
     const title = await lawTitle(url);
     return change(event, (sb, room) => db.addLaw(sb, room.id, title, url));
+  },
+
+  // «Законы КР» (law-hints): where to look on cbd.minjust.gov.kg. Nothing is saved; «В документ» uses addLaw.
+  // AI off or no answer: { off: true } and the page shows the search on the Ministry of Justice site.
+  lawHints: async (event) => {
+    const query = field(await event.request.formData(), 'query', MAX_QUERY).trim();
+    if (!query) return fail(400, { error: 'lawSearch.error.empty' });
+    const { room } = await roomOf(event);
+    const res = await callAi('law-hints', { query }, { lawyer: event.locals.lawyer, consultationId: room.id });
+    return res.ok ? { hints: res.data, query } : { hints: null, off: true, query };
+  },
+
+  // «Расшифровка»: on · paused · off (the client's consent 3 is checked by the database)
+  transcription: async (event) => {
+    const state = field(await event.request.formData(), 'state', 10);
+    return change(event, (sb, room) => switchTranscription(sb, room, state));
   },
 
   removeLaw: async (event) => {

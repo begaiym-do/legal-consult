@@ -137,7 +137,7 @@
   "docs.label": "TODO-KY",
   "docs.hint": "TODO-KY",
   "docs.uploading": "TODO-KY",
-  "docs.open": "TODO-KY",
+  "docs.open": "Ачуу",
   "docs.error.empty": "TODO-KY",
   "docs.error.tooBig": "TODO-KY",
   "docs.error.type": "TODO-KY",
@@ -153,5 +153,11 @@
   "call.media.missing.title": "TODO-KY",
   "call.media.missing.text": "TODO-KY",
   "call.media.other.title": "TODO-KY",
-  "call.media.other.text": "TODO-KY"
+  "call.media.other.text": "TODO-KY",
+  "db.error.NO_CONSENT": "TODO-KY",
+  "db.error.TRANSCRIPTION_OFF": "TODO-KY",
+  "db.error.BAD_STATE": "TODO-KY",
+  "db.error.SPEECH_FAILED": "TODO-KY",
+  "db.error.NOT_ENDED": "TODO-KY",
+  "ui.save": "TODO-KY"
 }

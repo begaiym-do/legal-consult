@@ -19,5 +19,7 @@
   "intake.questionsLead": "Ответы увидит только юрист. Можно пропустить.",
   "intake.answer": "Ваш ответ",
   "intake.preview": "Так заявку увидит юрист",
-  "intake.answered": "Ответы: {done} из {all}"
+  "intake.answered": "Ответы: {done} из {all}",
+  "aiFeature.intake-helper.name": "Помощь с заявкой",
+  "aiFeature.intake-helper.about": "При записи сокращает рассказ клиента до 300 знаков и задаёт до 3 вопросов · видит: клиент"
 }

@@ -3,15 +3,26 @@
 
 const OPEN_PAYMENT = ['unpaid', 'rejected'];
 
+const AHEAD = ['scheduled', 'waiting', 'live'];
+
+/** A consultation that has not happened yet (not ended, not cancelled). */
+export const isAhead = (/** @type {{ status: string }} */ c) => AHEAD.includes(c.status);
+
 /**
- * @param {{ payment: null | { status: string } }[]} list
- * @returns {'pending' | 'pay' | 'open'}
+ * @param {{ status?: string, payment: null | { status: string } }[]} list
+ * @returns {'pending' | 'pay' | 'booked' | 'open'} booked: «Вы записаны на …» (sketch A)
  */
 export function accountBanner(list) {
   const statuses = list.map((c) => c.payment?.status).filter(Boolean);
   if (statuses.some((s) => OPEN_PAYMENT.includes(String(s)))) return 'pay';
   if (statuses.includes('pending')) return 'pending';
+  if (list.some((c) => isAhead({ status: String(c.status) }))) return 'booked';
   return 'open';
+}
+
+/** The nearest consultation ahead, for «Вы записаны на …». The list is newest first. */
+export function nextOf(list) {
+  return [...list].reverse().find((c) => isAhead(c)) ?? null;
 }
 
 /** The payment that the «pending» banner speaks about: the oldest one on check. */

@@ -1874,3 +1874,280 @@ update storage.buckets
 set file_size_limit = 25 * 1024 * 1024,
     allowed_mime_types = array['image/jpeg', 'image/png', 'application/pdf']
 where id = 'client-documents';
+
+-- ==== 20270101000200_transcription_switch.sql ====
+-- Transcription by the lawyer's choice (owner's decision 2027-01-01): Daily's built-in speech recognition.
+-- Each consultation is off, on or paused; the lawyer switches it in her room. Settings keep how a consultation
+-- starts: none (the switch is not shown, rooms look as before), off (she switches it on) or on. «On» needs the client's consent 3 «Субтитры и расшифровка» (4.9) for this consultation.
+-- Phrases are saved by the lawyer's page only while the transcription is on (paused: nothing is kept).
+
+alter table public.consultations
+  add column transcription text not null default 'off' check (transcription in ('off', 'on', 'paused'));
+
+alter table public.lawyer_settings
+  add column transcription_start text not null default 'none' check (transcription_start in ('none', 'off', 'on'));
+
+-- Did the client agree to subtitles and transcription for this consultation?
+create function private.transcript_consent(p_id uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.consents k join public.consultations c on c.client_id = k.client_id
+    where c.id = p_id and k.kind = 'transcript' and (k.consultation_id = p_id or k.consultation_id is null)
+  );
+$$;
+
+create function public.set_transcription(p_id uuid, p_state text) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform private.require_lawyer();
+  if p_state not in ('off', 'on', 'paused') then perform private.fail('BAD_STATE'); end if;
+  if p_state <> 'off' and not private.transcript_consent(p_id) then perform private.fail('NO_CONSENT'); end if;
+  update public.consultations set transcription = p_state where id = p_id and status = 'live';
+  if not found then perform private.fail('NOT_LIVE'); end if;
+  return p_state;
+end $$;
+
+-- One finished phrase from the call. Refused unless the transcription is on right now.
+create function public.add_transcript_segment(p_id uuid, p_speaker text, p_text text, p_started_ms int) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare v_id bigint;
+begin
+  perform private.require_lawyer();
+  if not exists (select 1 from public.consultations where id = p_id and status = 'live' and transcription = 'on') then
+    perform private.fail('TRANSCRIPTION_OFF');
+  end if;
+  if coalesce(trim(p_text), '') = '' then perform private.fail('BAD_INPUT'); end if;
+  insert into public.transcript_segments (consultation_id, speaker, lang, text, started_ms)
+  values (p_id, p_speaker, 'ru', left(trim(p_text), 5000), greatest(p_started_ms, 0))
+  returning id into v_id;
+  return v_id;
+end $$;
+
+revoke all on function private.transcript_consent(uuid), public.set_transcription(uuid, text),
+  public.add_transcript_segment(uuid, text, text, int) from public, anon, authenticated, service_role;
+grant execute on function public.set_transcription(uuid, text), public.add_transcript_segment(uuid, text, text, int) to authenticated;
+
+-- ==== 20270102000100_room_ai.sql ====
+-- Stage 8b: AI in the room (approved sketch 2027-01-01). live-captions translates phrases into Kyrgyz only if the
+-- client chose «Кыргызча»; live-notes marks dates, sums and agreements in a phrase and keeps facts.
+-- Written by the server (service task) after the lawyer's page sent a phrase; read by the lawyer (RLS) and,
+-- for the client's own consultation, by the server.
+
+-- What the client wants under the subtitles: none (Russian only) or ky (AI translation into Kyrgyz)
+alter table public.consultations
+  add column caption_lang text not null default 'none' check (caption_lang in ('none', 'ky'));
+
+-- Marks of live-notes: [{ "kind": "date" | "amount" | "agreed", "text": "28 ноября" }]; tags keep the kinds
+alter table public.transcript_segments
+  add column marks jsonb not null default '[]'::jsonb check (jsonb_typeof(marks) = 'array');
+
+grant update (translation, tags, marks) on public.transcript_segments to service_role;
+grant select on public.consultations to service_role;
+
+-- The client chooses the subtitle language of their own consultation (server, secret key, client id from the session)
+create function public.set_caption_lang(p_id uuid, p_client_id uuid, p_lang text) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if p_lang not in ('none', 'ky') then perform private.fail('BAD_INPUT'); end if;
+  update public.consultations set caption_lang = p_lang
+  where id = p_id and client_id = p_client_id and status in ('scheduled', 'waiting', 'live');
+  if not found then perform private.fail('NOT_FOUND'); end if;
+  return p_lang;
+end $$;
+
+revoke all on function public.set_caption_lang(uuid, uuid, text) from public, anon, authenticated, service_role;
+grant execute on function public.set_caption_lang(uuid, uuid, text) to service_role;
+
+-- ==== 20270103000100_summary_review.sql ====
+-- Stage 9 · «Итоги консультации»: which document template the draft follows, the document's title,
+-- «Написать самому» (the lawyer starts an empty summary without AI), steps are always a list.
+-- The AI draft is written by the server (job); the lawyer edits, reviews and sends (001800).
+
+alter table public.consultation_summaries
+  add column template text check (template ~ '^[a-z0-9-]{1,40}$'),
+  add column document_title text check (char_length(document_title) <= 200),
+  add constraint consultation_summaries_steps_list check (jsonb_typeof(steps) = 'array');
+
+grant update (template, document_title) on public.consultation_summaries to authenticated, service_role;
+grant insert (template, document_title) on public.consultation_summaries to service_role;
+
+-- «Написать самому»: an empty draft, only for an ended consultation, only once.
+create function public.start_manual_summary(p_consultation_id uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform private.require_lawyer();
+  if not exists (select 1 from public.consultations where id = p_consultation_id and status = 'ended') then
+    perform private.fail('NOT_ENDED');
+  end if;
+  insert into public.consultation_summaries (consultation_id, by_ai)
+  values (p_consultation_id, false)
+  on conflict (consultation_id) do nothing;
+end $$;
+
+revoke all on function public.start_manual_summary(uuid) from public, anon, authenticated, service_role;
+grant execute on function public.start_manual_summary(uuid) to authenticated;
+
+-- ==== 20270104000100_ai_settings.sql ====
+-- Stage 13 · Settings → AI. One monthly AI budget for all features (owner decision: one sum, spec 13.7),
+-- this month's spend in total and by feature, and a short log of the nightly cleanup runs.
+-- ai_features.monthly_budget_usd stays but is no longer read: the budget is lawyer_settings.ai_monthly_budget_usd.
+
+alter table public.lawyer_settings
+  add column ai_monthly_budget_usd numeric(10, 2) not null default 0 check (ai_monthly_budget_usd between 0 and 100000);
+
+-- Start of this month in the site's time zone.
+create function private.month_start() returns timestamptz
+language sql stable set search_path = '' as $$
+  select date_trunc('month', now() at time zone private.site_tz()) at time zone private.site_tz()
+$$;
+
+-- Money all AI features spent this month, USD (the budget check of the gateway).
+create function public.ai_total_month_spend() returns numeric
+language sql stable security definer set search_path = '' as $$
+  select coalesce(sum(cost_usd), 0) from public.ai_usage_log where at >= private.month_start()
+$$;
+
+-- This month's spend by feature for Settings → AI: { "live-notes": 0.48, ... }. Only the lawyer.
+create function public.ai_month_spend_by_feature() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_lawyer() then
+    perform private.fail('FORBIDDEN');
+  end if;
+  return coalesce((
+    select jsonb_object_agg(feature, total) from (
+      select feature, round(sum(cost_usd), 4) as total from public.ai_usage_log
+      where at >= private.month_start() group by feature
+    ) s
+  ), '{}'::jsonb);
+end $$;
+
+-- The nightly cleanup keeps what it removed (numbers only, no names or texts); the last 30 runs.
+create table public.cleanup_runs (
+  id bigint generated always as identity primary key,
+  at timestamptz not null default now(),
+  result jsonb not null check (jsonb_typeof(result) = 'object')
+);
+alter table public.cleanup_runs enable row level security;
+revoke all on public.cleanup_runs from anon, authenticated, service_role;
+grant select on public.cleanup_runs to authenticated;
+grant select on public.cleanup_runs to service_role;
+create policy lawyer_read on public.cleanup_runs for select to authenticated using (private.is_lawyer());
+
+create function public.record_cleanup(p_result jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.cleanup_runs (result) values (p_result);
+  delete from public.cleanup_runs where id not in (select id from public.cleanup_runs order by at desc, id desc limit 30);
+end $$;
+
+revoke all on function private.month_start(), public.ai_total_month_spend(), public.ai_month_spend_by_feature(),
+  public.record_cleanup(jsonb) from public, anon, authenticated, service_role;
+grant execute on function public.ai_total_month_spend() to authenticated, service_role;
+grant execute on function public.ai_month_spend_by_feature() to authenticated;
+grant execute on function public.record_cleanup(jsonb) to service_role;
+
+-- ==== 20270105000100_account_changes.sql ====
+-- 20270105000100 · Stage 11: the client changes the e-mail or the password in «Мои данные», confirmed by a code
+-- from a letter (10 minutes, 3 tries, a new code cancels the old one — as the login code).
+-- The new e-mail, or the hash of the new password, waits next to the code until the code is right.
+-- Server only (service_role): the server checks the current password (scrypt) before it asks for a code.
+
+alter table public.email_codes drop constraint if exists email_codes_purpose_check;
+alter table public.email_codes add constraint email_codes_purpose_check
+  check (purpose in ('login', 'signup', 'email', 'password'));
+alter table public.email_codes add column pending_value text check (char_length(pending_value) <= 512);
+
+-- Starts a change: {"ok": true, "code", "sendTo"} | {"ok": false, "error": "TOO_OFTEN", "retryAfter"} | "EMAIL_TAKEN".
+-- p_value: the new e-mail ('email') or the new password hash ('password'); null — send the code again for the
+-- change that is waiting. The code for a new e-mail goes to that e-mail (so we know it is the client's).
+create function public.start_account_change(p_client_id uuid, p_kind text, p_value text,
+  p_digits int, p_minutes int, p_resend_seconds int) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_last public.email_codes;
+  v_value text := nullif(trim(coalesce(p_value, '')), '');
+  v_code text;
+  v_email text;
+begin
+  if p_kind not in ('email', 'password') or p_digits not between 4 and 8 then perform private.fail('BAD_INPUT'); end if;
+  select email into v_email from public.client_accounts where client_id = p_client_id and email_verified_at is not null;
+  if v_email is null then perform private.fail('NOT_FOUND'); end if;
+  select * into v_last from public.email_codes where client_id = p_client_id and purpose = p_kind
+  order by created_at desc limit 1;
+  if v_value is null then
+    -- «Прислать ещё раз»: only while the change is still waiting
+    if v_last.id is null or v_last.used_at is not null or v_last.expires_at <= now() then
+      return jsonb_build_object('ok', false, 'error', 'CODE_EXPIRED');
+    end if;
+    v_value := v_last.pending_value;
+  end if;
+  if p_kind = 'email' then
+    if v_value !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(v_value) > 254 then perform private.fail('BAD_INPUT'); end if;
+    if exists (select 1 from public.client_accounts where lower(email) = lower(v_value) and client_id <> p_client_id) then
+      return jsonb_build_object('ok', false, 'error', 'EMAIL_TAKEN');
+    end if;
+  elsif v_value not like 'scrypt$%' then
+    perform private.fail('BAD_INPUT');
+  end if;
+  if v_last.created_at > now() - make_interval(secs => p_resend_seconds) then
+    return jsonb_build_object('ok', false, 'error', 'TOO_OFTEN', 'retryAfter', v_last.created_at + make_interval(secs => p_resend_seconds));
+  end if;
+  update public.email_codes set used_at = now() where client_id = p_client_id and purpose = p_kind and used_at is null;
+  v_code := private.random_digits(p_digits);
+  insert into public.email_codes (client_id, purpose, code_hash, expires_at, pending_value)
+  values (p_client_id, p_kind, private.hash_code(v_code), now() + make_interval(mins => p_minutes), v_value);
+  return jsonb_build_object('ok', true, 'code', v_code, 'sendTo', case when p_kind = 'email' then v_value else v_email end);
+end $$;
+
+-- Finishes a change with the code. {"ok": true, "oldEmail", "newEmail"} | "WRONG_CODE" (attemptsLeft) | "CODE_EXPIRED" |
+-- "EMAIL_TAKEN". A new password closes every other session of the client; the one with p_keep_token_hash stays.
+create function public.finish_account_change(p_client_id uuid, p_kind text, p_code text, p_max_attempts int,
+  p_keep_token_hash bytea) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  e public.email_codes;
+  v_old text;
+begin
+  if p_kind not in ('email', 'password') then perform private.fail('BAD_INPUT'); end if;
+  select * into e from public.email_codes
+  where client_id = p_client_id and purpose = p_kind and used_at is null and expires_at > now()
+  order by created_at desc limit 1 for update;
+  if not found then return jsonb_build_object('ok', false, 'error', 'CODE_EXPIRED'); end if;
+  if not private.code_matches(p_code, e.code_hash) then
+    if e.attempts + 1 >= p_max_attempts then
+      update public.email_codes set attempts = attempts + 1, used_at = now(), pending_value = null where id = e.id;
+      return jsonb_build_object('ok', false, 'error', 'CODE_EXPIRED');
+    end if;
+    update public.email_codes set attempts = attempts + 1 where id = e.id;
+    return jsonb_build_object('ok', false, 'error', 'WRONG_CODE', 'attemptsLeft', p_max_attempts - e.attempts - 1);
+  end if;
+  update public.email_codes set used_at = now(), pending_value = null where id = e.id;
+  select email into v_old from public.client_accounts where client_id = p_client_id for update;
+  if p_kind = 'email' then
+    if exists (select 1 from public.client_accounts where lower(email) = lower(e.pending_value) and client_id <> p_client_id) then
+      return jsonb_build_object('ok', false, 'error', 'EMAIL_TAKEN');
+    end if;
+    update public.client_accounts set email = e.pending_value where client_id = p_client_id;
+    return jsonb_build_object('ok', true, 'oldEmail', v_old, 'newEmail', e.pending_value);
+  end if;
+  update public.client_accounts set password_hash = e.pending_value, password_changed_at = now(),
+    failed_logins = 0, locked_until = null where client_id = p_client_id;
+  update public.client_sessions set revoked_at = now()
+  where client_id = p_client_id and revoked_at is null and token_hash is distinct from p_keep_token_hash;
+  return jsonb_build_object('ok', true, 'oldEmail', v_old, 'newEmail', v_old);
+end $$;
+
+-- The e-mail and the password hash of this client, for «Мои данные» and the current password check.
+create function public.client_account_of(p_client_id uuid) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('email', a.email, 'passwordHash', a.password_hash, 'lockedUntil', a.locked_until)
+  from public.client_accounts a where a.client_id = p_client_id and a.email_verified_at is not null
+$$;
+
+revoke all on function public.start_account_change(uuid, text, text, int, int, int),
+  public.finish_account_change(uuid, text, text, int, bytea), public.client_account_of(uuid)
+  from public, anon, authenticated, service_role;
+grant execute on function public.start_account_change(uuid, text, text, int, int, int),
+  public.finish_account_change(uuid, text, text, int, bytea), public.client_account_of(uuid)
+  to service_role;

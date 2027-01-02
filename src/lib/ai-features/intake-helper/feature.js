@@ -11,5 +11,7 @@ export default {
   humanReview: false,
   runs: 'now',
   limits: { perBooking: 5 },
+  // Settings → AI: the group it is listed in
+  group: 'client',
   defaultEnabled: false
 };

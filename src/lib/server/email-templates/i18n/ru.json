@@ -33,5 +33,18 @@
   "mail.receipt.attached": "{size} · во вложении",
   "mail.receipt.confirm": "Подтвердить оплату",
   "mail.receipt.open": "Открыть в кабинете",
-  "mail.receipt.footer": "Пока оплата не подтверждена, клиент не может записаться на следующую консультацию. После подтверждения запись откроется автоматически."
+  "mail.receipt.footer": "Пока оплата не подтверждена, клиент не может записаться на следующую консультацию. После подтверждения запись откроется автоматически.",
+  "mail.emailChangeCode.title": "Код для смены почты: {code}",
+  "mail.emailChangeCode.lead": "Здравствуйте, {name}! Чтобы входить в личный кабинет с этой почтой, введите код:",
+  "mail.emailChangeCode.validity": "Код действует {minutes} минут.",
+  "mail.emailChangeCode.footer": "Если вы не меняли почту, просто удалите это письмо.",
+  "mail.passwordChangeCode.title": "Код для смены пароля: {code}",
+  "mail.passwordChangeCode.lead": "Здравствуйте, {name}! Чтобы сменить пароль от личного кабинета, введите код:",
+  "mail.passwordChangeCode.validity": "Код действует {minutes} минут.",
+  "mail.passwordChangeCode.footer": "Если вы не меняли пароль, удалите письмо и смените пароль: кто-то его знает.",
+  "mail.emailChanged.title": "Почта изменена",
+  "mail.emailChanged.lead": "Здравствуйте, {name}! Почта для входа в личный кабинет изменена на {email}.",
+  "mail.emailChanged.button": "Войти в кабинет",
+  "mail.emailChanged.validity": "",
+  "mail.emailChanged.footer": "Если это были не вы, сразу напишите адвокату."
 }

@@ -64,3 +64,16 @@ export async function saveCard(consultationId, c, hasIntake, story) {
   const { error } = await q;
   if (error) throw fromPostgres(error);
 }
+
+/**
+ * «Суть от ИИ» of the lawyer's assistant: only lines, and only where no card is stored yet (a service task).
+ * @param {string} consultationId @param {string[]} points @param {boolean} hasIntake @param {string} story
+ */
+export async function saveGist(consultationId, points, hasIntake, story) {
+  const card = { points, clarify: [] };
+  const q = hasIntake
+    ? serverDb().from('consultation_intake').update({ lawyer_card: card }).eq('consultation_id', consultationId).is('lawyer_card', null)
+    : serverDb().from('consultation_intake').insert({ consultation_id: consultationId, full_story: story, lawyer_card: card });
+  const { error } = await q;
+  if (error) throw fromPostgres(error);
+}

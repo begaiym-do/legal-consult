@@ -32,5 +32,17 @@
   "account.data.whatsapp": "TODO-KY",
   "account.data.hint": "TODO-KY",
   "account.data.agreement": "TODO-KY",
-  "account.noTopic": "TODO-KY"
+  "account.noTopic": "TODO-KY",
+  "account.booked.title": "TODO-KY",
+  "account.booked.text": "TODO-KY",
+  "account.booked.docs": "TODO-KY",
+  "account.pay.title": "TODO-KY",
+  "account.pay.text": "TODO-KY",
+  "account.pay.button": "TODO-KY",
+  "account.payAgain": "TODO-KY",
+  "account.summary": "TODO-KY",
+  "account.myDocs": "TODO-KY",
+  "account.docs.title": "TODO-KY",
+  "account.docs.lead": "TODO-KY",
+  "account.docs.back": "TODO-KY"
 }

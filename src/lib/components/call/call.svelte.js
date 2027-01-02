@@ -31,6 +31,12 @@ export class VideoCall {
   poorSince = $state(0);
   /** Network as Daily sees it: good · warning · bad, or '' before the first measure. */
   net = $state('');
+  /** Daily's built-in transcription is running in this call (the lawyer's switch). */
+  transcribing = $state(false);
+  /** @type {{ id: number, own: boolean, text: string, at: number }[]} phrases heard in this call, newest last */
+  phrases = $state([]);
+  /** @type {((phrase: { own: boolean, text: string, at: number }) => void) | null} the lawyer's page keeps each phrase */
+  onphrase = null;
 
   /** @param {string} url the call endpoint */
   constructor(url) {
@@ -86,6 +92,10 @@ export class VideoCall {
         call.on(e, update);
       }
       call.on('network-quality-change', (e) => this.network(e?.networkState));
+      call.on('transcription-started', () => (this.transcribing = true));
+      call.on('transcription-stopped', () => (this.transcribing = false));
+      call.on('transcription-error', () => (this.transcribing = false));
+      call.on('transcription-message', (e) => this.heard(e));
       call.on('error', (e) => this.fail(e));
       // the call goes on (the other side is still heard and seen), but say why our camera or mic is missing
       call.on('camera-error', (e) => {
@@ -157,9 +167,20 @@ export class VideoCall {
     }
   }
 
+  /** One finished phrase from Daily's transcription. own: said by this browser's person. */
+  heard(e) {
+    const text = String(e?.text ?? '').trim();
+    if (!text) return;
+    const own = e?.participantId === this.call?.participants?.()?.local?.session_id;
+    const phrase = { id: (this.phrases.at(-1)?.id ?? 0) + 1, own, text, at: Date.now() };
+    this.phrases = [...this.phrases.slice(-199), phrase];
+    this.onphrase?.(phrase);
+  }
+
   async leave() {
     const call = this.call;
     this.call = null;
+    this.transcribing = false;
     this.remote = { video: null, audio: null, screen: null, present: false };
     this.selfVideo = null;
     this.poorSince = 0;

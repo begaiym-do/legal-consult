@@ -11,9 +11,11 @@
 
   /**
    * @type {{ item: { id: string, startsAt: string, minutes: number, topic: string, status: string, slug: string,
-   *   docUrl: string | null, bookedBy: string, client: { name: string } }, origin: string, past?: boolean }}
+   *   docUrl: string | null, bookedBy: string, client: { name: string } }, origin: string, past?: boolean,
+   *   extra?: import('svelte').Snippet<[any]> }}
+   * extra(item): more under the card's head (stage 9, past: the summary status and 'Results'; stage 12, upcoming: the AI gist)
    */
-  let { item, origin, past = false } = $props();
+  let { item, origin, past = false, extra } = $props();
   const { t, lang } = useI18n();
   let copied = $state(false);
   let moving = $state(false);
@@ -45,6 +47,7 @@
       <span class="name">{item.client.name}{#if item.topic}{' · '}{item.topic}{/if}</span>
     </div>
     <Chip tone="done">{t('status.done')}</Chip>
+    {@render extra?.(item)}
     {#if item.docUrl}
       <Button variant="secondary" icon="file" href={item.docUrl} target="_blank" rel="noopener noreferrer">{t('consultations.openDoc')}</Button>
     {/if}
@@ -63,6 +66,7 @@
       </div>
       <Chip tone={day === 'today' ? 'today' : 'soon'}>{t(day === 'today' ? 'status.today' : 'status.soon')}</Chip>
     </div>
+    {#if extra}<div class="extra">{@render extra(item)}</div>{/if}
     <div class="actions">
       <Button variant={day === 'today' ? 'strong' : 'outline'} icon="login" href="/cabinet/consultations/{item.id}/room">{t('consultations.enterRoom')}</Button>
       <Button variant="secondary" icon={copied ? 'check' : 'copy'} onclick={copyLink}>
@@ -92,6 +96,7 @@
 {/if}
 
 <style>
+  .extra:empty { display: none; }
   .card { padding: 18px 20px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
   .head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); }
   .when { width: 76px; flex-shrink: 0; display: flex; flex-direction: column; line-height: 1.2; }
