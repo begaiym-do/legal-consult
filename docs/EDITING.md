@@ -22,6 +22,7 @@
 | Текст главной страницы | `src/lib/features/home/i18n/ru.json` | `"home.title": "…"` |
 | Цену минуты, сроки, лимиты (сроки хранения здесь — только первые значения: дальше их меняют в кабинете, Настройки → ИИ) | `src/config/business.js` | `pricePerMinute: 100,` — **цену меняйте только вместе с новой версией соглашения** (через Claude Code) |
 | Название сайта, WhatsApp, почту, меню, ссылки подвала | `src/config/site.js` | `whatsapp: '+996555123456',` |
+| Тексты личного кабинета клиента («Запись открыта», «Мои консультации», «Мои данные») | `src/lib/features/account/i18n/ru.json` | `"account.open.title": "Запись открыта"` |
 | Тексты входа, регистрации и «Забыли пароль» у клиента | `src/lib/features/auth/i18n/ru.json` | `"auth.login.title": "…"` |
 | Тексты входа юриста, кода из Google Authenticator и Настройки → Безопасность | `src/lib/features/lawyer-auth/i18n/ru.json` | `"lawyer.login.title": "Вход в кабинет"` |
 | Тексты писем (код, ссылка для нового пароля, квитанция юристу) | `src/lib/server/email-templates/i18n/ru.json` | `"mail.loginCode.title": "…"` |
