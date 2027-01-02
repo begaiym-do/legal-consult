@@ -9,6 +9,7 @@ import { readClientSession } from '#lib/server/auth/session.js';
 import {
   isPublicCabinetPath, lawyerAuthConfigured, lawyerClient, lawyerState, nextLawyerStep
 } from '#lib/server/auth/lawyer-auth.js';
+import { stepUrl } from '#lib/server/auth/cabinet-return.js';
 
 /** @type {import('@sveltejs/kit').Handle} */
 const headers = async ({ event, resolve }) => {
@@ -54,7 +55,8 @@ const session = async ({ event, resolve }) => {
       const next = nextLawyerStep(event.locals.lawyer);
       if (next) {
         if (path.startsWith('/api/')) return new Response('Unauthorized', { status: 401 });
-        redirect(303, next);
+        // The page she opened (the receipt from the letter) opens again after the login.
+        redirect(303, stepUrl(next, { next: event.request.method === 'GET' ? path + event.url.search : null }));
       }
     }
   } else if (!path.startsWith('/_app/') && !path.startsWith('/dev/')) {
