@@ -9,6 +9,7 @@
   import AuthCard from '#lib/components/shared/AuthCard.svelte';
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
   import Countdown from '#lib/components/shared/Countdown.svelte';
+  import PasswordRules from '#lib/components/shared/PasswordRules.svelte';
   import TimePicker from '#lib/components/shared/TimePicker.svelte';
   import DocumentText from '#lib/components/shared/DocumentText.svelte';
   import Button from '#lib/components/ui/Button.svelte';
@@ -43,6 +44,7 @@
     <AuthCard step={t('auth.step', { n: 1 })} title={t('auth.login.title')} lead={t('auth.login.lead')}>
       <FormMessage code="WRONG_PASSWORD" params={{ attemptsLeft: 4 }} />
       <p><Countdown until={resendAt} key="auth.resendIn" /></p>
+      <PasswordRules password="parol1" email="aigul@example.com" showFailed />
     </AuthCard>
   </div>
   <form onsubmit={(e) => e.preventDefault()}>

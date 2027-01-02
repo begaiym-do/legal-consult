@@ -32,5 +32,17 @@
   "account.data.whatsapp": "WhatsApp",
   "account.data.hint": "Сюда приходят ссылки на консультации, коды входа и вход в этот кабинет.",
   "account.data.agreement": "Текст соглашения",
-  "account.noTopic": "Консультация"
+  "account.noTopic": "Консультация",
+  "account.booked.title": "Вы записаны на {day}, {time}",
+  "account.booked.text": "Ссылку на комнату и код адвокат пришлёт в WhatsApp. Документы можно добавить сейчас.",
+  "account.booked.docs": "Добавить документы",
+  "account.pay.title": "Оплатите консультацию",
+  "account.pay.text": "Консультация {day} — {amount}, код {code}. После оплаты запись откроется.",
+  "account.pay.button": "Оплатить и отправить квитанцию",
+  "account.payAgain": "Отправить квитанцию ещё раз",
+  "account.summary": "Конспект",
+  "account.myDocs": "Мои документы ({count})",
+  "account.docs.title": "Мои документы",
+  "account.docs.lead": "Консультация {day}, {time}. Адвокат увидит эти файлы до начала.",
+  "account.docs.back": "Назад в кабинет"
 }

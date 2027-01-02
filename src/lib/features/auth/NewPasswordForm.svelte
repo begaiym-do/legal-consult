@@ -7,7 +7,7 @@
   import { useI18n } from '#lib/i18n/context.js';
   import AuthCard from '#lib/components/shared/AuthCard.svelte';
   import FormMessage from '#lib/components/shared/FormMessage.svelte';
-  import PasswordRules from './PasswordRules.svelte';
+  import PasswordRules from '#lib/components/shared/PasswordRules.svelte';
 
   /**
    * @type {{ email: string, token?: string, showLogoutOthers?: boolean, action?: string, button?: 'primary' | 'strong',

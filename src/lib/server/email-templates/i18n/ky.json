@@ -33,5 +33,18 @@
   "mail.receipt.attached": "TODO-KY",
   "mail.receipt.confirm": "TODO-KY",
   "mail.receipt.open": "TODO-KY",
-  "mail.receipt.footer": "TODO-KY"
+  "mail.receipt.footer": "TODO-KY",
+  "mail.emailChangeCode.title": "TODO-KY",
+  "mail.emailChangeCode.lead": "TODO-KY",
+  "mail.emailChangeCode.validity": "TODO-KY",
+  "mail.emailChangeCode.footer": "TODO-KY",
+  "mail.passwordChangeCode.title": "TODO-KY",
+  "mail.passwordChangeCode.lead": "TODO-KY",
+  "mail.passwordChangeCode.validity": "TODO-KY",
+  "mail.passwordChangeCode.footer": "TODO-KY",
+  "mail.emailChanged.title": "TODO-KY",
+  "mail.emailChanged.lead": "TODO-KY",
+  "mail.emailChanged.button": "TODO-KY",
+  "mail.emailChanged.validity": "",
+  "mail.emailChanged.footer": "TODO-KY"
 }

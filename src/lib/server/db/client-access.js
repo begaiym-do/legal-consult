@@ -82,3 +82,19 @@ export async function roomOwner(slug) {
   if (error || !data) return null;
   return { consultationId: data.id, clientId: data.client_id };
 }
+
+/** @returns {Promise<{ email: string, passwordHash: string, lockedUntil: string | null } | null>} the verified account */
+export const accountOf = (clientId) => rpc(db(), 'client_account_of', { p_client_id: clientId });
+
+/** @param {'email' | 'password'} kind @param {string | null} value new e-mail or password hash; null — the code again */
+export const startAccountChange = (clientId, kind, value) =>
+  rpc(db(), 'start_account_change', {
+    p_client_id: clientId, p_kind: kind, p_value: value, p_digits: business.emailCodeDigits,
+    p_minutes: business.emailCodeMinutes, p_resend_seconds: business.emailCodeResendSeconds
+  });
+
+/** @returns {Promise<{ ok: true, oldEmail: string, newEmail: string }>} */
+export const finishAccountChange = (clientId, kind, code, keepTokenHash) =>
+  rpc(db(), 'finish_account_change', {
+    p_client_id: clientId, p_kind: kind, p_code: code, p_max_attempts: business.emailCodeAttempts, p_keep_token_hash: keepTokenHash
+  });

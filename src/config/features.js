@@ -11,6 +11,8 @@ export default {
   autoCreateDocument: false,
   // Проверка «Я не робот» (Cloudflare Turnstile) — включить, если появится спам
   captcha: false,
+  // «Изменить почту» и «Изменить пароль» в личном кабинете клиента (с кодом из письма)
+  accountChanges: false,
   // Приложение на телефоне: «Добавить на главный экран», своя иконка и страница «Нет интернета»
   installApp: false
 };

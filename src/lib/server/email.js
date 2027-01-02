@@ -52,7 +52,7 @@ export function fill(template, values) {
 export const spacedCode = (code) => String(code).replace(/^(\d{3})(\d+)$/, '$1 $2');
 
 /** A letter that has no own text for a slot borrows it from its neighbour; the subject repeats the title. */
-const borrowFrom = { signupCode: 'loginCode', lawyerReset: 'reset' };
+const borrowFrom = { signupCode: 'loginCode', lawyerReset: 'reset', emailChangeCode: 'loginCode', passwordChangeCode: 'loginCode' };
 
 function letterText(lang, kind, key, params) {
   for (const k of [kind, borrowFrom[kind]].filter(Boolean)) {
