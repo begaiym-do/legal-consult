@@ -1866,6 +1866,15 @@ revoke all on function public.submit_receipt(uuid, uuid, text, int, date, text, 
 grant execute on function public.submit_receipt(uuid, uuid, text, int, date, text, text, int), public.lawyer_notify_email()
   to service_role;
 
+-- ==== 20270101000100_document_bucket_limits.sql ====
+-- Documents before the consultation now go from the browser straight to the storage by a one-time link
+-- (a site function takes at most 4.5 MB). The storage itself refuses anything but JPG, PNG and PDF up to 25 MB
+-- (config documentMaxMb); the server still checks every file by its bytes.
+update storage.buckets
+set file_size_limit = 25 * 1024 * 1024,
+    allowed_mime_types = array['image/jpeg', 'image/png', 'application/pdf']
+where id = 'client-documents';
+
 -- ==== 20270101000200_transcription_switch.sql ====
 -- Transcription by the lawyer's choice (owner's decision 2027-01-01): Daily's built-in speech recognition.
 -- Each consultation is off, on or paused; the lawyer switches it in her room. Settings keep how a consultation

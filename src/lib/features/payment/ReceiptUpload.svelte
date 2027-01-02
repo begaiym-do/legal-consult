@@ -1,7 +1,8 @@
 <script>
   // The receipt form (PayUpload, PayPhone): the file goes straight to the private storage by a one-time
   // link as soon as it is picked; amount, date and comment go with the send button. The server checks everything again.
-  import { deserialize, enhance } from '$app/forms';
+  import { enhance } from '$app/forms';
+  import { uploadDirect } from '#lib/components/shared/direct-upload.js';
   import business from '#config/business.js';
   import Button from '#lib/components/ui/Button.svelte';
   import FileUpload from '#lib/components/ui/FileUpload.svelte';
@@ -38,15 +39,7 @@
     upload = '';
     file = { name: f.name, size: f.size, done: false };
     try {
-      const body = new FormData();
-      body.set('size', String(f.size));
-      body.set('type', f.type);
-      const res = await fetch('?/prepare', { method: 'POST', body, headers: { 'x-sveltekit-action': 'true' } });
-      const r = deserialize(await res.text());
-      if (r.type !== 'success' || !r.data?.uploadUrl) throw new Error(String(r.type === 'failure' ? r.data?.fileError : 'unavailable'));
-      const put = await fetch(String(r.data.uploadUrl), { method: 'PUT', body: f, headers: { 'content-type': f.type, 'x-upsert': 'false' } });
-      if (!put.ok) throw new Error('upload');
-      upload = String(r.data.upload);
+      upload = await uploadDirect(f, '?/prepare');
       file = { ...file, done: true };
     } catch (e) {
       file = null;

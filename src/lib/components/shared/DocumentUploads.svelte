@@ -1,15 +1,18 @@
 <script>
-  // Client documents before the consultation: pick files, each goes to the server one by one (it checks the
-  // type by its bytes and saves photos without metadata), and the list shows what the lawyer will see.
+  // Client documents before the consultation: pick files, each goes straight to the private storage by a
+  // one-time link (a site function takes at most 4.5 MB), then the server checks it by its bytes and keeps a
+  // clean copy (photos without metadata). The list shows what the lawyer will see.
   import { deserialize } from '$app/forms';
   import business from '#config/business.js';
   import FileUpload from '../ui/FileUpload.svelte';
+  import { uploadDirect } from './direct-upload.js';
   import { useI18n } from '#lib/i18n/context.js';
 
   /** @type {{ documents: { id: string, fileName: string, sizeBytes: number }[], action: string, openHref: (id: string) => string }} */
   let { documents, action, openHref } = $props();
   const { t } = useI18n();
   const limits = { mb: business.documentMaxMb, max: business.documentsMaxFiles };
+  const CODES = ['empty', 'tooBig', 'type', 'broken', 'tooMany', 'tooOften'];
   // svelte-ignore state_referenced_locally
   let list = $state(documents);
   let sending = $state(/** @type {File[]} */ ([]));
@@ -26,9 +29,15 @@
     error = '';
     sending = files;
     for (const f of files) {
-      const body = new FormData();
-      body.set('file', f);
-      await post('upload', body).catch(() => (error = t('docs.error.unavailable')));
+      try {
+        const body = new FormData();
+        body.set('upload', await uploadDirect(f, `?/prepareDoc&${action}`));
+        body.set('fileName', f.name);
+        await post('upload', body);
+      } catch (e) {
+        const code = e instanceof Error ? e.message : 'unavailable';
+        error = t(`docs.error.${CODES.includes(code) ? code : 'unavailable'}`, limits);
+      }
       sending = sending.slice(1);
     }
   }
